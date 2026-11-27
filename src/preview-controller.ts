@@ -1,7 +1,13 @@
 import { splitMarkdownBlocks } from './blocks'
 import { findViolations } from './validate'
 import { sanitizeToFragment } from './sanitize'
-import { parseMarkdown } from './parser'
+import {
+  collectReferenceDefinitions,
+  parseMarkdown,
+  referencesSignature,
+  renderMarkdown,
+  type ReferenceDefinition,
+} from './parser'
 
 export interface RenderHooks {
   forceParseThrow?: boolean
@@ -37,13 +43,12 @@ const blockCache = new Map<string, DocumentFragment>()
  */
 const preValidatedFragments = new WeakSet<DocumentFragment>()
 
-function cacheBlock(block: string, fragment: DocumentFragment): void {
-  if (block.length > MAX_CACHED_BLOCK_LENGTH) return
+function cacheBlock(key: string, fragment: DocumentFragment): void {
   if (blockCache.size >= BLOCK_CACHE_LIMIT) {
     const oldest = blockCache.keys().next().value
     if (oldest !== undefined) blockCache.delete(oldest)
   }
-  blockCache.set(block, fragment)
+  blockCache.set(key, fragment)
 }
 
 function sanitizeAndValidate(raw: string): DocumentFragment {
@@ -58,19 +63,29 @@ function sanitizeAndValidate(raw: string): DocumentFragment {
   return fragment
 }
 
-function renderBlock(block: string): DocumentFragment {
-  let cached = blockCache.get(block)
+function renderBlock(
+  block: string,
+  references: Record<string, ReferenceDefinition> | null,
+  referenceKey: string,
+): DocumentFragment {
+  const key = `${referenceKey}\u0000${block}`
+  let cached = blockCache.get(key)
   if (cached === undefined) {
-    cached = sanitizeAndValidate(parseMarkdown(block))
-    cacheBlock(block, cached)
+    const html =
+      references === null ? parseMarkdown(block) : renderMarkdown(block, { references })
+    cached = sanitizeAndValidate(html)
+    if (block.length <= MAX_CACHED_BLOCK_LENGTH) cacheBlock(key, cached)
   }
   return cached.cloneNode(true) as DocumentFragment
 }
 
 function renderByBlocks(blocks: readonly string[]): DocumentFragment {
+  // Definitions are document-scoped even though blocks render independently.
+  const references = collectReferenceDefinitions(blocks)
+  const referenceKey = referencesSignature(references)
   const combined = document.createDocumentFragment()
   for (const block of blocks) {
-    combined.append(renderBlock(block))
+    combined.append(renderBlock(block, references, referenceKey))
   }
   preValidatedFragments.add(combined)
   return combined

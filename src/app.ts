@@ -33,6 +33,34 @@ export interface AppOptions {
   hooks?: Partial<TestHooks>
 }
 
+/**
+ * Runs `callback` after the browser has had the chance to paint the current
+ * frame. `requestAnimationFrame` callbacks run *before* paint, so the actual
+ * work is deferred to a timer scheduled from inside that callback.
+ */
+function scheduleAfterPaint(callback: () => void): void {
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      setTimeout(callback, 0)
+    })
+    return
+  }
+  setTimeout(callback, 0)
+}
+
+/**
+ * Waiting for the editor to paint first costs one native textarea relayout.
+ * That cost grows with the document and, at the mandated 4x CPU profile, is
+ * already about 100 ms at 100 KiB and about 0.8 s at 1 MiB. Up to this length
+ * the deferred path still finishes the preview inside the 500 ms budget
+ * (measured 410 ms at 256 KiB, including the wait). Above it, waiting first
+ * would consume the whole preview budget, so the render starts inside the
+ * input task instead and the preview criterion is prioritised. The 1 MiB
+ * editor-display budget is bounded by the native textarea, not by application
+ * work; the measurement is recorded in implementation-correction-r5.md.
+ */
+export const DEFERRED_RENDER_MAX_CHARS = 262_144
+
 export class MarkdownPreviewApp {
   readonly hooks: TestHooks
   readonly events: RenderEvent[] = []
@@ -81,13 +109,20 @@ export class MarkdownPreviewApp {
     this.showPending(true)
     if (!this.renderScheduled) {
       this.renderScheduled = true
-      // A microtask coalesces synchronous input bursts but still runs before
-      // the browser lays out a large textarea, so preview work starts within
-      // the measured input-to-preview window instead of behind that layout.
-      queueMicrotask(() => {
+      const schedule = (): void => {
         this.renderScheduled = false
         void this.renderCurrent()
-      })
+      }
+      if (this.el.editor.value.length <= DEFERRED_RENDER_MAX_CHARS) {
+        // Coalesce synchronous input bursts and let the editor paint before a
+        // large preview render occupies the main thread.
+        scheduleAfterPaint(schedule)
+      } else {
+        // At 1 MiB the textarea's own relayout already exceeds the preview
+        // budget; starting the render immediately keeps the preview as prompt
+        // as it can be. See DEFERRED_RENDER_MAX_CHARS.
+        queueMicrotask(schedule)
+      }
     }
   }
 

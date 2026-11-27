@@ -215,6 +215,22 @@ describe('XSS containment — hostile parser output (SEC-03/05/08, MDP-16)', () 
   })
 })
 
+describe('reference definitions on the memoised block path (SEC-04)', () => {
+  it('does not make an unsafe reference destination actionable', () => {
+    const filler = 'Same repeated filler line.\n\n'.repeat(24)
+    const source =
+      'Use [a][r1] and [b][r2].\n\n' +
+      '[r1]: javascript:alert(1)\n\n' +
+      '[r2]: data:text/html,<script>alert(2)</script>\n\n' +
+      filler
+
+    const preview = renderLive(source)
+    expect(preview.querySelectorAll('a[href]')).toHaveLength(0)
+    expect(preview.textContent).toContain('Use')
+    expectInert(preview)
+  })
+})
+
 describe('link destination validation (SEC-04)', () => {
   const unsafe = [
     'javascript:alert(1)',

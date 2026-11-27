@@ -18,6 +18,22 @@ describe('editor and live preview (FR-01–FR-05)', () => {
     expect(el.emptyHint.hidden).toBe(true)
   })
 
+  it('defers preview work so the input task is not blocked (NF-05)', async () => {
+    vi.useFakeTimers()
+    try {
+      const { app, el } = createApp()
+      const before = app.events.length
+      type(el, '# Deferred')
+      // The input handler returns without starting the render: the work runs
+      // only after a frame boundary and a task, leaving the editor to paint.
+      expect(app.events.slice(before).some((event) => event.type === 'render-start')).toBe(false)
+      await vi.advanceTimersByTimeAsync(50)
+      expect(app.events.slice(before).some((event) => event.type === 'render-start')).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('loads a selected file through the change event and replaces the document', async () => {
     const { el } = createApp()
     type(el, 'Old')

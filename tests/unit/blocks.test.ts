@@ -23,6 +23,34 @@ describe('top-level Markdown block splitting', () => {
     expect(splitMarkdownBlocks('- one\n- two\n\n> quoted')).toEqual(['- one\n- two\n', '> quoted'])
   })
 
+  it('keeps a loose unordered list together across blank lines', () => {
+    expect(splitMarkdownBlocks('- one\n\n- two\n\n- three')).toEqual([
+      '- one\n\n- two\n\n- three',
+    ])
+  })
+
+  it('keeps a loose ordered list together when the delimiter matches', () => {
+    expect(splitMarkdownBlocks('1. one\n\n2. two')).toEqual(['1. one\n\n2. two'])
+  })
+
+  it('does not merge lists that use different markers', () => {
+    expect(splitMarkdownBlocks('- one\n\n1. two')).toEqual(['- one\n', '1. two'])
+    expect(splitMarkdownBlocks('1. one\n\n2) two')).toEqual(['1. one\n', '2) two'])
+  })
+
+  it('keeps an indented continuation paragraph in the list block', () => {
+    expect(splitMarkdownBlocks('- one\n\n  second paragraph')).toEqual([
+      '- one\n\n  second paragraph',
+    ])
+  })
+
+  it('still separates a list from a following paragraph', () => {
+    expect(splitMarkdownBlocks('- one\n\nplain paragraph')).toEqual([
+      '- one\n',
+      'plain paragraph',
+    ])
+  })
+
   it('returns no blocks for an empty or blank document', () => {
     expect(splitMarkdownBlocks('')).toEqual([])
     expect(splitMarkdownBlocks('\n\n')).toEqual([])
