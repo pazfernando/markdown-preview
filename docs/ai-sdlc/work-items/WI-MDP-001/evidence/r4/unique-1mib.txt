@@ -1,0 +1,4 @@
+Unique-block 1 MiB fallback measurement
+profile: viewport 375x812, CDP Emulation.setCPUThrottlingRate rate=4
+fixture: unique paragraph per block, exactly 1,048,576 UTF-8 bytes
+result: {"elapsed":4045.8000000715256,"outcome":"render-error","editorLength":1048576}

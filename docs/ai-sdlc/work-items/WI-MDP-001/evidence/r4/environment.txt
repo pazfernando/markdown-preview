@@ -1,0 +1,19 @@
+root: /home/pazfernando/projects/markdown-preview
+branch: feat/wi-mdp-001
+base main: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+head before correction: 8679a5f44bb69dd6de7722479baadf2f54124d54
+head after implementation commit: 8afc6a398a156cf70ea8b8de4ed8030c42c09035
+remote: 0 entries
+identity: Fernando Paz <paz.fernando@gmail.com>
+uname: Linux fernando-OC 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+cpu: AMD Ryzen 7 7730U with Radeon Graphics
+node: v24.22.2
+npm: 11.19.1
+typescript: Version 7.0.2
+vite: vite/8.4.0 linux-x64 node-v24.22.2
+playwright: Version 1.65.1
+chromium: Chrome for Testing 159.0.8154.6 (playwright chromium v1255, chromium-headless-shell v1255)
+vitest: 5.1.2
+jsdom: 31.0.1
+markdown-it: 15.0.3
+dompurify: 3.5.0

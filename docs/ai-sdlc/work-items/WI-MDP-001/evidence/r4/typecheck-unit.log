@@ -1,0 +1,19 @@
+## typecheck
+
+> markdown-preview@0.1.0 typecheck
+> tsc --noEmit
+
+## unit
+
+> markdown-preview@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.1.2 /home/pazfernando/projects/markdown-preview
+
+
+ Test Files  5 passed (5)
+      Tests  96 passed (96)
+   Start at  10:51:38
+   Duration  1.22s (environment 77%, tests 17%, import 5%, transform 1%, worker 1%)
+

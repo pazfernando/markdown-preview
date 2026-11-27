@@ -1,0 +1,8 @@
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+044789407773c35fe1de22fbeda8fc6cf2517fa3e252c3ac4201f446e213524d  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r4.md
+0e9de11dd86404110ab448a0169e886392d0503c3c8af55a700bac0a946a8bef  docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
+8ea8d777689bf249c09815c48115e7a0cbc5d5d23a1e131909abb7b4f8f60fb6  docs/ai-sdlc/work-items/WI-MDP-001/implementation-decisions.md
+1119ad6628670f08e4a238e78d2ab73af8743c5f1c3a63a3217c84c13f98068a  docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md

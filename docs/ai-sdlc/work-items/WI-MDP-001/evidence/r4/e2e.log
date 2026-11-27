@@ -1,0 +1,104 @@
+
+> markdown-preview@0.1.0 test:e2e
+> playwright test
+
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build
+[WebServer] > npm run typecheck && vite build
+[WebServer] 
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 typecheck
+[WebServer] > tsc --noEmit
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 33 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist/index.html                  2.65 kB │ gzip:  1.02 kB
+[WebServer] dist/assets/index-CnzLGAYA.js  139.51 kB │ gzip: 56.86 kB
+[WebServer] 
+[WebServer] ✓ built in 92ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build:test
+[WebServer] > VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] dist-test/assets/test-hooks-dZLGmGwG.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] dist-test/assets/index-80JcwmSz.js       141.54 kB │ gzip: 57.71 kB
+[WebServer] 
+[WebServer] ✓ built in 104ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 preview:test
+[WebServer] > vite preview --outDir dist-test --port 4173 --strictPort
+[WebServer] 
+[WebServer]   ➜  Local:   http://localhost:4173/
+[WebServer]   ➜  Network: use --host to expose
+
+Running 46 tests using 1 worker
+
+  ✓   1 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 320 CSS px has no page overflow and keeps every surface reachable (249ms)
+  ✓   2 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 375 CSS px has no page overflow and keeps every surface reachable (198ms)
+  ✓   3 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 768 CSS px has no page overflow and keeps every surface reachable (149ms)
+  ✓   4 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 1280 CSS px has no page overflow and keeps every surface reachable (150ms)
+  ✓   5 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 160 CSS px has no page overflow (166ms)
+  ✓   6 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 188 CSS px has no page overflow (166ms)
+  ✓   7 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 384 CSS px has no page overflow (175ms)
+  ✓   8 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 640 CSS px has no page overflow (165ms)
+  ✓   9 tests/e2e/layout.spec.ts:105:1 › MDP-10: long code scrolls inside its block, not the page (162ms)
+  ✓  10 tests/e2e/layout.spec.ts:120:1 › MDP-10: controls meet 44x44 hit areas, including Retry in its error state (189ms)
+  ✓  11 tests/e2e/layout.spec.ts:146:1 › MDP-10: inline preview links meet the 44x44 hit area (242ms)
+  ✓  12 tests/e2e/layout.spec.ts:175:1 › MDP-10: distinct accessible names and semantic document output (169ms)
+  ✓  13 tests/e2e/layout.spec.ts:189:1 › MDP-10: text contrast meets 4.5:1 and the focus indicator meets 3:1 (132ms)
+MDP-10 tab order: body# -> button#open-file -> button#view-source -> button#view-preview -> textarea#editor -> body# -> button#open-file -> button#view-source
+MDP-10 preview tab order: div#preview -> a# -> pre# -> body# -> button#open-file -> button#view-source
+  ✓  14 tests/e2e/layout.spec.ts:246:1 › MDP-10: keyboard order reaches every surface without a trap (185ms)
+NF-05 1024 bytes, 20 edits: median 7.0 ms, max 34.2 ms, outcomes validated
+  ✓  15 tests/e2e/performance.spec.ts:32:1 › NF-05: 20 edits over a 1 KiB document complete within 500 ms (384ms)
+NF-05 102400 bytes, 20 edits: median 30.7 ms, max 68.4 ms, outcomes validated
+  ✓  16 tests/e2e/performance.spec.ts:43:1 › NF-05: 20 edits over a 100 KiB document complete within 500 ms (3.1s)
+NF-05 1048576 bytes, 20 edits: median 348.8 ms, max 448.1 ms, outcomes validated
+  ✓  17 tests/e2e/performance.spec.ts:54:1 › NF-05: 20 edits over a 1 MiB document complete within 500 ms (31.7s)
+MDP-01 render: 12.7 ms (validated)
+  ✓  18 tests/e2e/rendering.spec.ts:17:3 › typing and live preview › MDP-01: typing # Title renders a level-one heading within 500 ms (131ms)
+MDP-02 render: 453.3 ms (validated), editor 1048576 chars
+  ✓  19 tests/e2e/rendering.spec.ts:30:3 › typing and live preview › MDP-02: a 1 MiB paste is accepted without truncation and meets the latency budget (2.3s)
+  ✓  20 tests/e2e/rendering.spec.ts:59:3 › local file loading › MDP-03: a valid .MD file replaces the document and a BOM is not shown (148ms)
+MDP-03 1024 bytes: 2.2 ms from read start to load complete
+MDP-03 102400 bytes: 10.9 ms from read start to load complete
+MDP-03 1048576 bytes: 79.8 ms from read start to load complete
+  ✓  21 tests/e2e/rendering.spec.ts:70:3 › local file loading › MDP-03: valid 1 KiB, 100 KiB and 1 MiB files load within 1 second under 4x CPU (2.5s)
+  ✓  22 tests/e2e/rendering.spec.ts:98:3 › local file loading › MDP-03: a held read shows "Opening file…" and disables controls (150ms)
+  ✓  23 tests/e2e/rendering.spec.ts:125:3 › local file loading › MDP-04: invalid UTF-8 is rejected and the current document is preserved (120ms)
+  ✓  24 tests/e2e/rendering.spec.ts:139:3 › local file loading › MDP-05: a 1 MiB + 1 byte file is rejected; exactly 1 MiB remains eligible (593ms)
+  ✓  25 tests/e2e/rendering.spec.ts:159:3 › local file loading › MDP-15: a non-.md file is rejected with the exact message (119ms)
+  ✓  26 tests/e2e/rendering.spec.ts:172:3 › empty state and syntax baseline › MDP-09: deleting all text shows the empty hint outside the document (121ms)
+  ✓  27 tests/e2e/rendering.spec.ts:183:3 › empty state and syntax baseline › MDP-09: a zero-byte .md file shows the empty hint (117ms)
+  ✓  28 tests/e2e/rendering.spec.ts:194:3 › empty state and syntax baseline › MDP-12: each approved syntax fixture renders its specified output (202ms)
+  ✓  29 tests/e2e/resilience.spec.ts:16:3 › failure, retry and concurrency › MDP-13: a file-read failure preserves the document and the same file can be retried (130ms)
+MDP-13 parse failure surfaced after 9 ms wall clock, 0.3 ms in page
+  ✓  30 tests/e2e/resilience.spec.ts:35:3 › failure, retry and concurrency › MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers (160ms)
+MDP-13 never-completing render surfaced after 2301 ms wall clock, 2000.6 ms in page
+  ✓  31 tests/e2e/resilience.spec.ts:68:3 › failure, retry and concurrency › MDP-13: a sanitiser failure and a render that never completes both fail closed (2.5s)
+  ✓  32 tests/e2e/resilience.spec.ts:108:3 › failure, retry and concurrency › MDP-14: a delayed older render cannot overwrite a newer result (277ms)
+  ✓  33 tests/e2e/resilience.spec.ts:134:3 › failure, retry and concurrency › MDP-14: editing and file selection are disabled while a read is pending (139ms)
+  ✓  34 tests/e2e/resilience.spec.ts:157:3 › privacy, reload and connectivity › MDP-17: no content-bearing request occurs and no persistent draft storage exists (192ms)
+  ✓  35 tests/e2e/resilience.spec.ts:199:3 › privacy, reload and connectivity › MDP-17: a canary filename never appears in a request while a read is failing and retried (118ms)
+  ✓  36 tests/e2e/resilience.spec.ts:223:3 › cancelled picker › MDP-11: a change event with no files is a no-op (real native dialog cancellation is not automatable headlessly) (316ms)
+  ✓  37 tests/e2e/security.spec.ts:58:3 › rendered document safety › MDP-06: a typed and a file-loaded script tag stay inert literal text (121ms)
+  ✓  38 tests/e2e/security.spec.ts:71:3 › rendered document safety › MDP-07: an onerror image pasted and loaded is inert and makes no request (122ms)
+  ✓  39 tests/e2e/security.spec.ts:90:3 › rendered document safety › MDP-08: a javascript: link has no actionable destination and does not navigate (257ms)
+  ✓  40 tests/e2e/security.spec.ts:110:3 › rendered document safety › MDP-16: simulated hostile parser output is sanitised on the render path (120ms)
+  ✓  41 tests/e2e/security.spec.ts:158:3 › rendered document safety › MDP-16: a forced post-insertion violation clears the output immediately (164ms)
+  ✓  42 tests/e2e/smoke.spec.ts:7:3 › build and delivery guarantees › ordinary build contains no test bridge, inline script or inline style (3ms)
+  ✓  43 tests/e2e/smoke.spec.ts:25:3 › build and delivery guarantees › served page has a strict CSP without unsafe-inline or unsafe-eval (103ms)
+  ✓  44 tests/e2e/smoke.spec.ts:47:3 › build and delivery guarantees › CSP blocks an inline script injected into the page (201ms)
+  ✓  45 tests/e2e/smoke.spec.ts:59:3 › build and delivery guarantees › application source contains no network, storage or beacon API (2ms)
+  ✓  46 tests/e2e/smoke.spec.ts:81:3 › build and delivery guarantees › no request is made after load, and canaries never appear in a request (NF-06) (120ms)
+
+  46 passed (52.1s)
