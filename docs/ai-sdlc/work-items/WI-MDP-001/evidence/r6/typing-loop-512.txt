@@ -1,0 +1,36 @@
+Captured stdout — controlled 20-edit typing loop at the 512 KiB ceiling
+(524,288-byte repeated-paragraph fixture), Chromium headless-shell, 375x812,
+Emulation.setCPUThrottlingRate(4). Executed 2026-11-27 during r6 against the
+final source; values transcribed verbatim, not re-executed.
+
+Method: setSelectionRange to the end, then page.keyboard.type('x') (a real
+trusted key event), input captured in the capture phase, first animation frame
+recorded, terminal = app 'validated' or 'render-error' for the same revision.
+"display" = input event to first animation frame; "preview" = input event to
+the latest-preview terminal event.
+
+edit 0: select 34ms probe 5ms keyboard 330ms finish 4ms | display 223 preview 195 outcome validated rev 2/2
+edit 1: select 2ms probe 1ms keyboard 317ms finish 7ms | display 239 preview 211 outcome validated rev 3/3
+edit 2: select 2ms probe 1ms keyboard 335ms finish 4ms | display 254 preview 218 outcome validated rev 4/4
+edit 3: select 3ms probe 1ms keyboard 334ms finish 5ms | display 250 preview 219 outcome validated rev 5/5
+edit 4: select 1ms probe 2ms keyboard 276ms finish 60ms | display 260 preview 228 outcome validated rev 6/6
+edit 5: select 1ms probe 1ms keyboard 322ms finish 5ms | display 248 preview 215 outcome validated rev 7/7
+edit 6: select 1ms probe 4ms keyboard 324ms finish 3ms | display 249 preview 214 outcome validated rev 8/8
+edit 7: select 1ms probe 1ms keyboard 259ms finish 61ms | display 244 preview 211 outcome validated rev 9/9
+edit 8: select 4ms probe 2ms keyboard 317ms finish 1ms | display 242 preview 209 outcome validated rev 10/10
+edit 9: select 1ms probe 0ms keyboard 425ms finish 9ms | display 349 preview 320 outcome validated rev 11/11
+edit 10: select 7ms probe 6ms keyboard 294ms finish 5ms | display 215 preview 183 outcome validated rev 12/12
+edit 11: select 4ms probe 7ms keyboard 224ms finish 58ms | display 201 preview 171 outcome validated rev 13/13
+edit 12: select 5ms probe 7ms keyboard 296ms finish 6ms | display 219 preview 187 outcome validated rev 14/14
+edit 13: select 7ms probe 1ms keyboard 290ms finish 7ms | display 214 preview 182 outcome validated rev 15/15
+edit 14: select 2ms probe 1ms keyboard 286ms finish 4ms | display 211 preview 178 outcome validated rev 16/16
+edit 15: select 2ms probe 0ms keyboard 291ms finish 4ms | display 216 preview 184 outcome validated rev 17/17
+edit 16: select 1ms probe 0ms keyboard 227ms finish 55ms | display 210 preview 179 outcome validated rev 18/18
+edit 17: select 1ms probe 1ms keyboard 244ms finish 58ms | display 227 preview 194 outcome validated rev 19/19
+edit 18: select 4ms probe 0ms keyboard 492ms finish 8ms | display 405 preview 365 outcome validated rev 20/20
+edit 19: select 7ms probe 6ms keyboard 311ms finish 77ms | display 281 preview 244 outcome validated rev 21/21
+
+Summary: 20/20 validated, 0 truncations (each edit added exactly one character),
+display 201-405 ms (median 244 ms), latest preview 171-365 ms (median 211 ms).
+The preview budget is met for this repeated-paragraph fixture; the 100 ms
+editor-display budget is not met, consistent with the native floor below.

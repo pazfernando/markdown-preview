@@ -1,0 +1,778 @@
+{
+  "browser": "159.0.8154.6",
+  "ceiling": 524288,
+  "pipeline": {
+    "unique": [
+      {
+        "parse": 418.89999997615814,
+        "sanitize": 660.9000000953674,
+        "preValidate": 85.09999990463257,
+        "insert": 44.300000071525574,
+        "postValidate": 70.60000002384186,
+        "htmlLen": 694570,
+        "elements": 18409,
+        "total": 1287.8000000715256
+      },
+      {
+        "parse": 246.69999992847443,
+        "sanitize": 529.1000000238419,
+        "preValidate": 81,
+        "insert": 40.199999928474426,
+        "postValidate": 71.40000009536743,
+        "htmlLen": 694570,
+        "elements": 18409,
+        "total": 974.6999999284744
+      }
+    ],
+    "repeat": [
+      {
+        "parse": 254.30000007152557,
+        "sanitize": 708.7999999523163,
+        "preValidate": 97,
+        "insert": 37.10000002384186,
+        "postValidate": 42.800000071525574,
+        "htmlLen": 769848,
+        "elements": 26547,
+        "total": 1150.2000000476837
+      },
+      {
+        "parse": 234.39999997615814,
+        "sanitize": 570.2999999523163,
+        "preValidate": 63.39999997615814,
+        "insert": 50.700000047683716,
+        "postValidate": 52.09999990463257,
+        "htmlLen": 769848,
+        "elements": 26547,
+        "total": 980.3999999761581
+      }
+    ]
+  },
+  "native": {
+    "setValue": [
+      444.2999999523163,
+      466.2000000476837,
+      383.60000002384186
+    ],
+    "single": [
+      407.39999997615814,
+      517.6000000238419,
+      455.2999999523163
+    ]
+  },
+  "app": {
+    "unique512": {
+      "paste": [
+        {
+          "handlerMs": 12,
+          "inputToPainted": 1337.3999999761581,
+          "inputToTerminal": 946.6000000238419,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 40.40000009536743,
+          "inputToPainted": 1425.2000000476837,
+          "inputToTerminal": 912.7000000476837,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 42.60000002384186,
+          "inputToPainted": 1270.3000000715256,
+          "inputToTerminal": 909,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 34.10000002384186,
+          "inputToPainted": 1208.4000000953674,
+          "inputToTerminal": 848.7000000476837,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 33.800000071525574,
+          "inputToPainted": 1394.8000000715256,
+          "inputToTerminal": 869.5,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 38.5,
+          "inputToPainted": 1281.7999999523163,
+          "inputToTerminal": 905.5,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 34.699999928474426,
+          "inputToPainted": 1309.7999999523163,
+          "inputToTerminal": 931.5,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 34.89999997615814,
+          "inputToPainted": 1452.6000000238419,
+          "inputToTerminal": 863.2999999523163,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 45.10000002384186,
+          "inputToPainted": 1469.6999999284744,
+          "inputToTerminal": 1031.1999999284744,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 35.5,
+          "inputToPainted": 1286.9000000953674,
+          "inputToTerminal": 914.7000000476837,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 364331
+        },
+        {
+          "handlerMs": 37.200000047683716,
+          "inputToPainted": 1405.7000000476837,
+          "inputToTerminal": 895.9000000953674,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 41.40000009536743,
+          "inputToPainted": 1325.5,
+          "inputToTerminal": 951.2000000476837,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 34.5,
+          "inputToPainted": 1246.1000000238419,
+          "inputToTerminal": 873.3999999761581,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 36.60000002384186,
+          "inputToPainted": 1384.1000000238419,
+          "inputToTerminal": 865,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 40.200000047683716,
+          "inputToPainted": 1294.2999999523163,
+          "inputToTerminal": 910.2000000476837,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 35.699999928474426,
+          "inputToPainted": 1265.6999999284744,
+          "inputToTerminal": 895.6000000238419,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 35.700000047683716,
+          "inputToPainted": 1423.7999999523163,
+          "inputToTerminal": 923.2000000476837,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 41.5,
+          "inputToPainted": 1300.5,
+          "inputToTerminal": 928.5,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 34.800000071525574,
+          "inputToPainted": 1258.9000000953674,
+          "inputToTerminal": 871.3000000715256,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        },
+        {
+          "handlerMs": 35.89999997615814,
+          "inputToPainted": 1385.3999999761581,
+          "inputToTerminal": 867.6000000238419,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 364332
+        }
+      ],
+      "typing": [
+        {
+          "handlerMs": 41.10000002384186,
+          "inputToPainted": 1327,
+          "inputToTerminal": 954.6000000238419,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 48.59999990463257,
+          "inputToPainted": 1326,
+          "inputToTerminal": 942.5,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 40.10000002384186,
+          "inputToPainted": 1412.8999999761581,
+          "inputToTerminal": 885.8999999761581,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 41.39999997615814,
+          "inputToPainted": 1255.6000000238419,
+          "inputToTerminal": 883.8000000715256,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 49,
+          "inputToPainted": 1334.1000000238419,
+          "inputToTerminal": 940.7000000476837,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 40.5,
+          "inputToPainted": 1420.1000000238419,
+          "inputToTerminal": 912.6000000238419,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 40.300000071525574,
+          "inputToPainted": 1269.8999999761581,
+          "inputToTerminal": 871,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 47.799999952316284,
+          "inputToPainted": 1301.7999999523163,
+          "inputToTerminal": 934,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 39.5,
+          "inputToPainted": 1412.0999999046326,
+          "inputToTerminal": 913.7999999523163,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 39.39999997615814,
+          "inputToPainted": 1257.0999999046326,
+          "inputToTerminal": 889.5,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 46.40000009536743,
+          "inputToPainted": 1312.3000000715256,
+          "inputToTerminal": 951.4000000953674,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 39.89999997615814,
+          "inputToPainted": 1397.1999999284744,
+          "inputToTerminal": 883.5999999046326,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 39.700000047683716,
+          "inputToPainted": 1268.6000000238419,
+          "inputToTerminal": 903.4000000953674,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 52.89999997615814,
+          "inputToPainted": 1302.3999999761581,
+          "inputToTerminal": 948.2999999523163,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 54.39999997615814,
+          "inputToPainted": 1423,
+          "inputToTerminal": 923,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 38.200000047683716,
+          "inputToPainted": 1230.8999999761581,
+          "inputToTerminal": 867.3000000715256,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 50.199999928474426,
+          "inputToPainted": 1314.6999999284744,
+          "inputToTerminal": 942.6999999284744,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 39.799999952316284,
+          "inputToPainted": 1402,
+          "inputToTerminal": 901.2999999523163,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 39.299999952316284,
+          "inputToPainted": 1247.7999999523163,
+          "inputToTerminal": 884.1000000238419,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        },
+        {
+          "handlerMs": 50,
+          "inputToPainted": 1266.5,
+          "inputToTerminal": 906.7000000476837,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 364330
+        }
+      ]
+    },
+    "repeat512": {
+      "paste": [
+        {
+          "handlerMs": 14.400000095367432,
+          "inputToPainted": 615,
+          "inputToTerminal": 177.70000004768372,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 50.200000047683716,
+          "inputToPainted": 782.2999999523163,
+          "inputToTerminal": 234.5,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 58.5,
+          "inputToPainted": 666,
+          "inputToTerminal": 229.5,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 50,
+          "inputToPainted": 639.7000000476837,
+          "inputToTerminal": 207.79999995231628,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 50.200000047683716,
+          "inputToPainted": 665.8000000715256,
+          "inputToTerminal": 217.39999997615814,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 51.60000002384186,
+          "inputToPainted": 899,
+          "inputToTerminal": 244.89999997615814,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 57.299999952316284,
+          "inputToPainted": 649.6000000238419,
+          "inputToTerminal": 225.60000002384186,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 47.10000002384186,
+          "inputToPainted": 648.1000000238419,
+          "inputToTerminal": 209.79999995231628,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 48.700000047683716,
+          "inputToPainted": 637,
+          "inputToTerminal": 207.70000004768372,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 48.10000002384186,
+          "inputToPainted": 826.1999999284744,
+          "inputToTerminal": 227.39999997615814,
+          "terminal": "validated",
+          "editorChars": 524290,
+          "previewChars": 325205
+        },
+        {
+          "handlerMs": 57.10000002384186,
+          "inputToPainted": 655,
+          "inputToTerminal": 225.10000002384186,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 48.5,
+          "inputToPainted": 622,
+          "inputToTerminal": 206.39999997615814,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 48.5,
+          "inputToPainted": 626.2000000476837,
+          "inputToTerminal": 210.20000004768372,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 49.39999997615814,
+          "inputToPainted": 804.6000000238419,
+          "inputToTerminal": 262.39999997615814,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 56.60000002384186,
+          "inputToPainted": 639.8999999761581,
+          "inputToTerminal": 220.80000007152557,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 60.5,
+          "inputToPainted": 643.8999999761581,
+          "inputToTerminal": 230.79999995231628,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 49.200000047683716,
+          "inputToPainted": 635.2000000476837,
+          "inputToTerminal": 214.20000004768372,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 47.699999928474426,
+          "inputToPainted": 775.3999999761581,
+          "inputToTerminal": 214.79999995231628,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 55.60000002384186,
+          "inputToPainted": 646.6999999284744,
+          "inputToTerminal": 225.10000002384186,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        },
+        {
+          "handlerMs": 47.60000002384186,
+          "inputToPainted": 626.5,
+          "inputToTerminal": 207.79999995231628,
+          "terminal": "validated",
+          "editorChars": 524291,
+          "previewChars": 325206
+        }
+      ],
+      "typing": [
+        {
+          "handlerMs": 52.200000047683716,
+          "inputToPainted": 811.7999999523163,
+          "inputToTerminal": 213.89999997615814,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.5,
+          "inputToPainted": 634.9000000953674,
+          "inputToTerminal": 211.20000004768372,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.60000002384186,
+          "inputToPainted": 797.6000000238419,
+          "inputToTerminal": 222.10000002384186,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.39999997615814,
+          "inputToPainted": 627.6999999284744,
+          "inputToTerminal": 217,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.59999990463257,
+          "inputToPainted": 761.7999999523163,
+          "inputToTerminal": 318.6999999284744,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 51,
+          "inputToPainted": 796.6000000238419,
+          "inputToTerminal": 220.90000009536743,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.5,
+          "inputToPainted": 624.6000000238419,
+          "inputToTerminal": 211.5,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.89999997615814,
+          "inputToPainted": 709,
+          "inputToTerminal": 269.2999999523163,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 54,
+          "inputToPainted": 810.2000000476837,
+          "inputToTerminal": 229.29999995231628,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.5,
+          "inputToPainted": 638.3000000715256,
+          "inputToTerminal": 210.5,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.5,
+          "inputToPainted": 697.4000000953674,
+          "inputToTerminal": 267.7000000476837,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.299999952316284,
+          "inputToPainted": 768.2999999523163,
+          "inputToTerminal": 216.69999992847443,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.700000047683716,
+          "inputToPainted": 642,
+          "inputToTerminal": 213.70000004768372,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.90000009536743,
+          "inputToPainted": 701.7000000476837,
+          "inputToTerminal": 284.90000009536743,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 70.89999997615814,
+          "inputToPainted": 798.1000000238419,
+          "inputToTerminal": 235.10000002384186,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 53.200000047683716,
+          "inputToPainted": 670,
+          "inputToTerminal": 213.10000002384186,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 53.90000009536743,
+          "inputToPainted": 721.1000000238419,
+          "inputToTerminal": 278.3000000715256,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 52.199999928474426,
+          "inputToPainted": 764,
+          "inputToTerminal": 211.89999997615814,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 54.299999952316284,
+          "inputToPainted": 671.5999999046326,
+          "inputToTerminal": 222.59999990463257,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        },
+        {
+          "handlerMs": 59,
+          "inputToPainted": 786.2000000476837,
+          "inputToTerminal": 355.2999999523163,
+          "terminal": "validated",
+          "editorChars": 524289,
+          "previewChars": 325204
+        }
+      ]
+    }
+  },
+  "summary": {
+    "unique512.paste": {
+      "inputToPainted": {
+        "min": 1208.4,
+        "median": 1325.5,
+        "max": 1469.7
+      },
+      "inputToTerminal": {
+        "min": 848.7,
+        "median": 909,
+        "max": 1031.2
+      },
+      "outcomes": [
+        "validated"
+      ]
+    },
+    "unique512.typing": {
+      "inputToPainted": {
+        "min": 1230.9,
+        "median": 1314.7,
+        "max": 1423
+      },
+      "inputToTerminal": {
+        "min": 867.3,
+        "median": 912.6,
+        "max": 954.6
+      },
+      "outcomes": [
+        "validated"
+      ]
+    },
+    "repeat512.paste": {
+      "inputToPainted": {
+        "min": 615,
+        "median": 648.1,
+        "max": 899
+      },
+      "inputToTerminal": {
+        "min": 177.7,
+        "median": 220.8,
+        "max": 262.4
+      },
+      "outcomes": [
+        "validated"
+      ]
+    },
+    "repeat512.typing": {
+      "inputToPainted": {
+        "min": 624.6,
+        "median": 721.1,
+        "max": 811.8
+      },
+      "inputToTerminal": {
+        "min": 210.5,
+        "median": 222.1,
+        "max": 355.3
+      },
+      "outcomes": [
+        "validated"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+Captured stdout — 512 KiB pipeline microbenchmark
+Executed 2026-11-27 during r6 (pre-ceiling-edit render pipeline; r6 changed only
+the file-ceiling constant/message and added a post-insertion deadline check, so
+these costs are unchanged). Chromium headless-shell, 375x812, 4x CPU throttle.
+Values in ms; transcribed verbatim, not re-executed.
+
+{
+  "parseMarkdown": 321.8,
+  "sanitizeStringCurrent": 582.7,
+  "elements": 18409,
+  "innerHTMLParseOnly": 97.3,
+  "sanitizeStringWarm": 519.5,
+  "validatePreParsedDom": 75.0,
+  "parsePlusValidateFloor": 160.2,
+  "blocks": {
+    "count": 4603,
+    "splitMs": 10.6,
+    "totalParse": 407.1,
+    "totalSan": 1858.2,
+    "total": 2275.1
+  },
+  "sanitizePlain600kSingleElement": 4.9
+}
+
+Reading:
+- DOMPurify's per-element work, not HTML parsing, dominates: parsing the
+  694,570-byte parser output costs 97.3 ms, while the full sanitise call costs
+  519.5-582.7 ms over 18,409 elements.
+- The per-block path is worse for mostly-unique content because per-call
+  overhead is paid 4,603 times: 2,275.1 ms in total.
+- The measured floor for a pipeline that parsed and allowlist-validated the
+  whole document without DOMPurify's per-element engine was 160.2 ms, which is
+  the only measured basis suggesting a sub-500 ms path is physically possible.
+  It is not an implemented or proven replacement.

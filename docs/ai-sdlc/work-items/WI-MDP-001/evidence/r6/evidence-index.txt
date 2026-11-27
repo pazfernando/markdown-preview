@@ -1,0 +1,20 @@
+WI-MDP-001 correction r6 — evidence index
+generated: 2026-11-27T18:34:33Z
+code revision: 7509f8c8ef1d8a06ea52d220cbfd625b61e6f443
+note: this index file is excluded from its own hash listing.
+
+SHA-256 (evidence files):
+1bf692f5d4ac3436f97368cf884ab6966acf60b12c697e4502daaf4f4427b057  e2e-partial.log
+4203bdd5f8d785447fe2cf371e00e2a001f250643b969e551d4f1be496f2bf74  environment.txt
+cfd2b6705becbaf521d73e1710e2b5e88ecd75bdcf9d71773d8aef43944c1416  isolated-fill-stall-debug.extract.txt
+6375f68eba868b6594393d8ae0f4591a858a1b6886255b18d43cc8b9130ec93e  measurements-baseline-512.json
+63c079497ea385d57d4b3a9844bd430a031793a53a635661136263d3201ae461  measure-r6.mjs
+cc5cb617c172483ac6280031995bf71930f44e5c40587c49035e80bbb3dac3a5  native-and-app-display-512.json
+124ea32868d5fcfe391c5d6d626f9d0310c365822e16602ac2bbcc5384285c1f  pipeline-microbench-512.txt
+24f5d1c0880c01a516163bc022bcb9bfbc5a13c86abfa7b649e230a0416429b5  revisions.txt
+cf02b5cde54ff9435d7492c562449438b23be79768040c516f59caec9362a164  trusted-paste-characterisation.txt
+2339de0d635ce2d5b07f46a13eaf463905fa0680c07239ba08bac9229fa5144c  typecheck-unit.log
+70dabd9064b5acbc62860ce5ec119981d216825448429e5f07dd77c21647387a  typing-loop-512.txt
+
+SHA-256 (report):
+99bc793f01f4daac01328a6b05e7b1d45113d28e2dcf0ae4e58d2e356551be45  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r6.md

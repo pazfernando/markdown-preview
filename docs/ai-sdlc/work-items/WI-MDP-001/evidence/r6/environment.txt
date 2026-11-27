@@ -1,0 +1,19 @@
+Linux fernando-OC 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 7730U with Radeon Graphics
+CPU(s) scaling MHz:                      65%
+
+v24.22.2
+11.19.1
+
+Version 7.0.2
+vite/8.4.0 linux-x64 node-v24.22.2
+vitest/5.1.2 linux-x64 node-v24.22.2
+Version 1.65.1
+
+markdown-it ^15.0.3 dompurify ^3.5.0
+
+Fernando Paz
+paz.fernando@gmail.com
+Remote: none

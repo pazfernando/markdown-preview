@@ -1,0 +1,20 @@
+Trimmed extract of a DEBUG=pw:api run of the isolated 512 KiB typing test against the dev server.
+Full DEBUG log was 645 KB; the last action before the 200 s shell timeout is retained.
+The matching full run is recorded in the report; this extract was not re-executed.
+----
+
+Running 1 test using 1 worker
+
+  pw:api => browserType.launch started +0ms
+  pw:api <= browserType.launch succeeded +52ms
+  pw:api => browser.newContext started +4ms
+  pw:api <= browser.newContext succeeded +6ms
+  pw:api => browserContext.newPage started +3ms
+...
+19:  pw:api => page.waitForFunction started +2ms
+20:  pw:api <= page.waitForFunction succeeded +19ms
+22:  pw:api Expect "toBeVisible" locator('#editor') with timeout 10000ms +1ms
+26:  pw:api Expect "toBeVisible" locator('#open-file') with timeout 10000ms +1ms
+33:  pw:api => locator.fill started +5ms
+36:  pw:api   fill("A paragraph with **strong** and *emphasis* and a [link](https://example.org).
+13309:  pw:api attempting fill action +26ms

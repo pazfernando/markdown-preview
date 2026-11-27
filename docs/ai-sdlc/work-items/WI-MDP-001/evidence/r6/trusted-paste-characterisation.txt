@@ -1,0 +1,37 @@
+Trusted browser text-insertion path (`Input.insertText` via CDP)
+=========================================================================
+Captured stdout, executed 2026-11-27 during r6 against the final source.
+Values transcribed verbatim, not re-executed. Chromium headless-shell 159,
+375x812, Emulation.setCPUThrottlingRate(4), fresh page per size, editor
+focused, app test bridge event log cleared before the insertion.
+
+This is the trusted path Playwright's `locator.fill()` uses. It is also the
+closest available automation to a real paste of a large clipboard payload.
+
+Throttled (4x):
+{"size":1024,"throttle":true,"ms":24,"error":null,"crashed":false,"state":{"editorLength":1024,"inputEvents":37,"revisions":[1,2,3,4],"validated":1,"renderErrors":0}}
+{"size":102400,"throttle":true,"ms":19623,"error":null,"crashed":false,"state":{"editorLength":102400,"inputEvents":3889,"revisions":[1,2,3,4],"validated":1,"renderErrors":0}}
+{"size":524288,"throttle":true,"ms":277264,"error":"Error: cdpSession.send: Target page, context or browser has been closed","crashed":false,"state":{"error":"Error: page.waitForTimeout: Target page, context or browser has been closed"}}
+
+Unthrottled:
+- The unthrottled comparison run was interrupted by the bounded-report instruction. No unthrottled result is claimed or inferred.
+
+Separate confirmation that the same 512 KiB path is the stall, not the typing
+probe: an isolated DEBUG=pw:api run of the committed "20 typing edits" test
+stopped at `locator.fill` ("attempting fill action +26ms") and did not finish
+within a 200 s shell timeout (see isolated-fill-stall-debug.extract.txt). The
+controlled typing loop, which places the fixture by value assignment and then
+uses real key events, completed 20/20 edits in about 7 s (typing-loop-512.txt).
+
+Interpretation limits:
+- The 1 KiB insertion produced 37 input events for one insertText call; 100 KiB
+  produced 3,889. The event count scales with size, so the browser editing path
+  is emitting many input events for a single large insertion. The application
+  coalesces renders, but the input-event storm and the resulting native
+  textarea work are outside the application's control.
+- No product defect is asserted here. What is established is that automated
+  trusted-paste evidence at 512 KiB could not be obtained in this environment,
+  and that `fill()` must not be used to place the ceiling fixture.
+- QA must reproduce a real clipboard paste (or an equivalent trusted insertion)
+  on a real browser profile, and decide whether the product needs an explicit
+  paste handler that inserts the clipboard text once. None was implemented.

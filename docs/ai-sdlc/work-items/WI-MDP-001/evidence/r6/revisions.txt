@@ -1,0 +1,26 @@
+WI-MDP-001 correction r6 — exact revisions
+date: 2026-11-27T18:10:58Z
+root: /home/pazfernando/projects/markdown-preview
+git top-level: /home/pazfernando/projects/markdown-preview
+branch: feat/wi-mdp-001
+HEAD at preflight: 3f0615b8b9f59c9f76eb690b4a8caeef0d735945
+base main: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+remote: none
+
+ancestry:
+  base main is ancestor of HEAD: yes
+  r5 code b1ec11a is ancestor of HEAD: yes
+  r5 evidence 3f0615b is ancestor of HEAD: yes
+
+input hashes:
+39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+ec940cf9313a74e45887048da000fe1e65bcc6cd7b30fd3a1106f28bc3242ad1  docs/ai-sdlc/PROJECT.md
+340e59a2acb0ee8374116692e467a32f533db9fabf7406ff14be64c0a7814923  docs/ai-sdlc/GLOSSARY.md
+d6bb8963fc4ebaced407dc34be612e59073d17e4224e1de9c9197032e4d82580  docs/ai-sdlc/PRODUCT_CONSTRAINTS.md
+7c42d58d998dd599bc55eab1ac64bcbb1dc4724e948f371fb7d3ac0f7f627f60  docs/ai-sdlc/scope-2026-11-26.md
+bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+f83401b1265780d622013bcd0b6beba483f762a6c860b53e9127c09add7dae7f  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r5.md
+02addeabef65fa9fd3bd330f18dd98fa0a4c85e2fbd38b84fe5e82d2a098f377  docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r5.md
+0fc27d1306787076bd8048ef8ca43b19518e95c18eceefbd96826817aa845bb0  docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
