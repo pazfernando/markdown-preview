@@ -1,0 +1,13 @@
+
+> markdown-preview@0.1.0 typecheck
+> tsc --noEmit
+
+
+ RUN  v5.1.2 /home/pazfernando/projects/markdown-preview
+
+
+ Test Files  6 passed (6)
+      Tests  110 passed (110)
+   Start at  12:22:40
+   Duration  1.63s (environment 75%, tests 19%, import 4%, transform 1%, worker 1%)
+

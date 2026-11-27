@@ -1,0 +1,46 @@
+date_utc: 2026-11-27T17:23:14Z
+branch: feat/wi-mdp-001
+code_revision: b1ec11a7ff65cd3d335115661087ca403a5a5d33
+code_revision_parent: 956689b45362cc1f1cfd1b8e7152a89034ecafcb
+base_main: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+runtime_model: nan/deepseek-v4-flash
+
+=== code_revision ===
+b1ec11a Preserve document semantics on the memoised path and unblock the editor paint for WI-MDP-001
+ src/app.ts                           |  45 ++++++++++++--
+ src/blocks.ts                        | 111 +++++++++++++++++++++++++++++++---
+ src/parser.ts                        |  58 ++++++++++++++++++
+ src/preview-controller.ts            |  33 ++++++++---
+ tests/e2e/semantics.spec.ts          |  58 ++++++++++++++++++
+ tests/unit/app.test.ts               |  16 +++++
+ tests/unit/block-equivalence.test.ts | 112 +++++++++++++++++++++++++++++++++++
+ tests/unit/blocks.test.ts            |  28 +++++++++
+ tests/unit/xss.test.ts               |  16 +++++
+ 9 files changed, 456 insertions(+), 21 deletions(-)
+
+=== sha256 of changed source/test files at code_revision ===
+46dcbb3ceb4df5d9822166a364b4a36d93df226e85e56aaa242f2826985da3bd  src/app.ts
+2b9ffd06f988a3fcb10acf3284107548bdac6715c34b8dcdbd12010083302b1a  src/blocks.ts
+39754976a7054ddd87b2e5e1b4669c3952cd1f9b5bf25a5fb0127859260f4673  src/parser.ts
+13681e326db6ecf19c2e5b46e296407b4882be23eac6c3b797f61483fa369a49  src/preview-controller.ts
+52e3960e2778a687b96e760f2a872cbd6b32cc2722fe150a966ffbc712e449a5  tests/unit/app.test.ts
+e63b88d9cdca194eb2bafcf523327e12a68b0cc1c1d6bbd77e72e05a4c285a46  tests/unit/blocks.test.ts
+ba0ee90a3d3d8b4265862d526f62b0e395152312bee977a37c603d722363fa4e  tests/unit/xss.test.ts
+d6360390efd84a1f1a6f6dd55961450686fb38e708f177b00b8f77d22819e616  tests/unit/block-equivalence.test.ts
+fece90a0a3949275602ec50ecd6550ce0bdac4cfbb4bc40e42091d62d13117ee  tests/e2e/semantics.spec.ts
+
+=== sha256 of report and evidence ===
+54d16327b5e9617e2522236f7cfab96d68741b6c307174e50237838a46ea01b8  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r5.md
+e950c420df1920c6e58f4c674b1ed7ce5bfb33a67aafebd1bc230a39d699434f  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r5/environment.txt
+6c48ea268c553892aaf1d12a47b78efb3941fd41393d18d36b97a2f3713df775  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r5/revisions.txt
+558820f58f92d0bb3ab2ec2153516b9afcb3537e0a0edaea034c8588986f812b  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r5/measure-r5.mjs
+5398aa6a790827a97344c52062205895cb9e662d42daba83e92197682007d5aa  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r5/measurements.json
+cf7cd349d6a89d00e1ffbd3c857dba9e7bdfcf4fd3fefa6f9b9990f41e69e88d  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r5/playwright.r5.config.ts
+d09ec9ac6d644b80b675e9b68b65f5f118df7d24a29e51ea0fa24378fda8efc2  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r5/e2e.log
+d15c2c22fef3b603e11df1447e4cec7bfee7c547dc21fd810d90dc52e94675ab  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r5/typecheck-unit.log
+
+=== checks executed ===
+npm run typecheck: exit 0 (evidence/r5/typecheck-unit.log)
+npx vitest run: 6 files, 110 tests passed
+playwright r5 config: 49 passed (51.8s), exit 0 (evidence/r5/e2e.log)
+measure-r5.mjs: evidence/r5/measurements.json

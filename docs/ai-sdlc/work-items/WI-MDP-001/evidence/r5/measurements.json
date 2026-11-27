@@ -1,0 +1,223 @@
+{
+  "browser": "159.0.8154.6",
+  "profile": {
+    "viewport": "375x812",
+    "cpuThrottle": 4
+  },
+  "coldUnique1MiB": {
+    "elapsed": 2182.8,
+    "terminal": "validated",
+    "detail": null
+  },
+  "nativeTextareaFrameLatency": {
+    "1KiB": {
+      "min": 9.2,
+      "median": 16,
+      "max": 16.3
+    },
+    "100KiB": {
+      "min": 85.3,
+      "median": 104.6,
+      "max": 108
+    },
+    "256KiB": {
+      "min": 262.8,
+      "median": 270,
+      "max": 287.9
+    },
+    "512KiB": {
+      "min": 423.9,
+      "median": 576.7,
+      "max": 599.9
+    },
+    "1MiB": {
+      "min": 901.8,
+      "median": 982.5,
+      "max": 1086.8
+    }
+  },
+  "pipeline": {
+    "repeat100KiB": [
+      {
+        "parse": 64.8,
+        "sanitize": 115.4,
+        "preValidate": 13.8,
+        "insert": 6.1,
+        "postValidate": 8.6,
+        "total": 210.1
+      },
+      {
+        "parse": 48.8,
+        "sanitize": 109.4,
+        "preValidate": 12.4,
+        "insert": 5.4,
+        "postValidate": 11,
+        "total": 188
+      }
+    ],
+    "repeat1MiB": [
+      {
+        "parse": 564,
+        "sanitize": 1121.5,
+        "preValidate": 191,
+        "insert": 116.1,
+        "postValidate": 100.2,
+        "total": 2107
+      },
+      {
+        "parse": 440.8,
+        "sanitize": 1090.8,
+        "preValidate": 110,
+        "insert": 88.3,
+        "postValidate": 82.6,
+        "total": 1826
+      }
+    ],
+    "unique100KiB": [
+      {
+        "parse": 35.5,
+        "sanitize": 88.6,
+        "preValidate": 14.1,
+        "insert": 3.7,
+        "postValidate": 11.4,
+        "total": 154.3
+      },
+      {
+        "parse": 34.1,
+        "sanitize": 92.1,
+        "preValidate": 16.8,
+        "insert": 6,
+        "postValidate": 13.1,
+        "total": 163.2
+      }
+    ],
+    "unique1MiB": [
+      {
+        "parse": 331.7,
+        "sanitize": 1044.6,
+        "preValidate": 160.3,
+        "insert": 103.4,
+        "postValidate": 146,
+        "total": 1802.3
+      },
+      {
+        "parse": 334.9,
+        "sanitize": 919.2,
+        "preValidate": 145.2,
+        "insert": 66.9,
+        "postValidate": 127.8,
+        "total": 1603.1
+      }
+    ]
+  },
+  "perBlockVsWhole": {
+    "repeat100KiB": [
+      {
+        "blocks": 1297,
+        "parse": 111.1,
+        "sanitize": 432.8,
+        "validate": 35.2,
+        "total": 607.1
+      },
+      {
+        "blocks": 1297,
+        "parse": 98.9,
+        "sanitize": 384.3,
+        "validate": 31.9,
+        "total": 535
+      }
+    ],
+    "repeat1MiB": [
+      {
+        "blocks": 13274,
+        "parse": 1334.8,
+        "sanitize": 5491.1,
+        "validate": 392.1,
+        "total": 7487.6
+      },
+      {
+        "blocks": 13274,
+        "parse": 2023.5,
+        "sanitize": 8208.7,
+        "validate": 635.9,
+        "total": 11312.9
+      }
+    ],
+    "unique100KiB": [
+      {
+        "blocks": 928,
+        "parse": 63.1,
+        "sanitize": 300.6,
+        "validate": 23.1,
+        "total": 401.8
+      },
+      {
+        "blocks": 928,
+        "parse": 76.4,
+        "sanitize": 296.3,
+        "validate": 20.1,
+        "total": 410
+      }
+    ],
+    "unique1MiB": [
+      {
+        "blocks": 9166,
+        "parse": 698.6,
+        "sanitize": 3174.1,
+        "validate": 196.4,
+        "total": 4207.5
+      },
+      {
+        "blocks": 9166,
+        "parse": 666.1,
+        "sanitize": 3180.2,
+        "validate": 206.6,
+        "total": 4204.6
+      }
+    ]
+  },
+  "app": {
+    "repeat1KiB": {
+      "inputToFrame": 0.1,
+      "inputToRenderStart": 8.5,
+      "inputToTerminal": 12,
+      "terminal": "validated",
+      "detail": null
+    },
+    "repeat100KiB": {
+      "inputToFrame": 70.4,
+      "inputToRenderStart": 74.4,
+      "inputToTerminal": 110.4,
+      "terminal": "validated",
+      "detail": null
+    },
+    "unique100KiB": {
+      "inputToFrame": 65.5,
+      "inputToRenderStart": 71.2,
+      "inputToTerminal": 267.4,
+      "terminal": "validated",
+      "detail": null
+    },
+    "repeat256KiB": {
+      "inputToFrame": 193.3,
+      "inputToRenderStart": 202.2,
+      "inputToTerminal": 292.7,
+      "terminal": "validated",
+      "detail": null
+    },
+    "repeat1MiB": {
+      "inputToFrame": 1169,
+      "inputToRenderStart": 0,
+      "inputToTerminal": 303.8,
+      "terminal": "validated",
+      "detail": null
+    },
+    "unique1MiB": {
+      "inputToFrame": 1695.1,
+      "inputToRenderStart": 0.2,
+      "inputToTerminal": 1694.7,
+      "terminal": "validated",
+      "detail": null
+    }
+  }
+}
