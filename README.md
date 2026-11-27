@@ -30,7 +30,8 @@ preview server.
 - Editing and preview update without a submit action; the preview is debounced
   by one task turn and never commits an older result over a newer one.
 - `.md` files are read locally with `File.arrayBuffer()`, decoded as strict
-  UTF-8 (one leading BOM stripped), capped at 1 MiB inclusive.
+  UTF-8 (one leading BOM stripped), capped at 256 KiB inclusive (262,144
+  bytes).
 - Rendering order: Markdown parser (`html: false`) → DOMPurify allowlist →
   pre-insertion validation → live insertion → post-insertion validation. A
   violation clears the preview and shows the FR-20 message with Retry.
@@ -49,7 +50,7 @@ preview server.
 | `src/sanitize.ts` | DOMPurify allowlist, link normalisation |
 | `src/validate.ts` | post-insertion allowlist validator |
 | `src/preview-controller.ts` | parse → sanitise → validate → insert pipeline |
-| `src/file-loader.ts` | suffix, 1 MiB ceiling, strict UTF-8 and BOM handling |
+| `src/file-loader.ts` | suffix, 256 KiB ceiling, strict UTF-8 and BOM handling |
 | `src/hooks.ts` | test-hook types shared with the test build |
 | `src/test-hooks.ts` | `window.__mdpTest` bridge, only in the test build |
 | `public/styles.css` | mobile-first layout, no framework, no external assets |

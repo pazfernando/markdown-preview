@@ -28,7 +28,7 @@ test.describe('typing and live preview', () => {
     expect(measurement.elapsed).toBeLessThan(500)
   })
 
-  test('MDP-02: a 512 KiB paste is accepted without truncation and meets the latency budget', async ({
+  test('MDP-02: a 256 KiB paste is accepted without truncation and meets the latency budget', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 })
@@ -68,7 +68,7 @@ test.describe('local file loading', () => {
     await expect(page.locator('#preview')).not.toContainText('Old')
   })
 
-  test('MDP-03: valid 1 KiB, 100 KiB and 512 KiB files load within 1 second under 4x CPU', async ({
+  test('MDP-03: valid 1 KiB, 100 KiB and 256 KiB files load within 1 second under 4x CPU', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 })
@@ -137,7 +137,7 @@ test.describe('local file loading', () => {
     await expect(page.locator('#file-input')).toBeEnabled()
   })
 
-  test('MDP-05: 524,289 bytes is rejected and 524,288 bytes accepted (raw bytes, multibyte and BOM)', async ({
+  test('MDP-05: 262,145 bytes is rejected and 262,144 bytes accepted (raw bytes, multibyte and BOM)', async ({
     page,
   }) => {
     await gotoApp(page)
@@ -146,7 +146,7 @@ test.describe('local file loading', () => {
 
     const oversized = Buffer.alloc(CEILING_BYTES + 1, 0x61)
     await loadFile(page, 'big.md', oversized)
-    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 512 KiB.')
+    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 256 KiB.')
     await expect(page.locator('#editor')).toHaveValue('kept')
 
     const atCeiling = Buffer.alloc(CEILING_BYTES, 0x61)
@@ -158,7 +158,7 @@ test.describe('local file loading', () => {
     await expect(page.locator('#error')).toBeHidden()
 
     // Multibyte content: one two-byte 'é' plus ASCII padding is exactly
-    // 524,288 bytes but only 524,287 characters. The limit counts bytes.
+    // 262,144 bytes but only 262,143 characters. The limit counts bytes.
     const multibyte = Buffer.concat([Buffer.from('é', 'utf8'), Buffer.alloc(CEILING_BYTES - 2, 0x61)])
     expect(multibyte).toHaveLength(CEILING_BYTES)
     await loadFile(page, 'multibyte.md', multibyte)
@@ -175,7 +175,7 @@ test.describe('local file loading', () => {
     const multibyteBig = Buffer.concat([Buffer.from('é', 'utf8'), Buffer.alloc(CEILING_BYTES - 1, 0x61)])
     expect(multibyteBig).toHaveLength(CEILING_BYTES + 1)
     await loadFile(page, 'multibyte-big.md', multibyteBig)
-    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 512 KiB.')
+    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 256 KiB.')
     // The rejected file did not replace the document accepted before it.
     await page.waitForFunction(
       (length) => (document.getElementById('editor') as HTMLTextAreaElement).value.length === length,
@@ -199,7 +199,7 @@ test.describe('local file loading', () => {
     const bomBig = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.alloc(CEILING_BYTES - 2, 0x61)])
     expect(bomBig).toHaveLength(CEILING_BYTES + 1)
     await loadFile(page, 'bom-big.md', bomBig)
-    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 512 KiB.')
+    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 256 KiB.')
   })
 
   test('MDP-15: a non-.md file is rejected with the exact message', async ({ page }) => {

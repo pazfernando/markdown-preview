@@ -129,10 +129,10 @@ describe('file rejection and read failures (FR-06, FR-07, FR-18, FR-19)', () => 
     type(el, 'kept')
     await waitFor(() => el.preview.textContent?.trim() === 'kept')
 
-    const big = new File([new Uint8Array(524_289)], 'big.md', { type: 'text/markdown' })
+    const big = new File([new Uint8Array(262_145)], 'big.md', { type: 'text/markdown' })
     await app.loadFile(big)
 
-    expect(el.errorMessage.textContent).toBe('File too large. Maximum: 512 KiB.')
+    expect(el.errorMessage.textContent).toBe('File too large. Maximum: 256 KiB.')
     expect(el.editor.value).toBe('kept')
   })
 

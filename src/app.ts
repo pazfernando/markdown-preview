@@ -51,13 +51,15 @@ function scheduleAfterPaint(callback: () => void): void {
 /**
  * Waiting for the editor to paint first costs one native textarea relayout.
  * That cost grows with the document and, at the mandated 4x CPU profile, is
- * already about 100 ms at 100 KiB and about 0.4-0.5 s at the 512 KiB ceiling.
- * Up to this length the deferred path still finishes the preview inside the
- * 500 ms budget (measured 410 ms at 256 KiB, including the wait). Above it,
- * waiting first would consume the whole preview budget, so the render starts
- * inside the input task instead and the preview criterion is prioritised. The
- * editor-display budget is then bounded by the native textarea, not by
- * application work; both limits are measured in implementation-correction-r6.md.
+ * already about 100 ms at 100 KiB and roughly 0.4-0.5 s at 512 KiB (measured
+ * before HD-MDP-11 lowered the supported ceiling to 256 KiB). Up to this
+ * length the deferred path still finishes the preview inside the 500 ms budget
+ * (measured 410 ms at 256 KiB, including the wait). Above it, waiting first
+ * would consume the whole preview budget, so the render starts inside the
+ * input task instead and the preview criterion is prioritised. That branch now
+ * only applies to typed content beyond the supported ceiling. The
+ * editor-display budget is bounded by the native textarea, not by application
+ * work; measurements are recorded in implementation-correction-r6.md.
  */
 export const DEFERRED_RENDER_MAX_CHARS = 262_144
 
@@ -118,9 +120,10 @@ export class MarkdownPreviewApp {
         // large preview render occupies the main thread.
         scheduleAfterPaint(schedule)
       } else {
-        // At the 512 KiB ceiling the textarea's own relayout already exceeds
-        // the preview budget; starting the render immediately keeps the preview
-        // as prompt as it can be. See DEFERRED_RENDER_MAX_CHARS.
+        // This branch only handles typed content above the supported 256 KiB
+        // ceiling. At these sizes the textarea's own relayout already dominates
+        // the preview budget, so starting the render immediately keeps the
+        // preview as prompt as it can be. See DEFERRED_RENDER_MAX_CHARS.
         queueMicrotask(schedule)
       }
     }

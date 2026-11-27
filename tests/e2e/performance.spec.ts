@@ -12,11 +12,12 @@ import {
  * NF-05 performance profile: current Chromium, clean page, 375x812 viewport,
  * 4x CPU throttling, assets already loaded. Twenty edits per fixture size.
  *
- * HD-MDP-08 moved the supported ceiling to 512 KiB (524,288 bytes). The
- * requirements require both the repeated-paragraph ceiling fixture and a
- * mostly-unique ceiling fixture; the latter's measured position is recorded in
- * implementation-correction-r6.md and is asserted as a recorded expected
- * failure rather than presented as passing.
+ * HD-MDP-11 moved the supported ceiling to 256 KiB (262,144 bytes),
+ * superseding the HD-MDP-08 524,288-byte ceiling. The requirements require both
+ * the repeated-paragraph ceiling fixture and a mostly-unique ceiling fixture;
+ * their measured position is recorded in implementation-correction-r7.md and,
+ * where a budget is still missed, asserted as a recorded expected failure
+ * rather than presented as passing.
  */
 const EDITS = 20
 
@@ -73,10 +74,10 @@ async function runTypingEdits(
   const display: number[] = []
   const outcomes: string[] = []
 
-  // Setup only: a trusted 512 KiB insertText (what locator.fill() uses) does
-  // not complete under the 4x profile in this environment (measured: 100 KiB
-  // 19.6 s / 3,889 input events; 512 KiB did not complete). The typing below
-  // is still real keyboard input; only the fixture placement avoids that path.
+  // Setup only: a trusted insertText (what locator.fill() uses) did not
+  // complete at 512 KiB under the 4x profile in the r6 run (measured: 100 KiB
+  // 19.6 s / 3,889 input events). The typing below is still real keyboard
+  // input; only the fixture placement avoids that known-hanging path.
   await page.evaluate((value) => {
     const bridge = (window as unknown as {
       __mdpTest: { events: Array<{ type: string }> }
@@ -137,7 +138,7 @@ test('NF-05: 20 paste edits over a 100 KiB document complete within 500 ms', asy
   expect(Math.max(...result.preview)).toBeLessThan(500)
 })
 
-test('NF-05: 20 paste edits over a 512 KiB document complete within 500 ms', async ({ page }) => {
+test('NF-05: 20 paste edits over a 256 KiB document complete within 500 ms', async ({ page }) => {
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
@@ -148,7 +149,7 @@ test('NF-05: 20 paste edits over a 512 KiB document complete within 500 ms', asy
   expect(Math.max(...result.preview)).toBeLessThan(500)
 })
 
-test('NF-05: 20 typing edits over a 512 KiB document complete within 500 ms', async ({ page }) => {
+test('NF-05: 20 typing edits over a 256 KiB document complete within 500 ms', async ({ page }) => {
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
@@ -159,7 +160,7 @@ test('NF-05: 20 typing edits over a 512 KiB document complete within 500 ms', as
   expect(Math.max(...result.preview)).toBeLessThan(500)
 })
 
-test('NF-05: a mostly-unique 512 KiB paste keeps every paragraph and its semantics', async ({
+test('NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semantics', async ({
   page,
 }) => {
   test.setTimeout(600_000)
@@ -185,21 +186,22 @@ test('NF-05: a mostly-unique 512 KiB paste keeps every paragraph and its semanti
   const lastToken = fixture.split('\n\n').filter(Boolean).at(-1)?.slice(0, 40) ?? ''
   expect(rendered.text).toContain(lastToken.replace(/\*+/g, '').slice(0, 30))
   console.log(
-    `NF-05 mostly-unique 512 KiB: ${rendered.paragraphs} paragraphs, preview ${measurement.inputToTerminal.toFixed(1)} ms, editor display ${measurement.inputToFirstFrame.toFixed(1)} ms`,
+    `NF-05 mostly-unique 256 KiB: ${rendered.paragraphs} paragraphs, preview ${measurement.inputToTerminal.toFixed(1)} ms, editor display ${measurement.inputToFirstFrame.toFixed(1)} ms`,
   )
 })
 
 /**
- * Recorded acceptance gap, not a pass. The same fixture that must meet 500 ms
- * measures far above it because DOMPurify's per-element work dominates; see
- * implementation-correction-r6.md §4. Playwright reports this as an expected
+ * Recorded acceptance gap, not a pass. At 512 KiB this fixture measured far
+ * above 500 ms because DOMPurify's per-element work dominates; HD-MDP-11 lowers
+ * the ceiling to 256 KiB and the r7 measurement is recorded in
+ * implementation-correction-r7.md. Playwright reports this as an expected
  * failure, and will report a normal failure once the criterion is met so the
  * annotation cannot silently outlive the defect.
  */
-test('NF-05 (known gap): a mostly-unique 512 KiB paste completes within 500 ms', async ({
+test('NF-05 (known gap): a mostly-unique 256 KiB paste completes within 500 ms', async ({
   page,
 }) => {
-  test.fail(true, 'Recorded HD-MDP-08 gap: mostly-unique 512 KiB preview exceeds 500 ms')
+  test.fail(true, 'Recorded HD-MDP-11 gap: mostly-unique 256 KiB preview exceeds 500 ms')
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
@@ -214,16 +216,16 @@ test('NF-05 (known gap): a mostly-unique 512 KiB paste completes within 500 ms',
  * Recorded acceptance gap for the input-display budget at the ceiling. The
  * native textarea relayout alone costs 380-536 ms under the mandated profile.
  */
-test('NF-05 (known gap): typing at the 512 KiB ceiling displays within 100 ms', async ({ page }) => {
-  test.fail(true, 'Recorded HD-MDP-08 gap: native textarea relayout exceeds 100 ms at 512 KiB')
+test('NF-05 (known gap): typing at the 256 KiB ceiling displays within 100 ms', async ({ page }) => {
+  test.fail(true, 'Recorded HD-MDP-11 gap: native textarea relayout exceeds 100 ms at 256 KiB')
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
   await throttle(page)
 
-  // Setup only: the trusted 512 KiB insertText path (locator.fill) does not
-  // complete under the 4x profile; the typing edit below is still real keyboard
-  // input.
+  // Setup only: the trusted 512 KiB insertText path (locator.fill) did not
+  // complete under the 4x profile in the r6 run; the typing edit below is still
+  // real keyboard input and the fixture is placed without that path.
   await page.evaluate((value) => {
     const bridge = (window as unknown as {
       __mdpTest: { events: Array<{ type: string }> }

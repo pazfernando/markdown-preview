@@ -31,14 +31,14 @@ describe('file selection validation (FR-06, FR-18)', () => {
     }
   })
 
-  it('accepts exactly 512 KiB (524,288 bytes) and rejects one byte more', () => {
-    expect(MAX_FILE_BYTES).toBe(524_288)
+  it('accepts exactly 256 KiB (262,144 bytes) and rejects one byte more', () => {
+    expect(MAX_FILE_BYTES).toBe(262_144)
     expect(() =>
       validateFileSelection({ name: 'ok.md', size: MAX_FILE_BYTES }),
     ).not.toThrow()
     expect(() =>
       validateFileSelection({ name: 'big.md', size: MAX_FILE_BYTES + 1 }),
-    ).toThrow('File too large. Maximum: 512 KiB.')
+    ).toThrow('File too large. Maximum: 256 KiB.')
   })
 })
 
@@ -76,22 +76,22 @@ describe('loadMarkdownFile', () => {
     await expect(loadMarkdownFile(fileFromBytes(new Uint8Array(), 'empty.md'))).resolves.toBe('')
   })
 
-  it('loads exactly 512 KiB', async () => {
+  it('loads exactly 256 KiB', async () => {
     const bytes = new Uint8Array(MAX_FILE_BYTES).fill(0x61)
     const text = await loadMarkdownFile(fileFromBytes(bytes, 'ok.md'))
     expect(text).toHaveLength(MAX_FILE_BYTES)
   })
 
-  it('rejects 512 KiB + 1 before reading', async () => {
+  it('rejects 256 KiB + 1 before reading', async () => {
     const bytes = new Uint8Array(MAX_FILE_BYTES + 1).fill(0x61)
     await expect(loadMarkdownFile(fileFromBytes(bytes, 'big.md'))).rejects.toMatchObject({
       code: 'size',
-      message: 'File too large. Maximum: 512 KiB.',
+      message: 'File too large. Maximum: 256 KiB.',
     })
   })
 
   it('counts raw bytes, not characters, at the multibyte boundary', async () => {
-    // One two-byte 'é' plus ASCII padding: 524,288 bytes is 524,287 characters.
+    // One two-byte 'é' plus ASCII padding: 262,144 bytes is 262,143 characters.
     const atCeiling = encode('é' + 'a'.repeat(MAX_FILE_BYTES - 2))
     expect(atCeiling.byteLength).toBe(MAX_FILE_BYTES)
     const text = await loadMarkdownFile(fileFromBytes(atCeiling, 'multibyte.md'))
@@ -102,7 +102,7 @@ describe('loadMarkdownFile', () => {
     expect(oneByteMore.byteLength).toBe(MAX_FILE_BYTES + 1)
     await expect(
       loadMarkdownFile(fileFromBytes(oneByteMore, 'multibyte-big.md')),
-    ).rejects.toMatchObject({ code: 'size', message: 'File too large. Maximum: 512 KiB.' })
+    ).rejects.toMatchObject({ code: 'size', message: 'File too large. Maximum: 256 KiB.' })
   })
 
   it('counts a leading BOM in the ceiling and still strips it after acceptance', async () => {
@@ -120,7 +120,7 @@ describe('loadMarkdownFile', () => {
     bomOverCeiling.fill(0x61, 3)
     await expect(
       loadMarkdownFile(fileFromBytes(bomOverCeiling, 'bom-big.md')),
-    ).rejects.toMatchObject({ code: 'size', message: 'File too large. Maximum: 512 KiB.' })
+    ).rejects.toMatchObject({ code: 'size', message: 'File too large. Maximum: 256 KiB.' })
   })
 
   it('reports a read failure with the exact message', async () => {

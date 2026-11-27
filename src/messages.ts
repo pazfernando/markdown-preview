@@ -5,7 +5,7 @@
 export const MESSAGES = {
   chooseMd: 'Choose a .md file.',
   encoding: 'Cannot open file: use UTF-8 encoding.',
-  tooLarge: 'File too large. Maximum: 512 KiB.',
+  tooLarge: 'File too large. Maximum: 256 KiB.',
   readFailed: 'Cannot read this file. Try again.',
   renderFailed: 'Preview unavailable. Your text is kept.',
   empty: 'Nothing to preview',

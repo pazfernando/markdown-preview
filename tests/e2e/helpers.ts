@@ -172,9 +172,10 @@ export function repeatParagraphs(bytes: number): string {
   return paragraph.repeat(Math.ceil(bytes / paragraph.length)).slice(0, bytes)
 }
 
-/** HD-MDP-08 ceiling: 512 KiB = 524,288 bytes. The fixtures below are ASCII, so
- * one character is one UTF-8 byte and `.length` equals the raw byte count. */
-export const CEILING_BYTES = 524_288
+/** HD-MDP-11 ceiling: 256 KiB = 262,144 bytes, superseding the HD-MDP-08
+ * 524,288-byte ceiling. The fixtures below are ASCII, so one character is one
+ * UTF-8 byte and `.length` equals the raw byte count. */
+export const CEILING_BYTES = 262_144
 
 /**
  * A mostly-unique document: every paragraph carries a distinct token, so the
