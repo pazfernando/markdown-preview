@@ -1,0 +1,185 @@
+# WI-MDP-001 — markdown-preview requirements
+
+| Revision | Date | Review status | SHA-256 |
+| --- | --- | --- | --- |
+| r1 | 2026-11-26 | Independently reviewed CONDITIONAL | `cc755d95f0f63e0bcba953d01db45948891c71fe9d874ca7c3e9ecf2e2361d58` |
+| r2 | 2026-11-26 | Draft — not reviewed | Recalculate over this file for handoff; no self-hash embedded. |
+
+Status: **Draft r2**. r1's verdict does not cover r2. Architecture approval HD-MDP-02 exists separately; no implementation, deployment or human acceptance is claimed.
+
+### Revision 2 change log
+
+| Authority | Changes |
+| --- | --- |
+| C1 | Correct §1 supplied inputs and residual gates; distinguish local Git authorisation from missing documentary binding. |
+| C2 | Strengthen SEC-03/06/08 and FR-20 fail-closed clearing; extend state and MDP-16 assertions. |
+| C3 | Define instrumented acceptance seam for FR-19/20/22 and MDP-13/14/16. |
+| C4 | Extend MDP-03/10 with processing, accessible-name/status/contrast and hit-area assertions. |
+| C5 | Bind MDP-06/07's visible-source expectations to the approved escape resolution. |
+| C6 | Give syntax/conformance its own DEC-06; rewrite blocking question 2. |
+| HD-MDP-01 | Close DEC-01–05; update raw HTML, file ceiling/message, memory-only drafts, export exclusion and offline wording and provenance. |
+
+Input identity: r1 hash above; review SHA-256 `441928a68d4b7d17b62ac5916fa83d32e9b603917a829e13de1ec329f2d162fb`; owner-decisions.md SHA-256 `92b5fb5cbf7bed2fed66543074d05dd7102df3242a855891bab11ef003ab72b1`. HD-MDP-02/03 are acknowledged only to remove stale approval/repository-state claims, not to introduce architecture requirements.
+
+## 1. Scope and boundaries
+
+The approved capabilities are a mobile-first website, Markdown editor with live preview, local `.md` file loading and safe rendering. Desktop use is a superset of phone use. “Online” describes the intended web delivery model, not a presently available site.
+
+The original product-rules source is [approved scope](../../scope-2026-11-26.md), especially “What that approves” and “What that does not approve.” [WORK_ITEM.md](WORK_ITEM.md) records exclusions and gaps, not additional approved functional rules. [Owner decisions](owner-decisions.md), HD-MDP-01, now supply the five approved functional resolutions. HD-MDP-02 records separate architecture approval; no stack or library choice is made by this document.
+
+Excluded: accounts, authentication, server storage, backend services, sharing, collaboration, comments, version history, rich-text editing, analytics, external sends, publication, hosting, domain/TLS provisioning and deployment. Export/download is excluded from v1 (HD-MDP-01, DEC-04). HD-MDP-03 authorises local Git; the Coordinator reports the repository exists but is unborn. No Git operation is authorised by this requirements task; repository/branch/source binding remains documentary work for the Coordinator.
+
+This document does not select architecture, stack, parser, sanitiser, framework, bundler, hosting, CommonMark version/conformance level or extensions. Proposed syntax below is a finite acceptance baseline, not a claim of CommonMark conformance.
+
+**Supplied inputs / residual gates:** PRODUCT_CONTEXT.md (SHA-256 `b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d`), GLOSSARY.md (`340e59a2acb0ee8374116692e467a32f533db9fabf7406ff14be64c0a7814923`), PRODUCT_CONSTRAINTS.md (`d6bb8963fc4ebaced407dc34be612e59073d17e4224e1de9c9197032e4d82580`) and scope (`7c42d58d998dd599bc55eab1ac64bcbb1dc4724e948f371fb7d3ac0f7f627f60`) are supplied hash-pinned inputs. The context declares ai-sdlc-security as independent requirements reviewer; the owner closed that selection, including the limitation that its later security gate is not independent of its own requirements advice. The context explicitly declares no role-applicable skills. Product AGENTS.md/repository binding and an approved syntax/conformance baseline (DEC-06) remain absent. Context/glossary statements still describing the five topics as open or Git as deferred are historical and superseded by HD-MDP-01/03 for this revision; this task does not edit those inputs. Drafting does not waive exact-revision renewed independent review, remaining documentary binding, or the syntax decision before construction.
+
+## 2. Actors and contexts of use
+
+One person edits or opens their own local document in a phone browser; the same person can use a desktop browser with all capabilities retained. No account, identity, administrator or collaboration role is needed. The editor is the plain-text input surface; the preview is the separate rendered output surface, not a rich-text editor.
+
+## 3. Preconditions and inputs
+
+A browser must have loaded the page and its required assets and permit local file selection; no account, server upload or pre-existing document is required. First-load connectivity is presumed; offline-after-load availability is not guaranteed (HD-MDP-01, DEC-05). Browser/version support is not yet approved.
+
+A successful loaded file is exactly one user-selected local file whose final filename suffix is `.md` (case-insensitive), whose byte length is within the approved ceiling and whose bytes decode as valid UTF-8; proposed UTF-8 BOM handling is specified in FR-07. MIME metadata alone is not sufficient. “Selected” does not mean “loaded”: loading succeeds only when validation and decoding complete and text replaces the editor. Empty UTF-8 files are valid. Selection, bytes, document content and parser output are all untrusted.
+
+Numeric thresholds and detailed rules below remain proposals unless explicitly sourced to HD-MDP-01, even where they refine an approved capability. Labels in §9 apply to every ID; scenarios inherit those labels and confer no approval.
+
+## 4. Functional requirements
+
+| ID | Individually testable requirement |
+| --- | --- |
+| FR-01 | Provide a plain-text Markdown editor accepting typing, deletion and paste. |
+| FR-02 | Update a separate rendered preview when editor content changes without a submit action. |
+| FR-03 | For supported documents up to the proposed 1 MiB UTF-8 size, show output matching the latest edit within 300 ms of the last input event under the NF-05 test profile; no older render result may overwrite a newer one. |
+| FR-04 | Accept a 1 MiB UTF-8 paste without truncating editor text; keep the editor usable while preview work is pending. On rendering failure, retain all editor text and expose a retry action. |
+| FR-05 | Provide a user-initiated local `.md` file selection action that loads the chosen document into the editor and updates the preview. |
+| FR-06 | Select one file at a time; accept a case-insensitive final `.md` suffix and reject other suffixes with “Choose a .md file.” Leave existing editor and preview content unchanged on rejection. |
+| FR-07 | Decode selected bytes strictly as UTF-8, stripping one leading UTF-8 BOM if present; preserve Unicode text without replacement characters introduced by decoding. On invalid UTF-8, show “Cannot open file: use UTF-8 encoding.” Preserve the current document. |
+| FR-08 | After successful validation, replace rather than append editor text atomically, without an overwrite confirmation in this proposed baseline. Cancellation, read failure and rejected input must not replace any part of the current document. |
+| FR-09 | Render lines beginning with 1–6 hash characters followed by a space as heading levels 1–6; e.g. `## Title` produces a level-two heading named “Title.” |
+| FR-10 | Render plain text separated by a blank line as separate paragraphs; a single newline within a paragraph acts as a space. |
+| FR-11 | Render `*emphasis*` as emphasis and `**strong**` as strong emphasis, without displaying those delimiter characters. |
+| FR-12 | Render `- item` lines as an unordered list and `1. item`, `2. item` lines as an ordered list in source order; a blank line ends these simple fixtures. Nested-list semantics remain outside this proposed baseline. |
+| FR-13 | Render lines beginning `> ` as a block quotation with readable quoted text. |
+| FR-14 | Render backtick-delimited inline code and triple-backtick fenced code as literal code; preserve spaces/newlines in fenced code and never interpret embedded HTML there. A standalone `---` separated by blank lines produces a thematic separator. |
+| FR-15 | Render `[Example](https://example.org)` as a link named “Example” with that destination. Render `![diagram](https://example.org/a.png)` as readable alternative text “diagram” without fetching the image in the proposed privacy-preserving baseline; active URL handling must satisfy SEC-04. |
+| FR-16 | An empty editor or empty valid file produces no rendered document nodes and shows a distinguishable “Nothing to preview” UI hint outside the rendered document; the editor remains usable. |
+| FR-17 | Treat incomplete or unmatched syntax as readable literal text rather than an application failure; e.g. an unmatched single backtick remains visible. Unsupported syntax must not crash the editor; semantics beyond FR-09–15 remain unresolved under DEC-06. |
+| FR-18 | Approved file ceiling (HD-MDP-01): 1,048,576 bytes inclusive, measured before decoding. Reject larger files before replacing the document with “File too large. Maximum: 1 MiB.” Preserve the existing document (HD-MDP-01, DEC-03). |
+| FR-19 | If reading a permitted file fails, show “Cannot read this file. Try again.” Retain the previous document and allow selecting the same file again. |
+| FR-20 | If rendering fails, SEC-08 detects a post-insertion violation, or rendering produces no completion within 2 seconds, stop showing it as current, show “Preview unavailable. Your text is kept.” and provide Retry. Clear detected-violation output immediately; never retain its subtree, even hidden. Do not expose unsanitised output or erase editor text. |
+| FR-21 | Treat cancellation of the file picker as a no-op: no error, no document replacement and no stale loading indicator. |
+| FR-22 | With consecutive edits, loads or retries, only the most recent applicable input may become the current preview; while file loading is pending, disable editor changes and additional file selection, then restore interaction on success/failure. A retry always uses current editor text. |
+
+The examples deliberately define small observable fixtures, not a complete language standard. Tables, task lists, strikethrough, autolinks, embedded media, syntax highlighting and full nesting/escape rules are not mandatory in this draft. Their inclusion or exact interpretation needs approved syntax guidance, not inference from a library's defaults.
+
+## 5. Rendering-safety acceptance criteria
+
+Apply these criteria equally to typed, pasted and file-loaded content, initial renders and retries. They specify properties, not a library or framework.
+
+| ID | Acceptance criterion |
+| --- | --- |
+| SEC-01 | Untrusted document content rendered into the page must never execute attacker-controlled script. |
+| SEC-02 | Approved raw-HTML policy (HD-MDP-01, DEC-02): display source HTML as escaped literal text, not active elements. In particular, raw `<script>` and `<img onerror=…>` input must remain inert. This is a decided requirement, not a pending policy. |
+| SEC-03 | Regardless of parser output, use an explicit element/attribute allowlist: deny all constructs not explicitly allowed, including unrecognised/unparsed active constructs. Remove or neutralise script elements, executable embeds, inline event-handler attributes, document-controlled styles, active SVG/MathML, `base` elements, meta-refresh navigation and DOM-clobbering `id`/`name` attributes before output reaches any active DOM context. A hostile parser-output fixture must not create an executable node or attribute. |
+| SEC-04 | Only absolute HTTP/HTTPS link destinations and same-document fragment links may remain actionable in this proposed baseline. Neutralise all other schemes, including case/whitespace/entity-obfuscated `javascript:`, `vbscript:`, `data:` and `file:`; preserve readable link text. Check the decoded, normalised destination, not only source spelling. |
+| SEC-05 | Every output path must cross a sanitisation boundary after parsing and before insertion into an active DOM context, including initial render, updates, file load and retry. No parser output may first be inserted into a live DOM and sanitised afterward. Instrumented insertion tests must observe only sanitised results. |
+| SEC-06 | If parsing or sanitisation throws, times out or returns an invalid result, or SEC-08 detects a post-insertion violation, fail closed to FR-20 rather than displaying the unverified result. Clear detected-violation output immediately and never retain it (including hidden DOM). Injected failures must produce no active untrusted DOM. |
+| SEC-07 | Preview content must not initiate automatic resource requests or navigation, submit forms, change the page's controls or read the editor through active content. Prevent active forms, embedded frames and document-driven image/media/style fetches; verify with a resource-request monitor and unchanged application controls. Intentional user activation of an allowed link is distinct from automatic navigation. |
+| SEC-08 | Validate the post-insertion result as well as pre-insertion fixtures: malicious malformed markup, encoded URLs and simulated malicious parser output must leave no executable script/handler/unsafe link after browser DOM normalisation; attacker sentinel execution count stays zero. Any detected violation invokes SEC-06 / FR-20 immediately: clear the output, retain editor text, show the failure message and Retry; never keep the violating subtree. This reaction cannot undo execution and does not relax the zero-execution requirement. Parser misbehaviour never relaxes SEC-01 or permits bypassing SEC-05. |
+
+## 6. Non-functional requirements
+
+| ID | Requirement / measurement |
+| --- | --- |
+| NF-01 | Make phone-sized use the primary layout, retaining all approved capabilities on desktop. |
+| NF-02 | Proposed layout test widths are 320, 375, 768 and 1280 CSS px. At each width and at 200% browser zoom, editor, preview and load/error controls remain reachable with no page-level horizontal scrolling or overlap. Long code may scroll within its own region. At 320/375 px both surfaces must be reachable without zooming out; their simultaneous display is not required. |
+| NF-03 | Interactive targets have at least 44 × 44 CSS px hit areas and visible focus. Keyboard users can reach editor, file action, preview region and Retry in a logical order, activate actions and leave every control without a trap. |
+| NF-04 | Expose distinct accessible names for editor and preview, preserve semantic heading/list/code output, and announce loading completion and errors once through a status mechanism without moving keyboard focus unexpectedly. Text contrast is at least 4.5:1 (3:1 for large text), and focus/control indicators at least 3:1 against adjacent colours. Verify accessible names/statuses with a screen reader and contrast by measurement. |
+| NF-05 | Proposed performance profile: current stable Chromium, clean profile, viewport 375 × 812 CSS px, 4× CPU throttling with test-machine CPU/browser version recorded and assets already loaded. For 20 edits across 1 KiB/100 KiB/1 MiB UTF-8 fixtures, every latest preview completes within FR-03's 300 ms; input-to-editor-display stays within 100 ms. Local file processing after picker return completes within 1 second for valid files up to the ceiling. No pass claim until measured; other browser/device targets require approval. |
+| NF-06 | No document text, file bytes, filenames or derived content may leave the device through application requests, uploads, analytics, logs or automatic preview resources. Verify with distinct canary content and network monitoring through type/paste/load/render/error/retry; no request may carry a canary or be initiated by a document resource. Loading page assets is distinct from sending document content. An explicitly activated external link sends a navigation request, not editor content; it must carry no document-derived referrer or appended text. |
+| NF-07 | Keep the draft only in page memory; reload starts empty, with no draft content in browser storage or any other persistent draft store. Nothing survives reload (HD-MDP-01, DEC-01). |
+| NF-08 | Do not guarantee offline operation after first load (HD-MDP-01, DEC-05). If the already-open page loses connectivity, proposed baseline retains the current text and permits editing, preview and local file loading without content network requests; a fresh offline navigation/reload has no guaranteed outcome. The open-page behaviour remains a design assumption, not an added offline guarantee. |
+
+Performance thresholds, layout thresholds, image behaviour, privacy implementation details and accessibility metrics are proposed acceptance criteria, not facts approved by the scope statement.
+
+## 7. Observable behaviour and states
+
+| State | Visible behaviour and transitions |
+| --- | --- |
+| Ready / empty | Blank editor, “Nothing to preview” hint, file action available (FR-16). First-use proposal is empty, not a seeded example. |
+| Editing / preview pending | Latest editor text remains visible; pending status identifies that preview is not current. Completion within FR-03 replaces output with the matching current result (FR-22). |
+| Preview current | Safe output corresponds to latest text; no pending/error indicator. Clear text transitions to empty. |
+| File picker open / cancelled | Browser file selection UI; cancel returns to the unchanged prior state (FR-21). Picker dwell time is not part of performance timing. |
+| Reading / validating | “Opening file…” status; existing document retained until atomic replacement; editor and selection disabled temporarily (FR-22). Success enters pending/current or empty. |
+| File rejected / read failed | Specific FR-06/07/18/19 error; prior document and current preview retained, controls re-enabled, same-file retry allowed. |
+| Render failed / unknown | FR-20 message and Retry; preview content is cleared or hidden so stale output cannot be mistaken for current; detected-violation output must be cleared, never merely hidden (SEC-06/08). Editor text retained; Retry returns to pending. |
+| New input while render pending | Old result cannot win; currentness status refers to newest editor revision (FR-22). |
+| Connectivity lost | Proposed NF-08 behaviour only; no “saved” or “available offline” claim. |
+
+No save, upload or publication states exist. Duplicate render requests are safe through latest-input handling, not server idempotency. Invalid references mean malformed/unsafe document links, handled by FR-15/17 and SEC-04; there are no product record IDs, accounts or payment transactions to validate.
+
+## 8. Given/When/Then acceptance scenarios
+
+### Instrumented acceptance seam (C3)
+
+The acceptance test build must expose documented, independently invocable hooks with no author intervention: select a local file-read rejection; hold/release a file read; force parsing or sanitisation to throw, return invalid output, or never complete; hold/release a render by input revision (complete B before A); substitute arbitrary parser-output fixtures after parsing but before the real sanitisation boundary; and force the post-insertion validator to report a violation on an otherwise inert inserted fixture. Hooks must reset independently and permit Retry with current text after removal. The build must expose input revision, insertion/validation events and completion timestamps for independent observation. Its runnable instructions must identify hook invocation and reset plus fixture inputs. It must otherwise use the same behaviour, sanitisation, DOM insertion, validation and failure paths as the ordinary build; no security bypass is permitted. Forced validation failure tests clearing without deliberately executing an unsafe node. Real malformed-markup fixtures must still satisfy zero sentinel execution. Hooks are test-only, unavailable in the ordinary build; no particular technology or library is prescribed. FR-19/20/22 and MDP-13/14/16 may rely on this seam.
+
+These are draft tests, not executed results. UI messages and timers must be inspected independently; safety tests use an execution sentinel and network monitoring.
+
+- **MDP-01 — typing renders live (FR-01–03,09):** Given an empty editor and NF-05 profile, when the person types `# Title`, then within 300 ms after the final input event the preview contains one level-one heading “Title,” with no submit action.
+- **MDP-02 — large paste (FR-03/04/22, NF-05):** Given the profile, when a valid exactly 1,048,576-byte UTF-8 fixture made of repeated paragraphs is pasted, then editor text equals the fixture without truncation, input display meets 100 ms and the latest safe preview meets 300 ms.
+- **MDP-03 — valid file (FR-05–08, NF-05):** Given editor text “Old,” when `notes.MD` containing UTF-8 `## New` is selected, then “Old” is replaced, not appended, and the preview has a level-two heading “New.” A leading BOM does not appear as text. Under NF-05, repeat with valid 1 KiB, 100 KiB and exactly 1 MiB UTF-8 fixtures: measure from picker return to validation/decoding and editor replacement completion, each ≤1 second; picker dwell is excluded. Observe “Opening file…” during a held read through the acceptance seam, then completion and re-enabled controls.
+- **MDP-04 — invalid UTF-8 (FR-07):** Given a current document, when `bad.md` with invalid byte sequence C3 28 is selected, then the UTF-8 error appears, prior editor/preview remain unchanged and selection becomes available again.
+- **MDP-05 — oversized file (FR-18):** Given a current document, when a 1,048,577-byte `big.md` is selected, then the 1 MiB error appears without any document replacement; a 1,048,576-byte valid UTF-8 file remains eligible.
+- **MDP-06 — script input safe (SEC-01–03/05/08):** Given sentinel count zero, when `<script>window.__mdpSentinel=1</script>` is typed and separately loaded from a file, then under the approved HD-MDP-01 escape resolution literal source text is visible, no active script node exists in the preview and the sentinel remains zero after rendering settles.
+- **MDP-07 — handler input safe (SEC-01–03/07/08):** Given a network monitor and zero sentinel, when `<img src="https://example.org/missing" onerror="window.__mdpSentinel=1">` is pasted and separately loaded, then under the approved HD-MDP-01 escape resolution literal source text is visible and inert, no handler is installed, no image request is made and sentinel stays zero.
+- **MDP-08 — dangerous link safe (SEC-04/08):** Given `[run](javascript:window.__mdpSentinel=1)`, when rendered and the visible “run” text is clicked, then it has no actionable dangerous destination, navigation does not occur and the sentinel stays zero. Repeat with mixed-case and entity-obfuscated destinations in parser-output fixtures.
+- **MDP-09 — empty document (FR-16):** Given rendered content, when all editor text is deleted or a zero-byte `empty.md` loads, then rendered document nodes disappear and “Nothing to preview” appears outside the document.
+- **MDP-10 — narrow viewport (NF-01–04):** Given a 320 CSS px viewport and then 200% zoom, when the person edits, reaches preview and selects the file action, then all controls/output regions are reachable with no page horizontal overflow, overlap or keyboard trap; long code scrolls only locally. Measure every interactive target, including Retry in its error state: each hit area is ≥44 × 44 CSS px with visible focus. With a screen reader, verify distinct editor/preview accessible names and semantic heading/list/code output; complete one held load and trigger each error, observing exactly one announcement per completion/error with no unexpected focus move. Measure text contrast ≥4.5:1 (≥3:1 for large text) and focus/control indicators ≥3:1 against adjacent colours. Record measurements and screen-reader/browser versions.
+- **MDP-11 — cancelled picker (FR-21):** Given a current document, when file selection is opened and cancelled, then text and preview remain identical, no error appears and no loading indicator persists.
+- **MDP-12 — syntax baseline (FR-09–15/17):** Given separate fixtures for each syntax example in FR-09–15 plus an unmatched backtick, when rendered, then each produces its specified semantic output or literal fallback; code HTML remains literal and the image produces alternative text without a request.
+- **MDP-13 — failure and retry (FR-19/20/22, SEC-06):** Given current text, when an injected file-read failure occurs, then the read error preserves the document; when parsing or sanitisation throws or parsing never completes, then FR-20 appears by 2 seconds with no unverified DOM. After the injected failure is removed, Retry renders current text.
+- **MDP-14 — stale result (FR-22):** Given a deliberately delayed render A, when text B is entered and B completes first, then A cannot overwrite B. During a file read, attempted editing/additional selection is disabled and restored on completion.
+- **MDP-15 — invalid extension (FR-06):** Given current content, when `notes.txt` is selected despite picker filtering, then the extension error appears and the document remains unchanged.
+- **MDP-16 — parser bypass resistance (SEC-03–08):** Given a stub parser returning scripts, event attributes, forms, an iframe, active SVG, encoded dangerous URLs, `<base href="https://example.org/">`, `<meta http-equiv="refresh" content="0;url=https://example.org/">` and clobbering `id`/`name` fixtures targeting application controls, when each render entry path executes, then instrumented active-DOM insertions receive sanitised content only, no resource request/navigation/control change occurs, post-insertion DOM has no prohibited active constructs and sentinel stays zero; base URL and application control references remain unchanged. Separately force a post-insertion validation violation on an inert fixture through the seam: output is immediately removed (not retained hidden), FR-20 message and Retry appear, editor text remains, and removing the hook then Retry yields safe current output. Detection never excuses sentinel execution or an unsafe insertion.
+- **MDP-17 — privacy, reload and connectivity (NF-06–08):** Given canary text and filename, when editing/loading/retrying and losing connectivity in the open page, then no content-bearing request occurs and local actions continue. Under approved HD-MDP-01 memory-only drafts, reload starts empty and all persistent draft storage is absent; fresh offline reload has no guaranteed outcome, not a pending decision.
+
+## 9. Provenance table
+
+SOURCED means the stated scope capability or explicitly cited owner-decided behaviour; refinements are separately labelled. All DESIGN ASSUMPTION rows need Human Product Lead approval. UNRESOLVED rows are decision requirements, not silently chosen behaviour.
+
+| IDs (each ID inherits label) | Provenance | Evidence / approval needed |
+| --- | --- | --- |
+| FR-01 | SOURCED | Scope, “What that approves,” item 3: Markdown editor. |
+| FR-02 | SOURCED | Scope, item 3: live preview without submit. |
+| FR-05 | SOURCED | Scope, item 4: local .md loading. |
+| SEC-01 | SOURCED | Scope, item 5: no attacker-controlled script execution. |
+| NF-01 | SOURCED | Scope, item 1: mobile first; desktop superset. |
+| FR-03–04, FR-06–17, FR-19–22 | DESIGN ASSUMPTION | Timing, limits, decoding, replacement, exact syntax, feedback and concurrency behaviour are not specified by scope. |
+| SEC-03–08 | DESIGN ASSUMPTION | Proposed enforceable safety boundary; scope specifies the safety outcome but not these policies or mechanisms. |
+| NF-02–06, NF-08 | DESIGN ASSUMPTION | Numeric usability/performance targets, privacy details, open-page connectivity behaviour require approval. NF-08's no-offline-guarantee clause is sourced to HD-MDP-01; its stronger open-page behaviour remains an assumption. NF-06's broad no-external-send boundary is sourced, but this more specific criterion remains an assumption. |
+| FR-18, SEC-02, NF-07, DEC-01–05 | SOURCED | HD-MDP-01: ceiling/rejection, escaped literal HTML, memory-only drafts and five closed decisions in §10. |
+| DEC-06 | UNRESOLVED | Approved Markdown syntax/conformance baseline remains required (C6). |
+
+**Counts:** 44 requirement IDs total: **13 SOURCED, 30 DESIGN ASSUMPTION, 1 UNRESOLVED**. Ranges: FR-01–22 (22), SEC-01–08 (8), NF-01–08 (8), DEC-01–06 (6). Mixed clauses retain the conservative DESIGN ASSUMPTION label unless their full row is owner-approved; notably NF-08's open-page behaviour remains proposed. State/scenario text operationalises these IDs and adds no approved rule.
+
+## 10. Product decisions and consequences
+
+| ID | Status / decision | Consequence |
+| --- | --- | --- |
+| DEC-01 | CLOSED — HD-MDP-01: no draft persistence; memory only. | NF-07 and MDP-17 require an empty draft after reload. |
+| DEC-02 | CLOSED — HD-MDP-01: escape raw HTML and show literal text. | SEC-02 and MDP-06/07 require literal-source visibility, not active markup. |
+| DEC-03 | CLOSED — HD-MDP-01: maximum loaded file 1 MiB with rejection message. | FR-18 and MDP-05 use “File too large. Maximum: 1 MiB.” UTF-8 decoding/message FR-07 remains a design assumption, not a newly approved encoding rule. |
+| DEC-04 | CLOSED — HD-MDP-01: no export/download in v1. | No export requirement or output path is introduced. |
+| DEC-05 | CLOSED — HD-MDP-01: no guaranteed offline operation after first load. | NF-08 / MDP-17 make no offline navigation/reload guarantee; proposed open-page behaviour is not such a guarantee. |
+| DEC-06 | OPEN — Which Markdown syntax/conformance baseline is required? | Approve or replace FR-09–17 fixtures, including the baseline/version and extensions if applicable; no CommonMark conformance is inferred. Persistence and raw-HTML decisions do not settle syntax. |
+
+## 11. Blocking questions
+
+Question 1 (reviewer selection) and question 3 (five functional decisions) are closed; they are not pending questions.
+
+2. **Approve the proposed v1 syntax fixtures FR-09–17 as the acceptance baseline, or specify the required Markdown standard/version, conformance level and extensions (DEC-06).** Why: observable renderer semantics cannot be finalised without this sole remaining open product decision. Meanwhile: syntax fixtures remain design assumptions; raw HTML escaping is already approved under HD-MDP-01 and is not reopened.
+
+Separately, missing product AGENTS.md/repository binding remains a documentary prerequisite, not another product decision. HD-MDP-02 architecture approval and HD-MDP-03 local Git authorisation do not substitute for renewed independent review of r2 or authorise publication/deployment. No answer, silence or document generation is approval.
