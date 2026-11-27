@@ -1,0 +1,21 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 320 CSS px has no page overflow and keeps every surface reachable (203ms)
+  ✓   2 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 375 CSS px has no page overflow and keeps every surface reachable (207ms)
+  ✓   3 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 768 CSS px has no page overflow and keeps every surface reachable (140ms)
+  ✓   4 tests/e2e/layout.spec.ts:60:3 › MDP-10: layout at 1280 CSS px has no page overflow and keeps every surface reachable (153ms)
+  ✓   5 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 160 CSS px has no page overflow (186ms)
+  ✓   6 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 188 CSS px has no page overflow (186ms)
+  ✓   7 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 384 CSS px has no page overflow (153ms)
+  ✓   8 tests/e2e/layout.spec.ts:91:3 › MDP-10: 200% zoom equivalent at 640 CSS px has no page overflow (159ms)
+  ✓   9 tests/e2e/layout.spec.ts:105:1 › MDP-10: long code scrolls inside its block, not the page (162ms)
+  ✓  10 tests/e2e/layout.spec.ts:120:1 › MDP-10: controls meet 44x44 hit areas, including Retry in its error state (197ms)
+  ✓  11 tests/e2e/layout.spec.ts:146:1 › MDP-10: inline preview links meet the 44x44 hit area (242ms)
+  ✓  12 tests/e2e/layout.spec.ts:175:1 › MDP-10: distinct accessible names and semantic document output (177ms)
+  ✓  13 tests/e2e/layout.spec.ts:189:1 › MDP-10: text contrast meets 4.5:1 and the focus indicator meets 3:1 (127ms)
+MDP-10 tab order: body# -> button#open-file -> button#view-source -> button#view-preview -> textarea#editor -> body# -> button#open-file -> button#view-source
+MDP-10 preview tab order: div#preview -> a# -> pre# -> body# -> button#open-file -> button#view-source
+  ✓  14 tests/e2e/layout.spec.ts:246:1 › MDP-10: keyboard order reaches every surface without a trap (175ms)
+
+  14 passed (3.2s)

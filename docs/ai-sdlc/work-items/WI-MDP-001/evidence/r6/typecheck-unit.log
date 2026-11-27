@@ -1,0 +1,21 @@
+== date ==
+Fri Nov 27 06:33:12 PM UTC 2026
+
+== npm run typecheck ==
+
+> markdown-preview@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+
+== npx vitest run ==
+
+ RUN  v5.1.2 /home/pazfernando/projects/markdown-preview
+
+
+ Test Files  6 passed (6)
+      Tests  113 passed (113)
+   Start at  13:33:13
+   Duration  3.67s (environment 55%, tests 41%, import 3%, transform 1%)
+
+vitest exit=0

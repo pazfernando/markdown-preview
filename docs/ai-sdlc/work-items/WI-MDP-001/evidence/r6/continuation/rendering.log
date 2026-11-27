@@ -1,0 +1,21 @@
+
+Running 11 tests using 1 worker
+
+MDP-01 render: 18.3 ms (validated)
+  ✓   1 tests/e2e/rendering.spec.ts:18:3 › typing and live preview › MDP-01: typing # Title renders a level-one heading within 500 ms (199ms)
+MDP-02 render: 266.5 ms (validated), editor 524288 chars
+  ✓   2 tests/e2e/rendering.spec.ts:31:3 › typing and live preview › MDP-02: a 512 KiB paste is accepted without truncation and meets the latency budget (1.3s)
+  ✓   3 tests/e2e/rendering.spec.ts:60:3 › local file loading › MDP-03: a valid .MD file replaces the document and a BOM is not shown (169ms)
+MDP-03 1024 bytes: 2.1 ms from read start to load complete
+MDP-03 102400 bytes: 11.2 ms from read start to load complete
+MDP-03 524288 bytes: 53.7 ms from read start to load complete
+  ✓   4 tests/e2e/rendering.spec.ts:71:3 › local file loading › MDP-03: valid 1 KiB, 100 KiB and 512 KiB files load within 1 second under 4x CPU (1.5s)
+  ✓   5 tests/e2e/rendering.spec.ts:99:3 › local file loading › MDP-03: a held read shows "Opening file…" and disables controls (157ms)
+  ✓   6 tests/e2e/rendering.spec.ts:126:3 › local file loading › MDP-04: invalid UTF-8 is rejected and the current document is preserved (146ms)
+  ✓   7 tests/e2e/rendering.spec.ts:140:3 › local file loading › MDP-05: 524,289 bytes is rejected and 524,288 bytes accepted (raw bytes, multibyte and BOM) (836ms)
+  ✓   8 tests/e2e/rendering.spec.ts:205:3 › local file loading › MDP-15: a non-.md file is rejected with the exact message (149ms)
+  ✓   9 tests/e2e/rendering.spec.ts:218:3 › empty state and syntax baseline › MDP-09: deleting all text shows the empty hint outside the document (180ms)
+  ✓  10 tests/e2e/rendering.spec.ts:229:3 › empty state and syntax baseline › MDP-09: a zero-byte .md file shows the empty hint (137ms)
+  ✓  11 tests/e2e/rendering.spec.ts:240:3 › empty state and syntax baseline › MDP-12: each approved syntax fixture renders its specified output (431ms)
+
+  11 passed (5.8s)

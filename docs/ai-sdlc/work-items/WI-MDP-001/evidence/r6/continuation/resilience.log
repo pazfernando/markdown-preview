@@ -1,0 +1,17 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 tests/e2e/resilience.spec.ts:16:3 › failure, retry and concurrency › MDP-13: a file-read failure preserves the document and the same file can be retried (211ms)
+MDP-13 parse failure surfaced after 38 ms wall clock, 15.9 ms in page
+  ✓  2 tests/e2e/resilience.spec.ts:35:3 › failure, retry and concurrency › MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers (198ms)
+MDP-13 never-completing render surfaced after 2298 ms wall clock, 2003.6 ms in page
+  ✓  3 tests/e2e/resilience.spec.ts:68:3 › failure, retry and concurrency › MDP-13: a sanitiser failure and a render that never completes both fail closed (2.5s)
+MDP-13 slow insertion surfaced after 2114 ms wall clock, 2106.4 ms in page
+  ✓  4 tests/e2e/resilience.spec.ts:108:3 › failure, retry and concurrency › MDP-13: an insertion that overruns the 2 second deadline fails closed instead of displaying (2.3s)
+  ✓  5 tests/e2e/resilience.spec.ts:149:3 › failure, retry and concurrency › MDP-14: a delayed older render cannot overwrite a newer result (341ms)
+  ✓  6 tests/e2e/resilience.spec.ts:175:3 › failure, retry and concurrency › MDP-14: editing and file selection are disabled while a read is pending (161ms)
+  ✓  7 tests/e2e/resilience.spec.ts:198:3 › privacy, reload and connectivity › MDP-17: no content-bearing request occurs and no persistent draft storage exists (235ms)
+  ✓  8 tests/e2e/resilience.spec.ts:240:3 › privacy, reload and connectivity › MDP-17: a canary filename never appears in a request while a read is failing and retried (124ms)
+  ✓  9 tests/e2e/resilience.spec.ts:264:3 › cancelled picker › MDP-11: a change event with no files is a no-op (real native dialog cancellation is not automatable headlessly) (336ms)
+
+  9 passed (7.0s)

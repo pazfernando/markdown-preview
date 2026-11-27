@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/performance.spec.ts:217:1 › NF-05 (known gap): typing at the 512 KiB ceiling displays within 100 ms (3.0s)
+
+  1 passed (3.7s)

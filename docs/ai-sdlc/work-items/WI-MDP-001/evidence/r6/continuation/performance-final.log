@@ -1,0 +1,37 @@
+
+Running 7 tests using 1 worker
+
+NF-05 paste 1024 chars: preview median 12.7 ms, max 51.3 ms; editor display median 2.7 ms; outcomes validated
+  ✓  1 tests/e2e/performance.spec.ts:117:1 › NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the editor displays within 100 ms (522ms)
+NF-05 paste 102400 chars: preview median 117.3 ms, max 180.0 ms; editor display median 75.2 ms; outcomes validated
+  ✓  2 tests/e2e/performance.spec.ts:130:1 › NF-05: 20 paste edits over a 100 KiB document complete within 500 ms (3.3s)
+NF-05 paste 524288 chars: preview median 187.5 ms, max 244.1 ms; editor display median 629.0 ms; outcomes validated
+  ✓  3 tests/e2e/performance.spec.ts:140:1 › NF-05: 20 paste edits over a 512 KiB document complete within 500 ms (16.4s)
+NF-05 typing 524288 chars: preview median 210.9 ms, max 351.0 ms; editor display median 241.1 ms; outcomes validated
+  ✓  4 tests/e2e/performance.spec.ts:151:1 › NF-05: 20 typing edits over a 512 KiB document complete within 500 ms (8.7s)
+  ✘  5 tests/e2e/performance.spec.ts:162:1 › NF-05: a mostly-unique 512 KiB paste keeps every paragraph and its semantics (2.8s)
+  ✘  6 tests/e2e/performance.spec.ts:199:1 › NF-05 (known gap): a mostly-unique 512 KiB paste completes within 500 ms (4.2s)
+  ✘  7 tests/e2e/performance.spec.ts:217:1 › NF-05 (known gap): typing at the 512 KiB ceiling displays within 100 ms (3.0s)
+
+
+  1) tests/e2e/performance.spec.ts:162:1 › NF-05: a mostly-unique 512 KiB paste keeps every paragraph and its semantics 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "validated"
+    Received: "render-error"
+
+      172 |   const measurement = await measurePaste(page, fixture)
+      173 |
+    > 174 |   expect(measurement.outcome).toBe('validated')
+          |                               ^
+      175 |   expect(measurement.editorLength).toBe(CEILING_BYTES)
+      176 |   await expect(page.locator('#editor')).toHaveValue(fixture)
+      177 |
+        at /home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts:174:31
+
+    Error Context: test-results/performance-NF-05-a-mostly-aeff5-paragraph-and-its-semantics/error-context.md
+
+  1 failed
+    tests/e2e/performance.spec.ts:162:1 › NF-05: a mostly-unique 512 KiB paste keeps every paragraph and its semantics 
+  6 passed (40.0s)

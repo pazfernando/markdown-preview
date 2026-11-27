@@ -1,0 +1,14 @@
+
+Running 7 tests using 1 worker
+
+NF-05 paste 1024 chars: preview median 12.7 ms, max 45.7 ms; editor display median 2.8 ms; outcomes validated
+  ✓  1 tests/e2e/performance.spec.ts:117:1 › NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the editor displays within 100 ms (529ms)
+NF-05 paste 102400 chars: preview median 168.0 ms, max 203.5 ms; editor display median 99.4 ms; outcomes validated
+  ✓  2 tests/e2e/performance.spec.ts:130:1 › NF-05: 20 paste edits over a 100 KiB document complete within 500 ms (4.0s)
+NF-05 paste 524288 chars: preview median 194.3 ms, max 262.0 ms; editor display median 639.4 ms; outcomes validated
+  ✓  3 tests/e2e/performance.spec.ts:140:1 › NF-05: 20 paste edits over a 512 KiB document complete within 500 ms (17.0s)
+NF-05 typing 524288 chars: preview median 221.7 ms, max 326.9 ms; editor display median 253.0 ms; outcomes validated
+  ✓  4 tests/e2e/performance.spec.ts:151:1 › NF-05: 20 typing edits over a 512 KiB document complete within 500 ms (9.5s)
+NF-05 mostly-unique 512 KiB: 4603 paragraphs, preview 1812.4 ms, editor display 1814.4 ms
+  ✓  5 tests/e2e/performance.spec.ts:162:1 › NF-05: a mostly-unique 512 KiB paste keeps every paragraph and its semantics (2.7s)
+  ✘  6 tests/e2e/performance.spec.ts:199:1 › NF-05 (known gap): a mostly-unique 512 KiB paste completes within 500 ms (3.8s)

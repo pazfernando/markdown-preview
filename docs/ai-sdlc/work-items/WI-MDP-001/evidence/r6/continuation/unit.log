@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /home/pazfernando/projects/markdown-preview
+
+
+ Test Files  6 passed (6)
+      Tests  113 passed (113)
+   Start at  13:41:45
+   Duration  3.71s (environment 54%, tests 41%, import 4%, transform 1%, worker 1%)
+

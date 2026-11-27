@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/e2e/security.spec.ts:58:3 › rendered document safety › MDP-06: a typed and a file-loaded script tag stay inert literal text (176ms)
+  ✓  2 tests/e2e/security.spec.ts:71:3 › rendered document safety › MDP-07: an onerror image pasted and loaded is inert and makes no request (158ms)
+  ✓  3 tests/e2e/security.spec.ts:90:3 › rendered document safety › MDP-08: a javascript: link has no actionable destination and does not navigate (262ms)
+  ✓  4 tests/e2e/security.spec.ts:110:3 › rendered document safety › MDP-16: simulated hostile parser output is sanitised on the render path (137ms)
+  ✓  5 tests/e2e/security.spec.ts:158:3 › rendered document safety › MDP-16: a forced post-insertion violation clears the output immediately (181ms)
+
+  5 passed (1.6s)
