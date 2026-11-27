@@ -221,9 +221,28 @@ test('NF-05 (known gap): typing at the 512 KiB ceiling displays within 100 ms', 
   await gotoApp(page)
   await throttle(page)
 
-  await page.locator('#editor').fill(repeatParagraphs(CEILING_BYTES))
+  // Setup only: the trusted 512 KiB insertText path (locator.fill) does not
+  // complete under the 4x profile; the typing edit below is still real keyboard
+  // input.
+  await page.evaluate((value) => {
+    const bridge = (window as unknown as {
+      __mdpTest: { events: Array<{ type: string }> }
+    }).__mdpTest
+    bridge.events.length = 0
+    const editor = document.getElementById('editor') as HTMLTextAreaElement
+    editor.value = value
+    editor.dispatchEvent(new Event('input', { bubbles: true }))
+  }, repeatParagraphs(CEILING_BYTES))
   await page.waitForFunction(
-    (length) => (document.getElementById('editor') as HTMLTextAreaElement).value.length === length,
+    (length) => {
+      const bridge = (window as unknown as {
+        __mdpTest: { events: Array<{ type: string }> }
+      }).__mdpTest
+      return (
+        (document.getElementById('editor') as HTMLTextAreaElement).value.length === length &&
+        bridge.events.some((event) => event.type === 'validated' || event.type === 'render-error')
+      )
+    },
     CEILING_BYTES,
   )
   const measurement = await typeOneCharacter(page)

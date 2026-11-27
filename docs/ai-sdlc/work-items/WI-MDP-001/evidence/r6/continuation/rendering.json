@@ -1,0 +1,532 @@
+{
+  "config": {
+    "argv": [
+      "/home/pazfernando/.local/lib/nodejs/node-v24.22.2-linux-x64/bin/node",
+      "/home/pazfernando/projects/markdown-preview/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "/tmp/opencode/cont-r6/pw.cont.r6.config.ts",
+      "tests/e2e/rendering.spec.ts"
+    ],
+    "configFile": "/tmp/opencode/cont-r6/pw.cont.r6.config.ts",
+    "rootDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/pazfernando/projects/markdown-preview/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/pazfernando/projects/markdown-preview/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+        "snapshotDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5210",
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/opencode/cont-r6/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rendering.spec.ts",
+      "file": "rendering.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "typing and live preview",
+          "file": "rendering.spec.ts",
+          "line": 17,
+          "column": 6,
+          "specs": [
+            {
+              "title": "MDP-01: typing # Title renders a level-one heading within 500 ms",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 199,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "MDP-01 render: 18.3 ms (validated)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:24.297Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-cd22e1504614105bfd05",
+              "file": "rendering.spec.ts",
+              "line": 18,
+              "column": 3
+            },
+            {
+              "title": "MDP-02: a 512 KiB paste is accepted without truncation and meets the latency budget",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1253,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "MDP-02 render: 266.5 ms (validated), editor 524288 chars\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:24.606Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-d4435dbdbada3162d54d",
+              "file": "rendering.spec.ts",
+              "line": 31,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "local file loading",
+          "file": "rendering.spec.ts",
+          "line": 59,
+          "column": 6,
+          "specs": [
+            {
+              "title": "MDP-03: a valid .MD file replaces the document and a BOM is not shown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 169,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:25.872Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-ccfdc307fdd0445d303e",
+              "file": "rendering.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "MDP-03: valid 1 KiB, 100 KiB and 512 KiB files load within 1 second under 4x CPU",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1485,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "MDP-03 1024 bytes: 2.1 ms from read start to load complete\n"
+                        },
+                        {
+                          "text": "MDP-03 102400 bytes: 11.2 ms from read start to load complete\n"
+                        },
+                        {
+                          "text": "MDP-03 524288 bytes: 53.7 ms from read start to load complete\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:26.056Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-55746da908390448f451",
+              "file": "rendering.spec.ts",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "MDP-03: a held read shows \"Opening file…\" and disables controls",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 157,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:27.555Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-4f39c9b435d8f4e994c7",
+              "file": "rendering.spec.ts",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "MDP-04: invalid UTF-8 is rejected and the current document is preserved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 146,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:27.721Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-679228bc516009169de2",
+              "file": "rendering.spec.ts",
+              "line": 126,
+              "column": 3
+            },
+            {
+              "title": "MDP-05: 524,289 bytes is rejected and 524,288 bytes accepted (raw bytes, multibyte and BOM)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 836,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:27.880Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-fc4b2118d6df378ae930",
+              "file": "rendering.spec.ts",
+              "line": 140,
+              "column": 3
+            },
+            {
+              "title": "MDP-15: a non-.md file is rejected with the exact message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 149,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:28.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-56ce70d9f77ada3a9707",
+              "file": "rendering.spec.ts",
+              "line": 205,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "empty state and syntax baseline",
+          "file": "rendering.spec.ts",
+          "line": 217,
+          "column": 6,
+          "specs": [
+            {
+              "title": "MDP-09: deleting all text shows the empty hint outside the document",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 180,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:28.893Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-8efe1c28d2f609349880",
+              "file": "rendering.spec.ts",
+              "line": 218,
+              "column": 3
+            },
+            {
+              "title": "MDP-09: a zero-byte .md file shows the empty hint",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 137,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:29.098Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-fccfb0069316bcc36997",
+              "file": "rendering.spec.ts",
+              "line": 229,
+              "column": 3
+            },
+            {
+              "title": "MDP-12: each approved syntax fixture renders its specified output",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 431,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T18:50:29.246Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f672df31acb714c8c296-8ed756dc2e0eb40b45f2",
+              "file": "rendering.spec.ts",
+              "line": 240,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-27T18:50:23.907Z",
+    "duration": 5845.569,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

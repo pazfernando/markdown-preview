@@ -1,0 +1,37 @@
+WI-MDP-001 implementation continuation r6 — evidence index
+generated: 2026-11-27T18:54:31Z
+HEAD at run: 9e7df266d8328287162bf7ad7c70e284de8d4257
+code revision: 7509f8c8ef1d8a06ea52d220cbfd625b61e6f443
+
+unique executed: 54; passed: 51; failed-unexpected: 1; failed-as-expected-gap: 2; skipped: 0
+note: Playwright's 'expected' stat includes real passes and expected-gap failures; they are separated in the report.
+note: performance-display-gap.json is a duplicate single-test run of performance test 7; counts use performance-final.json.
+note: this index file is excluded from its own hash listing.
+
+SHA-256:
+3ec21432eea046f7fd7eb5a8e489294044deaf639e0824f356beb5feddfb0a1a  build.log
+5db9a68ba16e54c3d46fa471e718db4dfd0172d5e525e4d8cf42d46b46f6e993  layout.json
+f7dd2e9497601da28a3d47ef3e886c16eb0dbb6b80ce9c2858617259d591ffba  layout.log
+00f4d9214b14a7d49cf9f782007b0c93a6ffa1acc5be77d91cce5027d8d57179  performance-display-gap.json
+bb96fee67679f3d672e2627458a9e0c53395944371924a438dfe110b5efb6d13  performance-display-gap.log
+01eec844367e4129abe9031c05ce57ea84aebd0542f35ba784e0e5454043f015  performance-final.json
+a0b80ba5432c71a9cf1fe6fe6a81939579c563df7c37412de284589eeda3a1eb  performance-final.log
+7a36d90af42ce4e8c6bb61ebb48a9e59a6f995e74b0962293fcb66ee903a1ca1  performance.log
+085d2e75660e2919785d2ff2b480ca7477d63458b24de9d47fda407ae9646eef  pw.cont.r6.config.ts
+96e28b2e11e49da9c8f1070ec0df62410b8274de5470df115cf6fac4d1aec959  rendering.json
+ae3ad583bc6b732bd35287410c158d3cd4a65518a2276e2b518362449cd4822f  rendering.log
+6adda869ada62e66b859b50ee9b58b684e5ecb614f35f6a6619663b69d644359  resilience.json
+3d80f0caa9331715996541814ef780c076b24a99fdc08dbd5763e48119876715  resilience.log
+e1897f10855ea021f9808c8a7a0b1ff925b6caf76a1c49a6569fd48377bd8a4c  security.json
+6c190495230339f6d20e2e8d0de8878ab68902f5cbaae4892a3205c68ef688fd  security.log
+10dff9cfabacbab8c972e747d3b361298121b67c896570e4a29877920ff44b72  semantics.json
+c4724a1863a0564858666403b67a83869a83f9d883f98e2b9da83d7f9363a3a0  semantics.log
+e5e7d48a5fff5a014eb0c8fb31a7a9b5fd8c2325e1af3ffcddd2d2901a844a44  server.log
+10f577f18a5d464c4c19c0ddc26ce87b6b9097fba7b567a59a4735e682ab01fa  smoke.json
+c7bfc79756a0fb4dbc62b5289a32b888e7c0ec381e7651deece29170194af029  smoke.log
+44ef34ced7a32e3acc4ef15e91a3f202891f7bd2aac044c9c6002f033dd52604  typecheck-after-test-edit.log
+44ef34ced7a32e3acc4ef15e91a3f202891f7bd2aac044c9c6002f033dd52604  typecheck.log
+6654036158442407592d991f7d07d6a420c11fd33425a3f58a720a9089a9fa58  unit.log
+
+SHA-256 (report):
+e6b3fe1e82f6d3883bab13949901fc8df2a146fdf2da9a95a0bc668fa068bfd5  docs/ai-sdlc/work-items/WI-MDP-001/implementation-continuation-r6.md
