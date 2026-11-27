@@ -10,6 +10,8 @@ export interface TestHooks {
   substituteParserOutput: string | null
   holdRenderAtRevision: number | null
   forcePostInsertionViolation: boolean
+  /** Test-only: busy-wait inside insertion to exercise the fail-closed deadline. */
+  insertionDelayMs: number
 }
 
 export function createDefaultHooks(): TestHooks {
@@ -23,6 +25,7 @@ export function createDefaultHooks(): TestHooks {
     substituteParserOutput: null,
     holdRenderAtRevision: null,
     forcePostInsertionViolation: false,
+    insertionDelayMs: 0,
   }
 }
 

@@ -1,7 +1,11 @@
 import { MESSAGES } from './messages'
 
-/** FR-18 / HD-MDP-01: 1,048,576 bytes inclusive, measured before decoding. */
-export const MAX_FILE_BYTES = 1_048_576
+/**
+ * FR-18 / HD-MDP-08 (superseding HD-MDP-01/06/07): 524,288 bytes inclusive,
+ * measured on the raw bytes before decoding. 512 KiB is 512 * 1024 bytes, so
+ * the limit counts bytes, never characters.
+ */
+export const MAX_FILE_BYTES = 524_288
 
 export type FileErrorCode = 'extension' | 'size' | 'encoding' | 'read'
 

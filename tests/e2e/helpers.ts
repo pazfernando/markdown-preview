@@ -18,6 +18,7 @@ export interface HookPatch {
   substituteParserOutput?: string | null
   holdRenderAtRevision?: number | null
   forcePostInsertionViolation?: boolean
+  insertionDelayMs?: number
 }
 
 export interface BridgeState {
@@ -169,6 +170,183 @@ export function repeatParagraphs(bytes: number): string {
   const paragraph =
     'A paragraph with **strong** and *emphasis* and a [link](https://example.org).\n\n'
   return paragraph.repeat(Math.ceil(bytes / paragraph.length)).slice(0, bytes)
+}
+
+/** HD-MDP-08 ceiling: 512 KiB = 524,288 bytes. The fixtures below are ASCII, so
+ * one character is one UTF-8 byte and `.length` equals the raw byte count. */
+export const CEILING_BYTES = 524_288
+
+/**
+ * A mostly-unique document: every paragraph carries a distinct token, so the
+ * block memoisation cannot reuse one block for another. This is the fixture the
+ * requirements say must pass, not only the cache-friendly repeated one.
+ */
+export function uniqueParagraphs(bytes: number): string {
+  const parts: string[] = []
+  let total = 0
+  for (let index = 0; total < bytes; index += 1) {
+    const token = `uqa-${index.toString().padStart(6, '0')}-${(index * 2654435761) % 1_000_000}`
+    const paragraph = `Paragraph ${token} with **strong ${index}** and *emphasis ${index}* and a [link ${index}](https://example.org/${index}).\n\n`
+    const take = Math.min(paragraph.length, bytes - total)
+    parts.push(take < paragraph.length ? paragraph.slice(0, take) : paragraph)
+    total += take
+  }
+  return parts.join('')
+}
+
+/**
+ * Input probe for real keyboard typing. It records the time of the `input`
+ * event (capture phase, before any application handler) and the first
+ * animation frame that follows it, so the measurement is not the handler's own
+ * duration.
+ */
+export interface InputProbeResult {
+  revision: number
+  inputAt: number | null
+  firstFrameAt: number | null
+  terminalAt: number | null
+  outcome: string | null
+}
+
+interface WindowWithProbe extends WindowWithBridge {
+  __mdpProbe: { inputAt: number | null; firstFrameAt: number | null }
+}
+
+export async function beginInputProbe(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const w = window as unknown as WindowWithProbe
+    const editor = document.getElementById('editor') as HTMLTextAreaElement
+    w.__mdpTest.events.length = 0
+    w.__mdpProbe = { inputAt: null, firstFrameAt: null }
+    const listener = (): void => {
+      if (w.__mdpProbe.inputAt !== null) return
+      w.__mdpProbe.inputAt = performance.now()
+      requestAnimationFrame(() => {
+        w.__mdpProbe.firstFrameAt = performance.now()
+      })
+      editor.removeEventListener('input', listener, true)
+    }
+    editor.addEventListener('input', listener, true)
+    return w.__mdpTest.state().revision
+  })
+}
+
+export async function finishInputProbe(page: Page, revision: number): Promise<InputProbeResult> {
+  return page.evaluate(async (expected) => {
+    const w = window as unknown as WindowWithProbe
+    const startedAt = performance.now()
+    let terminal = w.__mdpTest.events.find(
+      (event) =>
+        event.revision === expected &&
+        (event.type === 'validated' || event.type === 'render-error'),
+    )
+    while (terminal === undefined && performance.now() - startedAt < 30_000) {
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      terminal = w.__mdpTest.events.find(
+        (event) =>
+          event.revision === expected &&
+          (event.type === 'validated' || event.type === 'render-error'),
+      )
+    }
+    return {
+      revision: expected,
+      inputAt: w.__mdpProbe.inputAt,
+      firstFrameAt: w.__mdpProbe.firstFrameAt,
+      terminalAt: terminal?.at ?? null,
+      outcome: terminal?.type ?? null,
+    }
+  }, revision)
+}
+
+export interface PasteMeasurement {
+  inputToFirstFrame: number
+  inputToTerminal: number
+  outcome: string | null
+  editorLength: number
+  previewText: string
+}
+
+/**
+ * Simulates a paste: replaces the editor value, dispatches one input event and
+ * measures from that event to the first animation frame and to the matching
+ * preview terminal event.
+ */
+export async function measurePaste(page: Page, text: string): Promise<PasteMeasurement> {
+  return page.evaluate(async (value) => {
+    const w = window as unknown as WindowWithProbe
+    const editor = document.getElementById('editor') as HTMLTextAreaElement
+    w.__mdpTest.events.length = 0
+    w.__mdpProbe = { inputAt: null, firstFrameAt: null }
+    const listener = (): void => {
+      if (w.__mdpProbe.inputAt !== null) return
+      w.__mdpProbe.inputAt = performance.now()
+      requestAnimationFrame(() => {
+        w.__mdpProbe.firstFrameAt = performance.now()
+      })
+    }
+    editor.addEventListener('input', listener, true)
+    const revision = w.__mdpTest.state().revision + 1
+    editor.value = value
+    editor.dispatchEvent(new Event('input', { bubbles: true }))
+    editor.removeEventListener('input', listener, true)
+
+    const startedAt = performance.now()
+    let terminal = w.__mdpTest.events.find(
+      (event) =>
+        event.revision === revision &&
+        (event.type === 'validated' || event.type === 'render-error'),
+    )
+    while (terminal === undefined && performance.now() - startedAt < 30_000) {
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      terminal = w.__mdpTest.events.find(
+        (event) =>
+          event.revision === revision &&
+          (event.type === 'validated' || event.type === 'render-error'),
+      )
+    }
+
+    return {
+      inputToFirstFrame:
+        w.__mdpProbe.inputAt !== null && w.__mdpProbe.firstFrameAt !== null
+          ? w.__mdpProbe.firstFrameAt - w.__mdpProbe.inputAt
+          : -1,
+      inputToTerminal:
+        w.__mdpProbe.inputAt !== null && terminal !== undefined
+          ? terminal.at - w.__mdpProbe.inputAt
+          : -1,
+      outcome: terminal?.type ?? null,
+      editorLength: editor.value.length,
+      previewText: document.getElementById('preview')?.textContent ?? '',
+    }
+  }, text)
+}
+
+/** Types one character at the end of the editor using the real keyboard and
+ * returns the input-event-to-paint and input-event-to-preview timings. */
+export async function typeOneCharacter(page: Page): Promise<{
+  inputToFirstFrame: number
+  inputToTerminal: number
+  outcome: string | null
+}> {
+  await page.locator('#editor').focus()
+  await page.evaluate(() => {
+    const editor = document.getElementById('editor') as HTMLTextAreaElement
+    editor.setSelectionRange(editor.value.length, editor.value.length)
+  })
+  const before = await beginInputProbe(page)
+  await page.keyboard.type('x')
+  const probe = await finishInputProbe(page, before + 1)
+  return {
+    inputToFirstFrame:
+      probe.inputAt !== null && probe.firstFrameAt !== null
+        ? probe.firstFrameAt - probe.inputAt
+        : -1,
+    inputToTerminal:
+      probe.inputAt !== null && probe.terminalAt !== null
+        ? probe.terminalAt - probe.inputAt
+        : -1,
+    outcome: probe.outcome,
+  }
 }
 
 /**

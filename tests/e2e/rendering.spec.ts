@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
+  CEILING_BYTES,
   gotoApp,
   loadFile,
   measureRender,
@@ -27,14 +28,14 @@ test.describe('typing and live preview', () => {
     expect(measurement.elapsed).toBeLessThan(500)
   })
 
-  test('MDP-02: a 1 MiB paste is accepted without truncation and meets the latency budget', async ({
+  test('MDP-02: a 512 KiB paste is accepted without truncation and meets the latency budget', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await gotoApp(page)
     await throttle(page)
 
-    const fixture = repeatParagraphs(1_048_576)
+    const fixture = repeatParagraphs(CEILING_BYTES)
     const measurement = await measureRender(page, fixture)
     console.log(
       `MDP-02 render: ${measurement.elapsed.toFixed(1)} ms (${measurement.outcome}), editor ${measurement.editorLength} chars`,
@@ -67,14 +68,14 @@ test.describe('local file loading', () => {
     await expect(page.locator('#preview')).not.toContainText('Old')
   })
 
-  test('MDP-03: valid 1 KiB, 100 KiB and 1 MiB files load within 1 second under 4x CPU', async ({
+  test('MDP-03: valid 1 KiB, 100 KiB and 512 KiB files load within 1 second under 4x CPU', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await gotoApp(page)
     await throttle(page)
 
-    for (const bytes of [1_024, 102_400, 1_048_576]) {
+    for (const bytes of [1_024, 102_400, CEILING_BYTES]) {
       const fixture = repeatParagraphs(bytes)
       await loadFile(page, `fixture-${bytes}.md`, Buffer.from(fixture, 'utf8'))
       await page.waitForFunction(
@@ -136,24 +137,69 @@ test.describe('local file loading', () => {
     await expect(page.locator('#file-input')).toBeEnabled()
   })
 
-  test('MDP-05: a 1 MiB + 1 byte file is rejected; exactly 1 MiB remains eligible', async ({
+  test('MDP-05: 524,289 bytes is rejected and 524,288 bytes accepted (raw bytes, multibyte and BOM)', async ({
     page,
   }) => {
     await gotoApp(page)
     await page.locator('#editor').fill('kept')
     await waitForPreviewText(page, 'kept')
 
-    const oversized = Buffer.alloc(1_048_577, 0x61)
+    const oversized = Buffer.alloc(CEILING_BYTES + 1, 0x61)
     await loadFile(page, 'big.md', oversized)
-    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 1 MiB.')
+    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 512 KiB.')
     await expect(page.locator('#editor')).toHaveValue('kept')
 
-    const atCeiling = Buffer.alloc(1_048_576, 0x61)
+    const atCeiling = Buffer.alloc(CEILING_BYTES, 0x61)
     await loadFile(page, 'ceiling.md', atCeiling)
     await page.waitForFunction(
-      () => (document.getElementById('editor') as HTMLTextAreaElement).value.length === 1048576,
+      (length) => (document.getElementById('editor') as HTMLTextAreaElement).value.length === length,
+      CEILING_BYTES,
     )
     await expect(page.locator('#error')).toBeHidden()
+
+    // Multibyte content: one two-byte 'é' plus ASCII padding is exactly
+    // 524,288 bytes but only 524,287 characters. The limit counts bytes.
+    const multibyte = Buffer.concat([Buffer.from('é', 'utf8'), Buffer.alloc(CEILING_BYTES - 2, 0x61)])
+    expect(multibyte).toHaveLength(CEILING_BYTES)
+    await loadFile(page, 'multibyte.md', multibyte)
+    await page.waitForFunction(
+      (length) => (document.getElementById('editor') as HTMLTextAreaElement).value.length === length,
+      CEILING_BYTES - 1,
+    )
+    expect(
+      await page.locator('#editor').evaluate((element) =>
+        (element as HTMLTextAreaElement).value.startsWith('é'),
+      ),
+    ).toBe(true)
+
+    const multibyteBig = Buffer.concat([Buffer.from('é', 'utf8'), Buffer.alloc(CEILING_BYTES - 1, 0x61)])
+    expect(multibyteBig).toHaveLength(CEILING_BYTES + 1)
+    await loadFile(page, 'multibyte-big.md', multibyteBig)
+    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 512 KiB.')
+    // The rejected file did not replace the document accepted before it.
+    await page.waitForFunction(
+      (length) => (document.getElementById('editor') as HTMLTextAreaElement).value.length === length,
+      CEILING_BYTES - 1,
+    )
+
+    // A leading BOM is part of the raw byte count and is not shown as text.
+    const bom = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.alloc(CEILING_BYTES - 3, 0x61)])
+    expect(bom).toHaveLength(CEILING_BYTES)
+    await loadFile(page, 'bom.md', bom)
+    await page.waitForFunction(
+      (length) => (document.getElementById('editor') as HTMLTextAreaElement).value.length === length,
+      CEILING_BYTES - 3,
+    )
+    expect(
+      await page.locator('#editor').evaluate((element) =>
+        (element as HTMLTextAreaElement).value.startsWith('\uFEFF'),
+      ),
+    ).toBe(false)
+
+    const bomBig = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.alloc(CEILING_BYTES - 2, 0x61)])
+    expect(bomBig).toHaveLength(CEILING_BYTES + 1)
+    await loadFile(page, 'bom-big.md', bomBig)
+    await expect(page.locator('#error-message')).toHaveText('File too large. Maximum: 512 KiB.')
   })
 
   test('MDP-15: a non-.md file is rejected with the exact message', async ({ page }) => {

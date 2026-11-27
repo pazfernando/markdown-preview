@@ -51,13 +51,13 @@ function scheduleAfterPaint(callback: () => void): void {
 /**
  * Waiting for the editor to paint first costs one native textarea relayout.
  * That cost grows with the document and, at the mandated 4x CPU profile, is
- * already about 100 ms at 100 KiB and about 0.8 s at 1 MiB. Up to this length
- * the deferred path still finishes the preview inside the 500 ms budget
- * (measured 410 ms at 256 KiB, including the wait). Above it, waiting first
- * would consume the whole preview budget, so the render starts inside the
- * input task instead and the preview criterion is prioritised. The 1 MiB
- * editor-display budget is bounded by the native textarea, not by application
- * work; the measurement is recorded in implementation-correction-r5.md.
+ * already about 100 ms at 100 KiB and about 0.4-0.5 s at the 512 KiB ceiling.
+ * Up to this length the deferred path still finishes the preview inside the
+ * 500 ms budget (measured 410 ms at 256 KiB, including the wait). Above it,
+ * waiting first would consume the whole preview budget, so the render starts
+ * inside the input task instead and the preview criterion is prioritised. The
+ * editor-display budget is then bounded by the native textarea, not by
+ * application work; both limits are measured in implementation-correction-r6.md.
  */
 export const DEFERRED_RENDER_MAX_CHARS = 262_144
 
@@ -118,9 +118,9 @@ export class MarkdownPreviewApp {
         // large preview render occupies the main thread.
         scheduleAfterPaint(schedule)
       } else {
-        // At 1 MiB the textarea's own relayout already exceeds the preview
-        // budget; starting the render immediately keeps the preview as prompt
-        // as it can be. See DEFERRED_RENDER_MAX_CHARS.
+        // At the 512 KiB ceiling the textarea's own relayout already exceeds
+        // the preview budget; starting the render immediately keeps the preview
+        // as prompt as it can be. See DEFERRED_RENDER_MAX_CHARS.
         queueMicrotask(schedule)
       }
     }
@@ -174,11 +174,21 @@ export class MarkdownPreviewApp {
       this.recordEvent('insertion', revision)
       const outcome = insertAndValidate(this.el.preview, fragment, {
         forcePostInsertionViolation: this.hooks.forcePostInsertionViolation,
+        delayMs: this.hooks.insertionDelayMs,
       })
 
       if (outcome.violations.length > 0) {
         this.recordEvent('violation', revision, outcome.violations.join('; '))
         throw new Error('post-insertion violation')
+      }
+
+      // FR-20: the watchdog timer cannot fire while synchronous insertion and
+      // post-insertion validation run, so the deadline is re-checked here as
+      // well as before insertion. A render whose final stage completes outside
+      // the 2 second budget must not remain current; throwing routes to
+      // failRender(), which clears the subtree immediately.
+      if (performance.now() - startedAt > RENDER_TIMEOUT_MS) {
+        throw new Error('render exceeded the 2 second budget during insertion')
       }
 
       record.done = true

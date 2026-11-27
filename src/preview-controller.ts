@@ -18,6 +18,8 @@ export interface RenderHooks {
 
 export interface InsertHooks {
   forcePostInsertionViolation?: boolean
+  /** Test-only: busy-wait before the DOM update to simulate a slow insertion. */
+  delayMs?: number
 }
 
 export interface RenderOutcome {
@@ -152,6 +154,16 @@ export function insertAndValidate(
   content: string | DocumentFragment,
   hooks: InsertHooks = {},
 ): RenderOutcome {
+  // Test seam only (never set by the ordinary build): a synchronous busy-wait
+  // here reproduces an insertion stage that overruns the 2 second deadline
+  // while the event loop, and therefore the watchdog timer, is blocked.
+  if (hooks.delayMs !== undefined && hooks.delayMs > 0) {
+    const until = performance.now() + hooks.delayMs
+    while (performance.now() < until) {
+      // Busy-wait on purpose.
+    }
+  }
+
   let fragment: DocumentFragment
   if (typeof content === 'string') {
     const staging = document.createElement('div')

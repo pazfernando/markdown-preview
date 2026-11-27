@@ -105,6 +105,47 @@ test.describe('failure, retry and concurrency', () => {
     await resetHooks(page)
   })
 
+  test('MDP-13: an insertion that overruns the 2 second deadline fails closed instead of displaying', async ({
+    page,
+  }) => {
+    await gotoApp(page)
+    // The watchdog timer cannot fire while synchronous insertion blocks the
+    // event loop. This seam reproduces that final-stage overrun.
+    await setHooks(page, { insertionDelayMs: 2_100 })
+
+    const startedAt = Date.now()
+    await page.locator('#editor').fill('# Late insertion')
+    await expect(page.locator('#error-message')).toHaveText('Preview unavailable. Your text is kept.', {
+      timeout: 6_000,
+    })
+    const elapsed = Date.now() - startedAt
+    const inPage = await page.evaluate(() => {
+      const bridge = (window as unknown as {
+        __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
+      }).__mdpTest
+      const input = [...bridge.events].reverse().find((event) => event.type === 'input')
+      const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
+      const validated = bridge.events.find(
+        (event) => event.type === 'validated' && input !== undefined && event.revision === input.revision,
+      )
+      return {
+        failureMs: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
+        validated: validated !== undefined,
+      }
+    })
+    console.log(`MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, ${inPage.failureMs.toFixed(1)} ms in page`)
+
+    expect(inPage.validated).toBe(false)
+    expect(inPage.failureMs).toBeGreaterThanOrEqual(2_000)
+    expect(await previewInnerHtml(page)).toBe('')
+    await expect(page.locator('#editor')).toHaveValue('# Late insertion')
+    await expect(page.locator('#retry')).toBeVisible()
+
+    await resetHooks(page)
+    await page.locator('#retry').click()
+    await expect(page.locator('#preview h1')).toHaveText('Late insertion')
+  })
+
   test('MDP-14: a delayed older render cannot overwrite a newer result', async ({ page }) => {
     await gotoApp(page)
     await page.locator('#editor').fill('# First')

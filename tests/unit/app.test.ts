@@ -129,10 +129,10 @@ describe('file rejection and read failures (FR-06, FR-07, FR-18, FR-19)', () => 
     type(el, 'kept')
     await waitFor(() => el.preview.textContent?.trim() === 'kept')
 
-    const big = new File([new Uint8Array(1_048_577)], 'big.md', { type: 'text/markdown' })
+    const big = new File([new Uint8Array(524_289)], 'big.md', { type: 'text/markdown' })
     await app.loadFile(big)
 
-    expect(el.errorMessage.textContent).toBe('File too large. Maximum: 1 MiB.')
+    expect(el.errorMessage.textContent).toBe('File too large. Maximum: 512 KiB.')
     expect(el.editor.value).toBe('kept')
   })
 
@@ -210,6 +210,20 @@ describe('render failure and retry (FR-20, FR-04, SEC-06)', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('fails closed when final insertion completes after the 2 second deadline', async () => {
+    // The watchdog timer cannot fire while synchronous insertion blocks the
+    // event loop; the post-insertion deadline check must clear the result.
+    const { el } = createApp({ hooks: { insertionDelayMs: 2_100 } })
+    type(el, '# Late')
+    await waitFor(() => el.errorBox.hidden === false, { timeout: 6_000 })
+
+    expect(el.preview.childNodes).toHaveLength(0)
+    expect(el.preview.innerHTML).toBe('')
+    expect(el.errorMessage.textContent).toBe(MESSAGES.renderFailed)
+    expect(el.retryButton.hidden).toBe(false)
+    expect(el.editor.value).toBe('# Late')
   })
 
   it('does not show stale output after a newer edit (FR-22)', async () => {
