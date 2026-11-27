@@ -49,6 +49,27 @@
 - Severity: 0 BLOCKER, 0 IMPORTANT, 1 ADVISORY (N2-01: FR-03/04 still call the 1 MiB ceiling "proposed" although HD-MDP-01 approved it; label only, value identical) and 1 traceability note (N2-02).
 - Coordinator decision: **do not edit r2 to fix an advisory label**, because any edit voids the PASS. N2-01 rides into the next revision, which DEC-06 will force anyway.
 
+### Revision 3 (2026-11-26) — DEC-06 decided, under review
+- Document: `requirements.md`, SHA-256 `0f411c153938667d9b36f163940bfea37648e62a2b9f542340954c2f3854f57f`, status Draft r3.
+- Snapshots preserved byte-identical: r1 `cc755d95…`, r2 `6add860f…` (the revision that passed). Both re-hashed by the Coordinator from disk.
+- DEC-06 **DECIDED** by HD-MDP-04: finite v1 feature list plus explicit exclusions (tables, nested lists). No CommonMark version or conformance level is claimed.
+- Honesty treatment: the standalone thematic separator stays a labelled DESIGN ASSUMPTION because the owner did not name it; FR-16/17 fallback behaviour and fixture-level detail likewise remain assumptions.
+- N2-01 advisory corrected: the 1 MiB ceiling is no longer described as "proposed"; the value is unchanged.
+- Provenance recounted: **44 ids — 20 SOURCED / 24 DESIGN ASSUMPTION / 0 UNRESOLVED**. The sourced increase must be justified by the owner's decision rather than by relabelling; the reviewer is asked to verify exactly that.
+- Status: independent re-review commissioned 2026-11-26 against the r3 hash; output `requirements-review-r3.md`.
+
+### Revision 3 review — PASS (2026-11-26)
+- Evidence: `docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r3.md`, SHA-256 `21e2f3d1fdebce61085f8aa82ddb57fc21ed2563a70542b6f212f7dd8f4eff6d`, verified on disk by the Coordinator.
+- Verdict: **PASS** for the requirements gate, binding only to requirements SHA-256 `0f411c15…f57f`. Severity: 0 BLOCKER, 0 IMPORTANT, 1 ADVISORY (N3-01, wording precision). N2-01 closed.
+- Reviewer verified independently: DEC-06 reproduces the owner's eight named features and two exclusions with no standard, version or conformance claim; the thematic separator is declared unapproved in all six places it appears; no regression outside DEC-06/N2-01 (SEC-01–08 and NF-01–08 byte-identical); provenance recountered as 44 = 20 SOURCED / 24 DESIGN ASSUMPTION / 0 UNRESOLVED, with the 13→20 jump explained item by item (+6 named features, +1 decision).
+- **Conditions carried on the PASS:**
+  1. The verdict binds only that hash; any edit voids it.
+  2. **The 24 DESIGN ASSUMPTION items still require the Human Product Lead's approval before construction.** This is the live gate, not a formality.
+  3. The single-reviewer limitation must be restated in later security evidence.
+  4. N3-01 is advisory and does not block.
+- Not covered: implementation, QA, deployment, publication, human acceptance, library selection. Nothing was executed.
+- Assumption groups awaiting the owner, from §9: **FR-03/04, 06–08, 14, 16–17, 19–22** (timing, paste, decoding, replacement, feedback, concurrency, thematic separator, empty-state and malformed-syntax fallback); **SEC-03–08** (the enforceable safety mechanisms — allowlist, fail-closed, URL normalisation, no automatic fetch, post-insertion validation); **NF-02–06, NF-08** (numeric usability/performance targets, privacy detail, open-page connectivity).
+
 ## Human architecture decision
 - Owner: Fernando Paz, 2026-11-26. **APPROVED** — static client-side TypeScript + Vite, no framework; editing and preview in the browser; local `.md` reading without uploading content; parser raw HTML disabled plus sanitisation plus CSP; dependencies bundled with no CDN; mobile-first with editor/preview alternation and desktop panels; renderer, XSS, mobile and accessibility tests mandatory. Concrete libraries remain to be selected through the team process. Evidence: `owner-decisions.md`, HD-MDP-02. Approval is not QA, Security verdict or release clearance.
 - Functional decisions approved in the same session: `owner-decisions.md`, HD-MDP-01 (raw HTML escaped as text; 1 MiB ceiling; no persistence; no export; no offline guarantee).
@@ -59,9 +80,9 @@
 - These decisions post-date the requirements revision currently under review (`cc755d95…`). They are therefore **not** part of the reviewed artifact; a revision that incorporates them requires its own review.
 
 ## Implementation
-- Change reference: NOT STARTED
-- Precondition satisfied: local Git authorised (HD-MDP-03). Implementation initialises the local repository and reports the commit; application code still waits on the requirements gate.
-- Still blocking construction: requirements revision 2 (folding HD-MDP-01/HD-MDP-02 plus the reviewer's corrections) and its independent review verdict.
+- Change reference: **local commit `2b78c6f`** — documentation baseline only (12 files), author `Fernando Paz <paz.fernando@gmail.com>`, branch `feat/wi-mdp-001` created from `main`. Verified on disk by the Coordinator; no remote exists.
+- Application code: NOT STARTED. Gated on requirements revision 3 and its independent review.
+- Precondition satisfied: local Git authorised (HD-MDP-03) and identity approved (HD-MDP-05).
 
 ## Independent verification
 - Reviewer: none
