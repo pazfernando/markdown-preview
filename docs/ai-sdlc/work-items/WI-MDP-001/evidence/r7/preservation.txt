@@ -1,0 +1,32 @@
+# preservation — hashes observed on disk (r7)
+# 'declared' values are those supplied at dispatch / prior sealed records.
+
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+ec940cf9313a74e45887048da000fe1e65bcc6cd7b30fd3a1106f28bc3242ad1  docs/ai-sdlc/PROJECT.md
+340e59a2acb0ee8374116692e467a32f533db9fabf7406ff14be64c0a7814923  docs/ai-sdlc/GLOSSARY.md
+d6bb8963fc4ebaced407dc34be612e59073d17e4224e1de9c9197032e4d82580  docs/ai-sdlc/PRODUCT_CONSTRAINTS.md
+7c42d58d998dd599bc55eab1ac64bcbb1dc4724e948f371fb7d3ac0f7f627f60  docs/ai-sdlc/scope-2026-11-26.md
+7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+8efc8c7ab4c9f914e83e3b427aa0f893891cdbd9c8433ad4611e8ed3efce75ae  docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r6.md
+ce54df663c8ea3355f704f2791da2e2f5e36b84290555c669b3a608151cd1d33  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r6.md
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
+e46b5c6711c3ddc177b30127356136e453cc8b805c692b4b6294cd509f47f880  docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+6e5824ef958364d80b346ccfe3bc21d657db9fce91618fed04941606228b1a90  docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+00fbfa308dcb95445c1bacc90a0e16a903bf296df28c592ca430cd643714dcb7  docs/ai-sdlc/work-items/WI-MDP-001/redesign-proposal.md
+99bc793f01f4daac01328a6b05e7b1d45113d28e2dcf0ae4e58d2e356551be45  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r6.md
+e6b3fe1e82f6d3883bab13949901fc8df2a146fdf2da9a95a0bc668fa068bfd5  docs/ai-sdlc/work-items/WI-MDP-001/implementation-continuation-r6.md
+39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md
+
+## expected at dispatch (declared)
+docs/ai-sdlc/PRODUCT_CONTEXT.md             b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  MATCH
+requirements.md (r6)                        7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad  MATCH
+requirements-change-r6.md                   8efc8c7ab4c9f914e83e3b427aa0f893891cdbd9c8433ad4611e8ed3efce75ae  MATCH
+requirements-review-r6.md                   ce54df663c8ea3355f704f2791da2e2f5e36b84290555c669b3a608151cd1d33  MATCH
+ASSUMPTIONS-FOR-APPROVAL.md (sealed)        751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  MATCH
+r5 snapshot                                 bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037  (unchanged file)
+
+## r5 snapshot on disk
+bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037  docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r5-sha256-bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037.md
+
+## note
+owner-decisions.md on disk equals the r6 binding (e46b5c67…) and was not edited. WORK_ITEM.md (6e5824ef…) differs from its r6 change-record binding (1ba4b6a4…) only because the Coordinator appended the "Requirements r6 gate recorded" section after that record; this implementation run did not edit it.

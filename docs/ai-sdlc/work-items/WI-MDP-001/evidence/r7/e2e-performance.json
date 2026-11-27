@@ -1,0 +1,472 @@
+{
+  "config": {
+    "argv": [
+      "/home/pazfernando/.local/lib/nodejs/node-v24.22.2-linux-x64/bin/node",
+      "/home/pazfernando/projects/markdown-preview/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/performance.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "/home/pazfernando/projects/markdown-preview/playwright.config.ts",
+    "rootDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/pazfernando/projects/markdown-preview/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/pazfernando/projects/markdown-preview/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+        "snapshotDir": "/home/pazfernando/projects/markdown-preview/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run build && npm run build:test && npm run preview:test",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 180000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "performance.spec.ts",
+      "file": "performance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the editor displays within 100 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 534,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "NF-05 paste 1024 chars: preview median 13.4 ms, max 53.1 ms; editor display median 5.2 ms; outcomes validated\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:50:48.668Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b15d6361b2fc38288977-6284f138c431591477c3",
+          "file": "performance.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "NF-05: 20 paste edits over a 100 KiB document complete within 500 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3250,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "NF-05 paste 102400 chars: preview median 116.3 ms, max 182.3 ms; editor display median 76.0 ms; outcomes validated\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:50:49.299Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b15d6361b2fc38288977-ec9eb4d0f2c3d7cc693d",
+          "file": "performance.spec.ts",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "NF-05: 20 paste edits over a 256 KiB document complete within 500 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7945,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "NF-05 paste 262144 chars: preview median 309.2 ms, max 449.9 ms; editor display median 190.9 ms; outcomes validated\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:50:52.562Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b15d6361b2fc38288977-dff9d79b634b7c224601",
+          "file": "performance.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "NF-05: 20 typing edits over a 256 KiB document complete within 500 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4523,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "NF-05 typing 262144 chars: preview median 99.0 ms, max 119.3 ms; editor display median 114.3 ms; outcomes validated\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:51:00.517Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b15d6361b2fc38288977-f4c8405ff04a0c5489eb",
+          "file": "performance.spec.ts",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "title": "NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semantics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1879,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "NF-05 mostly-unique 256 KiB: 2321 paragraphs, preview 1593.6 ms, editor display 1.6 ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:51:05.051Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b15d6361b2fc38288977-788656e1c5df1b972a68",
+          "file": "performance.spec.ts",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "title": "NF-05 (known gap): a mostly-unique 256 KiB paste completes within 500 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "Recorded HD-MDP-11 gap: mostly-unique 256 KiB preview exceeds 500 ms",
+                  "location": {
+                    "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                    "line": 204,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2305,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m1559.8999999761581\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m1559.8999999761581\u001b[39m\n    at /home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts:212:39",
+                    "location": {
+                      "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                      "column": 39,
+                      "line": 212
+                    },
+                    "snippet": " \u001b[90m 210 |\u001b[39m   \u001b[36mconst\u001b[39m measurement \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m measurePaste(page\u001b[33m,\u001b[39m uniqueParagraphs(\u001b[33mCEILING_BYTES\u001b[39m))\n \u001b[90m 211 |\u001b[39m   expect(measurement\u001b[33m.\u001b[39moutcome)\u001b[33m.\u001b[39mtoBe(\u001b[32m'validated'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 212 |\u001b[39m   expect(measurement\u001b[33m.\u001b[39minputToTerminal)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\n \u001b[90m     |\u001b[39m                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 213 |\u001b[39m })\n \u001b[90m 214 |\u001b[39m\n \u001b[90m 215 |\u001b[39m \u001b[90m/**\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                        "column": 39,
+                        "line": 212
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m1559.8999999761581\u001b[39m\n\n  210 |   const measurement = await measurePaste(page, uniqueParagraphs(CEILING_BYTES))\n  211 |   expect(measurement.outcome).toBe('validated')\n> 212 |   expect(measurement.inputToTerminal).toBeLessThan(500)\n      |                                       ^\n  213 | })\n  214 |\n  215 | /**\n    at /home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts:212:39"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:51:06.946Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Recorded HD-MDP-11 gap: mostly-unique 256 KiB preview exceeds 500 ms",
+                      "location": {
+                        "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                        "line": 204,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/pazfernando/projects/markdown-preview/test-results/performance-NF-05-known-ga-4ecad-ste-completes-within-500-ms/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                    "column": 39,
+                    "line": 212
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b15d6361b2fc38288977-318e2e68d34049ff62c0",
+          "file": "performance.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "NF-05 (known gap): typing at the 256 KiB ceiling displays within 100 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "Recorded HD-MDP-11 gap: native textarea relayout exceeds 100 ms at 256 KiB",
+                  "location": {
+                    "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                    "line": 220,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1681,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m100\u001b[39m\nReceived:   \u001b[31m131.70000004768372\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m100\u001b[39m\nReceived:   \u001b[31m131.70000004768372\u001b[39m\n    at /home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts:251:41",
+                    "location": {
+                      "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                      "column": 41,
+                      "line": 251
+                    },
+                    "snippet": " \u001b[90m 249 |\u001b[39m   )\n \u001b[90m 250 |\u001b[39m   \u001b[36mconst\u001b[39m measurement \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m typeOneCharacter(page)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 251 |\u001b[39m   expect(measurement\u001b[33m.\u001b[39minputToFirstFrame)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m100\u001b[39m)\n \u001b[90m     |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 252 |\u001b[39m })\n \u001b[90m 253 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                        "column": 41,
+                        "line": 251
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m100\u001b[39m\nReceived:   \u001b[31m131.70000004768372\u001b[39m\n\n  249 |   )\n  250 |   const measurement = await typeOneCharacter(page)\n> 251 |   expect(measurement.inputToFirstFrame).toBeLessThan(100)\n      |                                         ^\n  252 | })\n  253 |\n    at /home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts:251:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:51:09.268Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Recorded HD-MDP-11 gap: native textarea relayout exceeds 100 ms at 256 KiB",
+                      "location": {
+                        "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                        "line": 220,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/pazfernando/projects/markdown-preview/test-results/performance-NF-05-known-ga-73e8e-ling-displays-within-100-ms/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/pazfernando/projects/markdown-preview/tests/e2e/performance.spec.ts",
+                    "column": 41,
+                    "line": 251
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b15d6361b2fc38288977-f87ee033453c083c7909",
+          "file": "performance.spec.ts",
+          "line": 219,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-27T20:50:46.389Z",
+    "duration": 24639.604,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

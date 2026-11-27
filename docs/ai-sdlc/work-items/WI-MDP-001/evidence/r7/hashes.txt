@@ -1,0 +1,18 @@
+# hashes — WI-MDP-001 r7 (sha256)
+# computed 2026-11-27T15:52:31-05:00 on disk; hashes.txt itself is excluded (self-reference).
+
+a10b476618b8d7ac3376f7d5041fd480e98f436d8d8a08f09ca9a9db91f41cda  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r7.md
+
+## evidence/r7 files
+5f758a498180b8d942a9b6dcdf868a74b432baa379495508173eae70f6029c06  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/build.log
+25157b967736bdc875d1e79c9446acf454d19e5987344d47e7faadd1ccfbbfda  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/e2e.log
+668df66af5c9a359cf8cc4564c591e3292f193ce20c72b8938199929d6906567  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/e2e-performance.json
+6d1287e037fd541e4a72ec33865bf9f3d2868a8ca6dd0f3088e0f9bc240150c3  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/environment.txt
+da2017068adec783bdecbe2475b6236b87e42acc4a7e572d383343beff8dad08  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/git-preflight.txt
+4fba112b6e7608bdc56f8eac6a25725034529a4e898c1f81ef9f7feb565cc3c7  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/preservation.txt
+00249a217e1c1b4539800e95ba198a7d727d52bef0110f7fba19b24dafe58c6a  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/source-test-manifest.txt
+2842a6e2fb55d344f03489de05311cac61c80cb09e1ae83fd66f586d0b98e7dc  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/typecheck.log
+beeccabaaf3af00746618711fe4488b109dcbff7fe0a02cbae75b3d99745ff9b  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/unit.log
+
+## code commit
+06717a0bab55a7635c03b3132465677a2a16f948  (code)

@@ -1,0 +1,76 @@
+# git preflight — WI-MDP-001 r7
+
+## A. Initial state at session start (authoritative CLI, verbatim)
+$ pwd -P
+/home/pazfernando/projects/markdown-preview
+$ git rev-parse --show-toplevel
+/home/pazfernando/projects/markdown-preview
+$ git branch --show-current
+feat/wi-mdp-001
+$ git rev-parse HEAD
+df2a92b3429a3b06bcd19334e5ecafe82a21c1ea
+$ git rev-parse main
+2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+$ git merge-base --is-ancestor main HEAD && echo BASE_ANCESTRY_OK
+BASE_ANCESTRY_OK
+$ stat -c '%U:%G %n' .
+pazfernando:pazfernando .
+$ git status --porcelain=v1
+ M docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+?? .bench-opt.mjs
+?? .openclaw/
+?? docs/ai-sdlc/work-items/WI-MDP-001/delivery-status-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r5/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r6/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r4-sha256-ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r5-sha256-bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r4.md
+
+## B. Repo facts at commit time
+$ git remote -v
+(no output above = no remote)
+$ git worktree list
+/home/pazfernando/projects/markdown-preview  df2a92b [feat/wi-mdp-001]
+$ stat -c '%U:%G' .
+pazfernando:pazfernando
+
+## C. Dirty state after r7 source/test edits, before r7 evidence/commit
+ M README.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+ M src/app.ts
+ M src/file-loader.ts
+ M src/messages.ts
+ M tests/e2e/helpers.ts
+ M tests/e2e/performance.spec.ts
+ M tests/e2e/rendering.spec.ts
+ M tests/unit/app.test.ts
+ M tests/unit/file-loader.test.ts
+?? .bench-opt.mjs
+?? .openclaw/
+?? docs/ai-sdlc/work-items/WI-MDP-001/delivery-status-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r5/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r6/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r4-sha256-ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r5-sha256-bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r4.md

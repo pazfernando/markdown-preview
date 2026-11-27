@@ -1,0 +1,27 @@
+# environment 2026-11-27T15:51:25-05:00
+Linux fernando-OC 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+## cpu
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 7730U with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      65%
+CPU max MHz:                             4547.9458
+CPU min MHz:                             410.9590
+
+## toolchain
+v24.22.2
+11.19.1
+Version 1.65.1
+vitest/5.1.2 linux-x64 node-v24.22.2
+Version 7.0.2
+
+## chromium
+/home/pazfernando/.cache/ms-playwright/chromium-1255
+
+## observed runtime model (agent)
+nan/deepseek-v4-flash (default; no override)
+
+## chromium binary version
+Google Chrome for Testing 159.0.8154.6 (playwright chromium-1255)
