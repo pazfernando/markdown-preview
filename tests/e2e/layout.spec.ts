@@ -143,6 +143,35 @@ test('MDP-10: controls meet 44x44 hit areas, including Retry in its error state'
   await setHooks(page, { forceParseThrow: false })
 })
 
+test('MDP-10: inline preview links meet the 44x44 hit area', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await prepare(page)
+  await page.locator('#view-preview').click()
+  await expect(page.locator('#preview')).toBeVisible()
+
+  const measure = async (): Promise<{ width: number; height: number }> => {
+    const box = await page.locator('#preview a').first().boundingBox()
+    expect(box).not.toBeNull()
+    return box as { width: number; height: number }
+  }
+
+  const normal = await measure()
+  expect(normal.width).toBeGreaterThanOrEqual(44)
+  expect(normal.height).toBeGreaterThanOrEqual(44)
+
+  // A one-character link must still have a 44x44 target.
+  await page.locator('#view-source').click()
+  await page.locator('#editor').fill('[a](https://example.org)')
+  await page.locator('#view-preview').click()
+  await expect(page.locator('#preview a')).toHaveText('a')
+  const short = await measure()
+  expect(short.width).toBeGreaterThanOrEqual(44)
+  expect(short.height).toBeGreaterThanOrEqual(44)
+
+  await page.setViewportSize({ width: 320, height: 812 })
+  await assertNoPageOverflow(page)
+})
+
 test('MDP-10: distinct accessible names and semantic document output', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await prepare(page)

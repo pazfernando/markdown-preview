@@ -26,8 +26,6 @@ export interface AppElements {
 
 /** FR-20 / SEC-06: rendering must complete inside this budget. */
 export const RENDER_TIMEOUT_MS = 2_000
-/** Coalesces bursts of input without adding meaningful visible latency. */
-const INPUT_COALESCE_MS = 16
 
 type View = 'source' | 'preview'
 
@@ -42,7 +40,7 @@ export class MarkdownPreviewApp {
   private readonly el: AppElements
   private revision = 0
   private generation = 0
-  private renderTimer: number | null = null
+  private renderScheduled = false
   private active: { generation: number; revision: number; done: boolean } | null = null
   private busy = false
   private readRelease: (() => void) | null = null
@@ -81,11 +79,15 @@ export class MarkdownPreviewApp {
     this.recordEvent('input', this.revision)
     this.clearError()
     this.showPending(true)
-    if (this.renderTimer === null) {
-      this.renderTimer = window.setTimeout(() => {
-        this.renderTimer = null
+    if (!this.renderScheduled) {
+      this.renderScheduled = true
+      // A microtask coalesces synchronous input bursts but still runs before
+      // the browser lays out a large textarea, so preview work starts within
+      // the measured input-to-preview window instead of behind that layout.
+      queueMicrotask(() => {
+        this.renderScheduled = false
         void this.renderCurrent()
-      }, INPUT_COALESCE_MS)
+      })
     }
   }
 

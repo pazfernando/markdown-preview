@@ -7,9 +7,10 @@ const attributeSet = new Set(ALLOWED_ATTRIBUTES)
 const ATTRIBUTES_FOR_TAG: Record<string, ReadonlySet<string>> = {
   a: new Set(['href', 'rel', 'referrerpolicy']),
 }
+const NO_ATTRIBUTES: ReadonlySet<string> = new Set()
 
 function attributesFor(tag: string): ReadonlySet<string> {
-  return ATTRIBUTES_FOR_TAG[tag] ?? new Set()
+  return ATTRIBUTES_FOR_TAG[tag] ?? NO_ATTRIBUTES
 }
 
 /**
@@ -25,7 +26,9 @@ export function findViolations(root: ParentNode): string[] {
 
   const elements = root.querySelectorAll('*')
   for (const element of elements) {
-    const tag = element.tagName.toLowerCase()
+    // HTML localName is already lower-case; avoid a per-node string allocation
+    // on the large-document path.
+    const tag = element.localName
 
     if (element.namespaceURI !== HTML_NS) {
       problems.push(`foreign element <${tag}>`)
@@ -35,6 +38,9 @@ export function findViolations(root: ParentNode): string[] {
       problems.push(`disallowed element <${tag}>`)
       continue
     }
+    // Most rendered elements carry no attributes at all. Avoid touching the
+    // live NamedNodeMap unless there is something to inspect (SEC-08).
+    if (!element.hasAttributes()) continue
 
     const allowed = attributesFor(tag)
     for (const attribute of element.attributes) {
@@ -45,13 +51,6 @@ export function findViolations(root: ParentNode): string[] {
       }
       if (name === 'href' && isSafeHref(attribute.value) === null) {
         problems.push(`unsafe href on <${tag}>`)
-      }
-    }
-
-    if (tag === 'a' && element.hasAttribute('href')) {
-      const href = element.getAttribute('href') ?? ''
-      if (!href.startsWith('#') && isSafeHref(href) === null) {
-        problems.push('unsafe link destination')
       }
     }
   }

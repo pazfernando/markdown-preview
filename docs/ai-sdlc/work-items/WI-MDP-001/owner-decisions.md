@@ -63,6 +63,23 @@ Same literal answer, "confirmo":
 - Scope: configured **only** in `/home/pazfernando/projects/markdown-preview`, never globally.
 - The Coordinator had previously recorded a proposal of its own; that was withdrawn, and this owner confirmation is what authorises the setting. No commit existed before this approval, so no attribution is retroactively affected.
 
+## HD-MDP-06 — 24 design assumptions APPROVED, implementation ordered (2026-11-27)
+
+Literal: "ok aprobados los supuestos,,, a codificar!" (relayed from the originating conversation).
+
+Approved artifact: `ASSUMPTIONS-FOR-APPROVAL.md`, SHA-256 `751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7`. The file was restored to exactly those bytes before this record was written, because two wording corrections had been applied after the hash was reported to the owner. The approved values were never altered by those corrections.
+
+Approved as presented, therefore including the two behaviours that were flagged for attention:
+- **FR-08:** a successfully validated file replaces the editor content atomically, with **no overwrite confirmation**.
+- **NF-08:** with the page already open and connectivity lost, the current text is retained and editing, preview and local file loading continue.
+
+Explicitly NOT included in this approval, so it cannot be claimed later:
+- No confirmation step was added before replacing editor content.
+- The offline behaviour was not narrowed back to the minimum.
+- No numeric target in the document was changed.
+
+This approval satisfies the independent review's condition 2 for revision 3 and authorises implementation of the approved scope. It does not authorise a remote, push, publication, hosting or deployment, and it does not convert the requirements document from Draft: revision 3 keeps its PASS, and a later revision may fold these approvals in.
+
 ## Limits
 
 - An approved architecture is not an approved implementation, not independent QA and not acceptance.
@@ -86,3 +103,11 @@ NOT authorised by this decision:
 - Any claim that the site is online.
 
 The commit author identity is not invented here: Implementation reuses the verified identity already present in this host's Git configuration and reports what it used.
+
+## HD-MDP-07 — performance correction and verification AUTHORIZED (2026-11-27)
+
+Literal instruction from Fernando Paz: "ok aumenta a 500ms y corrige la falla y completa las verificaciones".
+
+The preview-update acceptance target changes from 300 ms to 500 ms. Correct the observed large-input rendering failures and complete independent QA and Security verification. All other approved criteria remain unchanged: 1 MiB support, the 100 ms input-display budget, the 1 second file-processing budget, the 2 second fail-closed recovery deadline, the mandated CPU-throttled profile, safety protections and accessibility obligations. No reduced ceiling or fallback that weakens acceptance is authorized. Carry forward HD-MDP-02 and HD-MDP-06; routine correction within that architecture needs no repeated approval. A materially different architecture or reduced scope still needs human decision.
+
+New requirements bytes require independent review before coding. No publication, remote, push, hosting, login or deployment is authorized. Human acceptance remains pending.

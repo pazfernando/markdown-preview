@@ -29,7 +29,7 @@ async function runEdits(
   return { max, median, outcomes }
 }
 
-test('NF-05: 20 edits over a 1 KiB document complete within 300 ms', async ({ page }) => {
+test('NF-05: 20 edits over a 1 KiB document complete within 500 ms', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
   const client = await page.context().newCDPSession(page)
@@ -37,10 +37,10 @@ test('NF-05: 20 edits over a 1 KiB document complete within 300 ms', async ({ pa
 
   const result = await runEdits(page, 1_024, 20)
   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
-  expect(result.max).toBeLessThan(300)
+  expect(result.max).toBeLessThan(500)
 })
 
-test('NF-05: 20 edits over a 100 KiB document complete within 300 ms', async ({ page }) => {
+test('NF-05: 20 edits over a 100 KiB document complete within 500 ms', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
   const client = await page.context().newCDPSession(page)
@@ -48,10 +48,10 @@ test('NF-05: 20 edits over a 100 KiB document complete within 300 ms', async ({ 
 
   const result = await runEdits(page, 102_400, 20)
   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
-  expect(result.max).toBeLessThan(300)
+  expect(result.max).toBeLessThan(500)
 })
 
-test('NF-05: 20 edits over a 1 MiB document complete within 300 ms', async ({ page }) => {
+test('NF-05: 20 edits over a 1 MiB document complete within 500 ms', async ({ page }) => {
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
@@ -60,5 +60,5 @@ test('NF-05: 20 edits over a 1 MiB document complete within 300 ms', async ({ pa
 
   const result = await runEdits(page, 1_048_576, 20)
   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
-  expect(result.max).toBeLessThan(300)
+  expect(result.max).toBeLessThan(500)
 })

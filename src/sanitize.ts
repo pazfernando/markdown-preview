@@ -38,8 +38,16 @@ const CONTROL_AND_SPACE =
  * survive. The check runs on the decoded attribute value (the browser and
  * DOMPurify have already decoded character references), after removing all
  * whitespace and control characters that could obfuscate a scheme.
+ *
+ * Large documents repeat the same target many times. A bounded memo keeps the
+ * repeated `URL` parse out of the render path; the cap prevents untrusted
+ * input from growing the cache without limit. The function stays pure: the
+ * same input always yields the same result.
  */
-export function isSafeHref(raw: string): string | null {
+const SAFE_HREF_CACHE_LIMIT = 512
+const safeHrefCache = new Map<string, string | null>()
+
+function computeSafeHref(raw: string): string | null {
   const value = raw.trim()
   if (value === '') return null
   if (value.startsWith('#')) return value
@@ -60,6 +68,18 @@ export function isSafeHref(raw: string): string | null {
   }
 }
 
+export function isSafeHref(raw: string): string | null {
+  if (safeHrefCache.has(raw)) {
+    return safeHrefCache.get(raw) ?? null
+  }
+  const result = computeSafeHref(raw)
+  if (safeHrefCache.size >= SAFE_HREF_CACHE_LIMIT) {
+    safeHrefCache.clear()
+  }
+  safeHrefCache.set(raw, result)
+  return result
+}
+
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   if (!(node instanceof Element)) return
 
@@ -73,13 +93,19 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
     }
     // NF-06: an activated external link must not carry a document-derived
     // referrer or open an opener window.
-    node.setAttribute('rel', 'noopener noreferrer')
-    node.setAttribute('referrerpolicy', 'no-referrer')
-    node.removeAttribute('target')
-  } else {
-    node.removeAttribute('href')
-    node.removeAttribute('rel')
-    node.removeAttribute('referrerpolicy')
+    if (node.getAttribute('rel') !== 'noopener noreferrer') {
+      node.setAttribute('rel', 'noopener noreferrer')
+    }
+    if (node.getAttribute('referrerpolicy') !== 'no-referrer') {
+      node.setAttribute('referrerpolicy', 'no-referrer')
+    }
+    if (node.hasAttribute('target')) node.removeAttribute('target')
+  } else if (node.hasAttributes()) {
+    // Only anchors may carry these attributes. Skipping elements with no
+    // attributes keeps the per-node hook cheap on large documents.
+    if (node.hasAttribute('href')) node.removeAttribute('href')
+    if (node.hasAttribute('rel')) node.removeAttribute('rel')
+    if (node.hasAttribute('referrerpolicy')) node.removeAttribute('referrerpolicy')
   }
 })
 

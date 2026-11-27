@@ -2,7 +2,7 @@
 
 - Product: markdown-preview
 - Flow / capability: Markdown editing, live preview, `.md` file loading, safe rendering (mobile-first)
-- Status: Draft — requirements not yet reviewed; reviewer undeclared; no repository
+- Status: Correction authorized under HD-MDP-07; requirements r4 and renewed review pending; implementation has known failures; independent QA/Security pending.
 - Human Product Lead: Fernando Paz
 - Request and approved scope reference: `/home/pazfernando/projects/markdown-preview/docs/ai-sdlc/scope-2026-11-26.md` (literal scope decision, 2026-11-26)
 - Sources and revisions:
@@ -80,8 +80,8 @@
 - These decisions post-date the requirements revision currently under review (`cc755d95…`). They are therefore **not** part of the reviewed artifact; a revision that incorporates them requires its own review.
 
 ## Implementation
-- Change reference: **local commit `2b78c6f`** — documentation baseline only (12 files), author `Fernando Paz <paz.fernando@gmail.com>`, branch `feat/wi-mdp-001` created from `main`. Verified on disk by the Coordinator; no remote exists.
-- Application code: NOT STARTED. Gated on requirements revision 3 and its independent review.
+- Change reference: **local commit `2b78c6f`** — documentation baseline (12 files); **local commit `1e55ad9`** — requirements r3 plus its independent PASS. Both verified on disk; no remote exists.
+- Application code: NOT STARTED. Gated on owner approval of the 24 design assumptions and a subsequent reviewed revision.
 - Precondition satisfied: local Git authorised (HD-MDP-03) and identity approved (HD-MDP-05).
 
 ## Independent verification
@@ -101,3 +101,19 @@
 2. ~~Architecture~~ — APPROVED 2026-11-26: option 1 (HD-MDP-02). Concrete libraries still to be selected through the team process.
 3. ~~Five functional items~~ — APPROVED 2026-11-26 (HD-MDP-01). They must now be folded into a requirements revision and re-reviewed.
 4. ~~Repository~~ — **AUTHORISED 2026-11-26 (HD-MDP-03): local Git only.** Base branch `main`, task branch for this work item. No remote, publisher, hosting or deployment. Implementation performs initialisation and reports the commit.
+
+## Current correction checkpoint — 2026-11-27
+
+HD-MDP-07 records the literal instruction to use 500 ms, correct rendering failures and complete independent verification. Older sections above are historical and are not current gate status.
+
+Implementation read-only ACP preflight completed: root `/home/pazfernando/projects/markdown-preview`, branch `feat/wi-mdp-001`, HEAD `8679a5f44bb69dd6de7722479baadf2f54124d54`, base `main` at `2b78c6f2d96534cdeaca564bbf269f8f6cc18def`; no remote/upstream, one worktree, no surviving test or Git processes. Existing modifications are prior-run work-item/owner-decision records and untracked assumptions/implementation decisions; preserve them. Application bytes match HEAD. Preflight source: ACP child `agent:ai-sdlc-implementation:acp:b51cbb41-1afb-4375-9416-bf1f187d2138`, settled report delivered 2026-11-27.
+
+Developer evidence only: prior report says 89 unit tests passed and 42/45 browser tests passed. Failures include 100 KiB at approximately 761–778 ms and 1 MiB at approximately 4910 ms with render-error. These counts are not independent verification. Raising the target alone does not fix either defect.
+
+Requirements r3 remains unchanged at SHA-256 `0f411c153938667d9b36f163940bfea37648e62a2b9f542340954c2f3854f57f`, independently reviewed PASS under `requirements-review-r3.md` SHA-256 `21e2f3d1fdebce61085f8aa82ddb57fc21ed2563a70542b6f212f7dd8f4eff6d`. New r4 needs its own review by the explicitly declared ai-sdlc-security. Existing architecture/assumption approvals carry forward unless the remedy materially changes them.
+
+Added repository AGENTS.md with documentary links. PRODUCT_CONTEXT.md and PROJECT.md contain historical no-Git facts; the preflight above is current evidence, not authority to rewrite sealed source hashes.
+
+Pending: Requirements r4, exact-hash independent requirements review, application correction through OpenCode ACP, DevOps local environment/scans, independent QA and triggered Security against the corrected exact revision. Security's accepted same-reviewer limitation must remain explicit. Human acceptance, publication and deployment are not completed or implied.
+
+Dispatch limitation: the loaded ai-sdlc-gate-handoff skill forbids downstream delegation from a child-completion turn. The next Requirements handoff is recorded in the coordinator pending-dispatch file; it has NOT been sent. Resume from a normal requester turn.

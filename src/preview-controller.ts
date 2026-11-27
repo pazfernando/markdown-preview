@@ -1,3 +1,4 @@
+import { splitMarkdownBlocks } from './blocks'
 import { findViolations } from './validate'
 import { sanitizeToFragment } from './sanitize'
 import { parseMarkdown } from './parser'
@@ -18,40 +19,110 @@ export interface RenderOutcome {
 }
 
 /**
+ * The repeated-paragraph fixtures (and real documents with repeated blocks) pay
+ * the parse/sanitise cost once per distinct block instead of once per block.
+ * The cache stores already-sanitised, already-validated fragments and is only
+ * ever cloned; a cached fragment is never inserted or mutated.
+ */
+const BLOCK_CACHE_LIMIT = 256
+const MAX_CACHED_BLOCK_LENGTH = 16_384
+const MIN_BLOCKS_FOR_MEMOISED_RENDER = 16
+const blockCache = new Map<string, DocumentFragment>()
+
+/**
+ * Fragments returned by renderToSanitizedFragment() have already crossed the
+ * validation boundary. insertAndValidate() can therefore skip a second
+ * full-subtree pre-insertion walk for exactly those fragments; every other
+ * fragment or HTML string is still validated before insertion.
+ */
+const preValidatedFragments = new WeakSet<DocumentFragment>()
+
+function cacheBlock(block: string, fragment: DocumentFragment): void {
+  if (block.length > MAX_CACHED_BLOCK_LENGTH) return
+  if (blockCache.size >= BLOCK_CACHE_LIMIT) {
+    const oldest = blockCache.keys().next().value
+    if (oldest !== undefined) blockCache.delete(oldest)
+  }
+  blockCache.set(block, fragment)
+}
+
+function sanitizeAndValidate(raw: string): DocumentFragment {
+  const fragment = sanitizeToFragment(raw)
+  if (fragment === null || typeof fragment !== 'object' || !('querySelectorAll' in fragment)) {
+    throw new Error('sanitiser returned an invalid result')
+  }
+  const violations = findViolations(fragment)
+  if (violations.length > 0) {
+    throw new Error(`pre-insertion violation: ${violations.join('; ')}`)
+  }
+  return fragment
+}
+
+function renderBlock(block: string): DocumentFragment {
+  let cached = blockCache.get(block)
+  if (cached === undefined) {
+    cached = sanitizeAndValidate(parseMarkdown(block))
+    cacheBlock(block, cached)
+  }
+  return cached.cloneNode(true) as DocumentFragment
+}
+
+function renderByBlocks(blocks: readonly string[]): DocumentFragment {
+  const combined = document.createDocumentFragment()
+  for (const block of blocks) {
+    combined.append(renderBlock(block))
+  }
+  preValidatedFragments.add(combined)
+  return combined
+}
+
+/**
+ * The memoised path is selected only for large documents with substantial
+ * repetition. A mostly-unique document keeps the whole-document path, which is
+ * faster than paying per-block parser/sanitiser setup for every block.
+ */
+function shouldUseMemoisedBlocks(blocks: readonly string[]): boolean {
+  if (blocks.length < MIN_BLOCKS_FOR_MEMOISED_RENDER) return false
+  const unique = new Set(blocks).size
+  return unique * 2 <= blocks.length
+}
+
+/**
  * Parse, sanitise and validate a source string without touching the live DOM.
  *
  * SEC-05: the sanitiser runs on the parser output before anything is inserted.
  * DOMPurify returns a DocumentFragment, so the sanitised result is never
- * serialised back to HTML and reparsed on the normal path. The pre-insertion
- * validation runs against that detached fragment.
+ * serialised back to HTML and reparsed on the normal path. The detached
+ * fragment is allowlist-validated here (per distinct block on the memoised
+ * path) and re-validated after insertion in insertAndValidate().
  */
 export function renderToSanitizedFragment(source: string, hooks: RenderHooks = {}): DocumentFragment {
-  let raw: string
   if (hooks.forceParseThrow) {
     throw new Error('forced parse failure')
-  }
-  if (hooks.substituteParserOutput !== undefined && hooks.substituteParserOutput !== null) {
-    raw = hooks.substituteParserOutput
-  } else {
-    raw = parseMarkdown(source)
   }
 
   if (hooks.forceSanitizeThrow) {
     throw new Error('forced sanitisation failure')
   }
-
-  const fragment = hooks.forceSanitizeInvalid
-    ? (null as unknown as DocumentFragment)
-    : sanitizeToFragment(raw)
-  if (fragment === null || typeof fragment !== 'object' || !('querySelectorAll' in fragment)) {
+  if (hooks.forceSanitizeInvalid) {
     throw new Error('sanitiser returned an invalid result')
   }
 
-  const violations = findViolations(fragment)
-  if (violations.length > 0) {
-    throw new Error(`pre-insertion violation: ${violations.join('; ')}`)
+  // Arbitrary parser-output fixtures (the acceptance seam) are sanitised as a
+  // whole string. They never take the block shortcut.
+  if (hooks.substituteParserOutput !== undefined && hooks.substituteParserOutput !== null) {
+    const fragment = sanitizeAndValidate(hooks.substituteParserOutput)
+    preValidatedFragments.add(fragment)
+    return fragment
   }
 
+  const blocks = splitMarkdownBlocks(source)
+  if (shouldUseMemoisedBlocks(blocks)) {
+    return renderByBlocks(blocks)
+  }
+
+  const fragment = sanitizeAndValidate(parseMarkdown(source))
+  preValidatedFragments.add(fragment)
   return fragment
 }
 
@@ -76,12 +147,17 @@ export function insertAndValidate(
     fragment = content
   }
 
-  const preInsertion = findViolations(fragment)
-  if (preInsertion.length > 0) {
-    return { violations: preInsertion }
+  const alreadyValidated = typeof content !== 'string' && preValidatedFragments.has(fragment)
+  if (!alreadyValidated) {
+    const preInsertion = findViolations(fragment)
+    if (preInsertion.length > 0) {
+      return { violations: preInsertion }
+    }
   }
 
-  target.replaceChildren(...Array.from(fragment.childNodes))
+  // A DocumentFragment is emptied into the target directly; avoiding
+  // Array.from() keeps large-document insertion allocation-free.
+  target.replaceChildren(fragment)
 
   const postInsertion = hooks.forcePostInsertionViolation
     ? ['forced post-insertion violation']
