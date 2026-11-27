@@ -2,7 +2,7 @@
 
 - Product: markdown-preview
 - Flow / capability: Markdown editing, live preview, `.md` file loading, safe rendering (mobile-first)
-- Status: Correction authorized under HD-MDP-07; requirements r4 and renewed review pending; implementation has known failures; independent QA/Security pending.
+- Status: Requirements r4 independently reviewed PASS; correction locally committed with residual large-input failure; DevOps checks commissioned; independent QA/Security pending. NOT VERIFIED; human acceptance pending.
 - Human Product Lead: Fernando Paz
 - Request and approved scope reference: `/home/pazfernando/projects/markdown-preview/docs/ai-sdlc/scope-2026-11-26.md` (literal scope decision, 2026-11-26)
 - Sources and revisions:
@@ -115,3 +115,55 @@ Developer-executed evidence for that commit: `npm run typecheck` clean; `npm run
 **Remaining limitation, stated rather than hidden:** the block-memoised path fixes the specified repeated-paragraph fixtures, but a 1 MiB document made of mostly unique blocks keeps the whole-document parse/sanitise path and measured **4,046 ms with `render-error`** under the same profile. It is not claimed to meet 500 ms. The 100 ms input-to-editor-display budget was not independently instrumented; native picker cancellation, true browser zoom and real screen-reader output retain their earlier limitations. Independent QA should test a unique-content 1 MiB fixture and decide whether this limitation is acceptance-blocking.
 
 Pending: DevOps local environment/scans, independent QA and triggered Security against exact revision `8afc6a3`, and human acceptance. Security's accepted same-reviewer limitation remains explicit. Publication and deployment are not completed or implied. Historical preflight and prior-run records remain preserved above.
+
+## Correction delivery checkpoint — 2026-11-27
+- Implementation code revision `8afc6a398a156cf70ea8b8de4ed8030c42c09035`; evidence HEAD `956689b45362cc1f1cfd1b8e7152a89034ecafcb`, branch `feat/wi-mdp-001`, supplied by Implementation ACP. No Coordinator Git execution.
+- Report `implementation-correction-r4.md` SHA-256 `3b62224a5bf4e09c4d1b6c34d75d4b3e31cedd2663ef968713c390a356307549`, read on disk. r4 requirements/review hashes independently rechecked unchanged.
+- Developer reports 96 unit and 46 browser tests passing on repetitive fixtures; this is not independent verification. Unique-content 1 MiB diagnostic remains `render-error` at 4045.8 ms. The 100 ms input display budget remains unmeasured. No general-performance success claim is warranted.
+- DevOps commissioned: run `5e6ba504-6f1f-40be-8732-768f45050815`, default resolved model `nan/deepseek-v4-flash`; expected `devops-report-r4.md`. Accepted dispatch is not completion. QA and Security will receive exact revision and scan evidence; no publication or deployment authorized.
+
+
+## r5 correction and material decision gate — 2026-11-27
+
+Coordinator read `implementation-correction-r5.md` on disk: SHA-256 `54d16327b5e9617e2522236f7cfab96d68741b6c307174e50237838a46ea01b8`. Implementation supplied code revision `b1ec11a7ff65cd3d335115661087ca403a5a5d33`, evidence revision `3f0615b8b9f59c9f76eb690b4a8caeef0d735945`, branch `feat/wi-mdp-001`, unchanged base `2b78c6f2d96534cdeaca564bbf269f8f6cc18def`. Coordinator did not execute Git. Requirements r4 hash rechecked unchanged (`ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde`).
+
+Implementation reports reference-definition and loose-list semantic corrections, clean typecheck, 110 unit and 49 browser tests passing. These remain developer evidence, not independent r5 verification. General unique-content 1 MiB still misses 500 ms (warm 1603–1803 ms pipeline; cold 2183 ms). Native textarea first-frame diagnostic at 1 MiB is 902–1087 ms without application rendering, exceeding 100 ms. The report also identifies a pre-existing final-insertion gap in enforcement of the 2-second deadline; this must be corrected and independently retested, not implicitly accepted as a performance trade-off.
+
+Material human decision needed: authorize a design proposal for windowed/incremental editor and preview (including document semantics, find, selection, accessibility, cold load and safety), or explicitly revise/except the performance criteria. No changed architecture, reduced ceiling, relaxed requirement or risk exception is approved by this checkpoint. Recommendation: evaluate redesigned rendering/input rather than accept known noncompliance; prototype feasibility is not a guaranteed 500 ms result. Exact architecture/contracts must be approved before construction. Renewed independent QA and Security for r5 remain pending; prior Security evidence does not certify changed bytes. No acceptance, publication or deployment.
+
+
+## 512 KiB scope revision checkpoint — 2026-11-27
+
+HD-MDP-08 supersedes only the old size ceiling: maximum 524,288 bytes. Requirements revision and renewed independent review are pending; no performance success is implied. Existing r4/r5 results retain their original bindings and cannot certify the forthcoming bytes. Preserve Coordinator work-item edits and all historical evidence. Preflight returned branch feat/wi-mdp-001, HEAD 3f0615b8b9f59c9f76eb690b4a8caeef0d735945, base 2b78c6f2d96534cdeaca564bbf269f8f6cc18def from filesystem inspection only, not authoritative CLI attestation. Implementation must verify git CLI state before coding. Runtime cache .openclaw/tmp and scratch .bench-opt.mjs must not be swept into commits.
+
+### Requirements r5 review delivery blocker
+
+Requirements r5 exists at SHA-256 `bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037`; change record `02addeabef65fa9fd3bd330f18dd98fa0a4c85e2fbd38b84fe5e82d2a098f377`. Review run `eed28f13-d809-4c77-bd16-9da669c723d2` and bounded retry `53cf9e67-a24e-4b1b-9ef0-06c9cd0c36f6` produced no requirements-review-r5.md. Coordinator rechecked the expected path after the retry: absent. The reviewer reports successful input/diff verification but no delivered verdict artifact; no PASS is recorded. Configured default and dispatch-resolved model: `nan/glm5.3-flash`; retry session history independently shows provider `nan`, model `glm5.3-flash`, with a length-limited response before failure. No model override was applied. Per the gate-handoff retry limit, dependent coding is paused pending Fernando's model selection for recovery. Recommendation: explicitly select `nan/deepseek-v4-flash` for this recovery, with no silent fallback. This is a review-runtime delivery blocker, not evidence that 512 KiB performance passed or failed. No publication or deployment.
+
+
+### Requirements r5 reviewer recovery authorized
+
+HD-MDP-09 records Fernando's explicit approval for the single recovery attempt with ai-sdlc-security using nan/deepseek-v4-flash. The requirements hash remains bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037. No delivered review verdict exists yet; dependent coding remains gated.
+
+### Requirements r5 gate delivered — 2026-11-27
+Coordinator read and independently hashed requirements-review-r5.md: f83401b1265780d622013bcd0b6beba483f762a6c860b53e9127c09add7dae7f. Reviewer ai-sdlc-security returned PASS bound only to requirements bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037, rechecked unchanged. Recovery evidence files exist. Authorized single-recovery model nan/deepseek-v4-flash was observed. Zero blocking findings; N5-01/N5-02 advisory wording and historical hash notes remain visible. The earlier missing-report blocker is resolved. No performance or implementation certification is implied. Continue HD-MDP-08 local correction on the existing branch, followed by renewed DevOps/QA/Security evidence. Same-reviewer limitation remains; no external publication/deployment authority.
+
+
+## r6 delivery checkpoint — 2026-11-27
+
+Implementation returned code `7509f8c8ef1d8a06ea52d220cbfd625b61e6f443` and evidence HEAD `9e7df266d8328287162bf7ad7c70e284de8d4257`. Coordinator read and independently hashed `implementation-correction-r6.md`: `99bc793f01f4daac01328a6b05e7b1d45113d28e2dcf0ae4e58d2e356551be45`. The 512 KiB ceiling is implemented; developer checks: 113 unit tests passed, browser suite only 17/54 completed. No independent verification or acceptance is established for these bytes. Mostly-unique 512 KiB preview measured 849–1031 ms and editor display exceeds 100 ms; reducing the ceiling did not satisfy existing budgets. Trusted-paste evidence remains unresolved; synthetic fixture insertion is not real clipboard proof. Full browser coverage, DevOps and independent QA/Security remain pending. Material renderer/editor architecture changes require Fernando's decision before implementation. No remote publication or deployment authorized or performed.
+
+## Browser continuation result — 2026-11-27
+
+Implementation continuation report independently read and hashed: `implementation-continuation-r6.md`, SHA-256 `e6b3fe1e82f6d3883bab13949901fc8df2a146fdf2da9a95a0bc668fa068bfd5`. Implementation reports evidence HEAD `b95237c40fc108e656cb7260a9321529c0bd8643`, code `7509f8c8ef1d8a06ea52d220cbfd625b61e6f443`. All 54 browser tests accounted for: 51 pass, 1 unexpected failure, 2 expected-gap failures (not compliance), 0 skipped. Mostly-unique 512 KiB intermittently fails closed above 2 seconds and misses 500 ms; editor misses 100 ms. File-byte boundaries and file loading pass developer checks. Independent verification remains pending, not certified by these results. Material rendering/editor change requires owner approval; no architecture change, publication or deployment approved.
+
+
+## Redesign proposal authorization checkpoint — 2026-11-27
+
+HD-MDP-10 records Fernando Paz's literal **“yes”** to preparing an editor/live-preview redesign proposal and **“no”** to construction. The design-only proposal is `docs/ai-sdlc/work-items/WI-MDP-001/redesign-proposal.md`, SHA-256 `00fbfa308dcb95445c1bacc90a0e16a903bf29628c592ca430cd643714dcb7`, read back from disk. It is not an approved architecture and no prototype was built.
+
+Prepared against unchanged criteria: maximum 524,288 bytes; preview 500 ms; editor display 100 ms; file load 1 s; fail-closed 2 s; 375 × 812 with 4× CPU throttling. The proposal records measured r6 facts separately from unproven feasibility, compares three options, recommends a bounded Option 1 prototype, states a hard stop, and proposes a future prototype/QA/Security acceptance sequence. DOMPurify replacement is not asserted as approved; any token-to-DOM runtime change remains behind an independent Security gate.
+
+Observed runtime model for this preparation: `nan/deepseek-v4-flash`. Git CLI preflight: root `/home/pazfernando/projects/markdown-preview`, branch `feat/wi-mdp-001`, HEAD `b95237c40fc108e656cb7260a9321529c0bd8643`, base `2b78c6f2d96534cdeaca564bbf269f8f6cc18def`, no remote; r6 code revision `7509f8c8ef1d8a06ea52d220cbfd625b61e6f443` exists. No production code/test change, dependency, prototype, broad test rerun, remote, push, PR, login or deployment occurred. Existing Coordinator records, requirements r5 (`bc6d6b6f…f74037`) and untracked evidence were preserved; `requirements.md` remains untouched.
+
+Pending: Fernando's exact answer to the HD-MDP-11 approval question in the proposal. Until then, dependent redesign construction remains paused. The current implementation remains NOT VERIFIED for r6 bytes, and independent QA/Security and human acceptance remain pending.

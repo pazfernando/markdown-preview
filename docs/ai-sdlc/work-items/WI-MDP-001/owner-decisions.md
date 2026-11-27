@@ -111,3 +111,37 @@ Literal instruction from Fernando Paz: "ok aumenta a 500ms y corrige la falla y 
 The preview-update acceptance target changes from 300 ms to 500 ms. Correct the observed large-input rendering failures and complete independent QA and Security verification. All other approved criteria remain unchanged: 1 MiB support, the 100 ms input-display budget, the 1 second file-processing budget, the 2 second fail-closed recovery deadline, the mandated CPU-throttled profile, safety protections and accessibility obligations. No reduced ceiling or fallback that weakens acceptance is authorized. Carry forward HD-MDP-02 and HD-MDP-06; routine correction within that architecture needs no repeated approval. A materially different architecture or reduced scope still needs human decision.
 
 New requirements bytes require independent review before coding. No publication, remote, push, hosting, login or deployment is authorized. Human acceptance remains pending.
+
+
+## HD-MDP-08 — maximum supported size revised to 512 KiB (2026-11-27)
+
+Fernando Paz's literal instruction: “parece que 1MB para un markdown es mucho... soportemos maximo 512kb, y con eso vuelve a procesar”.
+
+The Coordinator stated the interpretation to Fernando: 512 KiB = 524,288 bytes. This supersedes the 1 MiB ceiling in HD-MDP-01/06/07 and specifically HD-MDP-07's prohibition on reducing that ceiling. Reprocess requirements, correction and independent verification at the new ceiling. All other criteria remain unchanged: preview 500 ms, input display 100 ms, file processing 1 second, fail-closed 2 seconds, mandated throttled mobile profile, semantics, security and accessibility. A smaller ceiling is not performance evidence. No architecture redesign or exception to these remaining budgets is approved.
+
+Preserve historical approved artifacts as point-in-time evidence. Renew independent requirements review before changing application code. Local scoped correction and commits on the existing task branch remain authorized; no remote, push, login, publication or deployment. Human acceptance remains pending.
+
+
+## HD-MDP-09 — requirements review model recovery (2026-11-27)
+
+Fernando Paz answered “si” to the explicit proposal to use DeepSeek V4 Flash for this recovery of the requirements r5 review, retaining ai-sdlc-security and all criteria. Use `nan/deepseek-v4-flash` for this attempt only; no silent model substitution is authorized. If unavailable or incompatible, report the actual runtime blocker. This is not a standing model change, requirements approval, performance exception or publication authority. Continue the previously authorized 512 KiB correction and independent verification after the reviewed gate passes.
+
+
+## HD-MDP-10 — redesign proposal preparation AUTHORIZED, construction NOT authorized (2026-11-27)
+
+Literal: Fernando Paz answered **“yes”** to preparing an editor/live-preview redesign proposal, and **“no”** to implementing it.
+
+Authorized by this decision:
+
+- Prepare `docs/ai-sdlc/work-items/WI-MDP-001/redesign-proposal.md` as a design-only document.
+- Compare bounded options for the unchanged criteria: maximum 524,288 bytes, preview 500 ms, editor display 100 ms, file load 1 s and fail-closed 2 s at 375 × 812 with 4× CPU throttling.
+- Record the exact approval question for any later prototype, plus a future prototype/QA/Security acceptance plan.
+
+Explicitly NOT authorized by this decision:
+
+- Production code or test changes, prototypes, prototype dependencies, benchmarks, architecture acceptance or any revised/reduced criterion.
+- Replacement of DOMPurify at runtime, or any claim that a token-to-DOM renderer is approved.
+- Any remote, push, PR, login, publication, hosting or deployment.
+- Any acceptance of the current implementation or of a future design.
+
+This decision changes no requirement, no approved architecture (HD-MDP-02 remains in force for the current implementation) and no verification gate. A later owner answer is required before any prototype or construction.
