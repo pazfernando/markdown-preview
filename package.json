@@ -1,0 +1,31 @@
+{
+  "name": "markdown-preview",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local, client-side Markdown editor with a safe live preview.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "build:test": "VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir",
+    "preview:test": "vite preview --outDir dist-test --port 4173 --strictPort",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run test:e2e",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.0",
+    "markdown-it": "^15.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
