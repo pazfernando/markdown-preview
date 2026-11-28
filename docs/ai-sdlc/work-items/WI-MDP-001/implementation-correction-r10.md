@@ -258,8 +258,10 @@ This report does **not** claim acceptance, verification or a security verdict fo
 6. **Delivery promotion is UNVERIFIED.** No remote, CI, environment or deployment exists; DevOps r9
    recorded the same.
 
-**Exact handoff.** Bind code commit `a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc` and this report's
-evidence bundle (see `evidence/r10/hashes.txt` and `commits.txt`).
+**Exact handoff.** Bind code commit `a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc` and the
+evidence bundle commit `addae4bf778e45613196e23c05ae6bbed7069f1a` (this report plus
+`evidence/r10/`, with the SHA-256 list in `evidence/r10/hashes.txt` and commit ids in
+`evidence/r10/commits.txt`).
 
 - **DevOps (independent):** reproduce the local build and scans from the exact commit, confirm the
   artifact-set digest `58b52f3f...69103`, record environment identity as local-only /

@@ -1,0 +1,11 @@
+# Exact commit ids for implementation correction r10
+branch: feat/wi-mdp-001
+base main: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+code commit: a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc
+  parent: d4f95850d50739961d6b879160d4ca5ffec7ea41
+  contents: README.md, src/app.ts, tests/unit/app.test.ts, tests/e2e/resilience.spec.ts
+evidence bundle commit: addae4bf778e45613196e23c05ae6bbed7069f1a
+  parent: a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc
+  contents: implementation-correction-r10.md and evidence/r10/ (pre commit-id record)
+commit-record commit: the commit that adds this file; its parent is addae4bf778e45613196e23c05ae6bbed7069f1a
+  contents: commits.txt and the regenerated hashes.txt
