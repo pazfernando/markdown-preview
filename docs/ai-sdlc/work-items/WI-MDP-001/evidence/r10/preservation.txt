@@ -1,0 +1,19 @@
+# Preservation readback at 2026-11-28T15:31:10-05:00
+# expected | actual | path
+OK   b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+OK   9f187b09f9d2f6324f717a02a07811b8728d29a984c27ae190ceb28919ab0b2e  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+OK   85f6a4ad14f46e86239ef65b286bc9cb4fb8814d4cd54ab1f0a26a4f4b8aa81d  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r9.md
+OK   a4daf800a0a3a8b8d2da0cf9e563331ebd8f5f53b1425f1d80daf2b1473e74e7  docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r9.md
+OK   bb71c3fe046d19028cd91d901e5ece67775659240f61d450b17ef7021131e6e5  docs/ai-sdlc/work-items/WI-MDP-001/qa-report-r9.md
+OK   ff42a6f6317667b1403ef64fb1477f8c750f2a29529b9aff67974617f4b6f5bf  docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r9.md
+OK   d953acf7d79fec5e6cf03ab801176a027bcd2fd1bdb830144c8c53773fd896b4  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r9.md
+OK   fab5a75efea32320bdab22e5147a613e65b02a7806bd93fcc72b412d05a3a32d  docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r9.md
+OK   340e59a2acb0ee8374116692e467a32f533db9fabf7406ff14be64c0a7814923  docs/ai-sdlc/GLOSSARY.md
+OK   d6bb8963fc4ebaced407dc34be612e59073d17e4224e1de9c9197032e4d82580  docs/ai-sdlc/PRODUCT_CONSTRAINTS.md
+OK   ec940cf9313a74e45887048da000fe1e65bcc6cd7b30fd3a1106f28bc3242ad1  docs/ai-sdlc/PROJECT.md
+OK   39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md
+OK   751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
+OK   c93c44605ee54ac29ca8ba95466d493113ddb489428d2844af8451a129a94ed5  package-lock.json
+# Coordinator/reviewer working-tree files read but not edited or staged:
+bca86f2ab80f7dc56dd62603ba3d8c176e7362983909b6ce7f740fd764ac49fd  docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+5d115cea8bd5c6cf4ade418acf0487c57c6c0095f62f69dd3eb505ca0f2eed38  docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md

@@ -1,0 +1,6 @@
+a99e19b Align WI-MDP-001 failure-state deadline to 5 s and stop early success rejection
+ README.md                    |  17 ++--
+ src/app.ts                   |  48 ++++++++----
+ tests/e2e/resilience.spec.ts | 182 +++++++++++++++++++++++++++++++++++++++----
+ tests/unit/app.test.ts       |  50 +++++++++++-
+ 4 files changed, 254 insertions(+), 43 deletions(-)

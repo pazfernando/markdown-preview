@@ -1,0 +1,11 @@
+date: 2026-11-28T15:31:01-05:00
+host: fernando-OC
+os: Linux 7.0.0-43-generic x86_64
+cpu: AMD Ryzen 7 7730U with Radeon Graphics
+node: v24.22.2
+npm: 11.19.1
+playwright: Version 1.65.1
+chromium-revision: 1255 (159.0.8154.6)
+vitest: 5.1.2
+observed-runtime-model: nan/deepseek-v4-flash (configured default; no override)
+profile: viewport 375x812 CSS px, CDP Emulation.setCPUThrottlingRate=4, clean page, assets loaded (repository playwrigh config/performance helpers)

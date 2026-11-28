@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "passed": 11
+  },
+  "stats": {
+    "expected": 11,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "duration": 16501.707
+  }
+}

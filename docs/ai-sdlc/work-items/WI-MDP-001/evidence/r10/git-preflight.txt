@@ -1,0 +1,63 @@
+date: 2026-11-28T15:27:50-05:00
+realpath: /home/pazfernando/projects/markdown-preview
+top-level: /home/pazfernando/projects/markdown-preview
+branch: feat/wi-mdp-001
+HEAD: d4f95850d50739961d6b879160d4ca5ffec7ea41
+main: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+merge-base-is-ancestor-main-exit: 0
+ownership: pazfernando:pazfernando 775
+pazfernando:pazfernando 775
+worktrees:
+/home/pazfernando/projects/markdown-preview  d4f9585 [feat/wi-mdp-001]
+remotes:
+index-lock: absent
+in-progress: 
+status:
+ M README.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+ M src/app.ts
+ M tests/e2e/resilience.spec.ts
+ M tests/unit/app.test.ts
+?? .bench-opt.mjs
+?? .openclaw/
+?? docs/ai-sdlc/work-items/WI-MDP-001/delivery-status-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r8.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r9.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r9/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/r10/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r5/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r6/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r9/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r9/
+?? docs/ai-sdlc/work-items/WI-MDP-001/qa-report-r9.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r8.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r9.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r8.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r9.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r4-sha256-ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r5-sha256-bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r6-sha256-7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r7-sha256-5beb48062dfa2b7c1fe7be118fd3ec442a11a070ad492ad16e39ccb589f245e2.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r8-sha256-d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r9.md

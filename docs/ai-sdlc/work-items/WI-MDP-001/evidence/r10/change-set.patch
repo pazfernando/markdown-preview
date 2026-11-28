@@ -1,0 +1,441 @@
+commit a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc
+Author:     Fernando Paz <paz.fernando@gmail.com>
+AuthorDate: Sat Nov 28 15:31:34 2026 -0500
+Commit:     Fernando Paz <paz.fernando@gmail.com>
+CommitDate: Sat Nov 28 15:31:34 2026 -0500
+
+    Align WI-MDP-001 failure-state deadline to 5 s and stop early success rejection
+    
+    HD-MDP-16 raises only the FR-20 failure-state deadline to 5,000 ms. The
+    2,000 ms successful-preview deadline is unchanged and now has no
+    success-side watchdog, so a render released at about 1,995 ms is accepted
+    instead of being failed by the former 1,990 ms timer. Results completing
+    after 2,000 ms are still cleared rather than displayed.
+
+diff --git a/README.md b/README.md
+index d74e044..71f4abd 100644
+--- a/README.md
++++ b/README.md
+@@ -30,12 +30,17 @@ preview server.
+ - Editing and preview update without a submit action; the preview is debounced
+   by one task turn and never commits an older result over a newer one.
+ - Performance targets under the mandated profile (375 × 812, 4× CPU): preview
+-  2,000 ms, input-to-editor display 500 ms, local file processing 1 s, and
+-  fail-closed recovery 2 s. The two 2,000 ms budgets are independent: a
+-  successful preview must meet the preview budget, and a failed or
+-  never-completing render must fail closed on its own clock. A synchronous
+-  insertion that blocks the page thread past the deadline can only surface
+-  after the block; that blocked-thread gap is recorded, not waived.
++  2,000 ms (success), input-to-editor display 500 ms, local file processing
++  1 s, and a fail-closed failure state within 5 s (HD-MDP-16). The success and
++  failure budgets are separate clocks that are never substituted: a successful
++  preview must meet the 2,000 ms success deadline, and a failed or
++  never-completing render must surface the failure state within 5,000 ms from
++  render start. The longer failure budget is not a grace interval — a result
++  completing after 2,000 ms is cleared rather than displayed — and no
++  success-side watchdog fires inside the success budget, so a render released
++  at about 1,995 ms is accepted. A synchronous insertion that blocks the page
++  thread past 2,000 ms is rejected when control returns and its failure state
++  surfaces inside the 5,000 ms failure budget.
+ - `.md` files are read locally with `File.arrayBuffer()`, decoded as strict
+   UTF-8 (one leading BOM stripped), capped at 256 KiB inclusive (262,144
+   bytes).
+diff --git a/src/app.ts b/src/app.ts
+index e51e2aa..6535cfd 100644
+--- a/src/app.ts
++++ b/src/app.ts
+@@ -24,17 +24,30 @@ export interface AppElements {
+   viewPreview: HTMLButtonElement
+ }
+ 
+-/** FR-20 / SEC-06: rendering must complete inside this budget. */
+-export const RENDER_TIMEOUT_MS = 2_000
++/**
++ * FR-03: a successful preview must match the latest edit inside this budget.
++ * This is the success criterion, measured from the last input event.
++ */
++export const PREVIEW_SUCCESS_DEADLINE_MS = 2_000
++
++/**
++ * FR-20 / SEC-06: rendering that fails or never completes must surface the
++ * failure state inside this budget, measured on its own render-start ->
++ * failure-state clock. HD-MDP-16 raised only this failure-state deadline from
++ * 2,000 ms to 5,000 ms; it is not a preview grace interval and does not
++ * permit a success after PREVIEW_SUCCESS_DEADLINE_MS.
++ */
++export const FAILURE_STATE_DEADLINE_MS = 5_000
+ 
+ /**
+  * Browsers do not run a timer exactly on its requested deadline: r9 measured
+- * the fail-closed commit 0.1-0.5 ms after a timer armed for 2,000 ms. The
+- * watchdog is therefore armed this many milliseconds before the deadline so
+- * the user-visible failure state is committed by the 2,000 ms boundary. The
+- * post-render deadline checks below still compare with the unmodified
+- * RENDER_TIMEOUT_MS, and a synchronous render blocks the timer entirely, so a
+- * render that completes inside the budget is never rejected early by this.
++ * the fail-closed commit 0.1-0.5 ms after a timer armed for its deadline. The
++ * failure-state watchdog is therefore armed this many milliseconds before
++ * FAILURE_STATE_DEADLINE_MS so the user-visible failure state is committed by
++ * that boundary. This lead applies only to the failure clock. The success
++ * deadline is re-checked after the render completes, so a render released
++ * anywhere inside PREVIEW_SUCCESS_DEADLINE_MS is accepted rather than being
++ * failed early by an early success-side timer.
+  */
+ const WATCHDOG_LEAD_MS = 10
+ 
+@@ -165,12 +178,12 @@ export class MarkdownPreviewApp {
+         record.done = true
+         this.failRender()
+       }
+-    }, RENDER_TIMEOUT_MS - WATCHDOG_LEAD_MS)
++    }, FAILURE_STATE_DEADLINE_MS - WATCHDOG_LEAD_MS)
+ 
+     try {
+       const fragment = renderToSanitizedFragment(text, this.hooks)
+-      if (performance.now() - startedAt > RENDER_TIMEOUT_MS) {
+-        throw new Error('render exceeded the 2 second budget')
++      if (performance.now() - startedAt > PREVIEW_SUCCESS_DEADLINE_MS) {
++        throw new Error('render exceeded the 2 second preview budget')
+       }
+ 
+       // The "never completes" seam: the watchdog above converts this into
+@@ -197,12 +210,13 @@ export class MarkdownPreviewApp {
+       }
+ 
+       // FR-20: the watchdog timer cannot fire while synchronous insertion and
+-      // post-insertion validation run, so the deadline is re-checked here as
+-      // well as before insertion. A render whose final stage completes outside
+-      // the 2 second budget must not remain current; throwing routes to
+-      // failRender(), which clears the subtree immediately.
+-      if (performance.now() - startedAt > RENDER_TIMEOUT_MS) {
+-        throw new Error('render exceeded the 2 second budget during insertion')
++      // post-insertion validation run, so the success deadline is re-checked
++      // here as well as before insertion. A render whose final stage completes
++      // outside the 2 second success budget must not remain current; throwing
++      // routes to failRender(), which clears the subtree immediately and
++      // surfaces the failure state inside the 5 second failure-state budget.
++      if (performance.now() - startedAt > PREVIEW_SUCCESS_DEADLINE_MS) {
++        throw new Error('render exceeded the 2 second preview budget during insertion')
+       }
+ 
+       record.done = true
+diff --git a/tests/e2e/resilience.spec.ts b/tests/e2e/resilience.spec.ts
+index 7e33854..41df159 100644
+--- a/tests/e2e/resilience.spec.ts
++++ b/tests/e2e/resilience.spec.ts
+@@ -32,7 +32,7 @@ test.describe('failure, retry and concurrency', () => {
+     await expect(page.locator('#preview h2')).toHaveText('New')
+   })
+ 
+-  test('MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers', async ({
++  test('MDP-13: a parse failure shows FR-20 within 5 seconds and Retry recovers', async ({
+     page,
+   }) => {
+     await gotoApp(page)
+@@ -41,7 +41,7 @@ test.describe('failure, retry and concurrency', () => {
+     const startedAt = Date.now()
+     await page.locator('#editor').fill('# Broken')
+     await expect(page.locator('#error-message')).toHaveText('Preview unavailable. Your text is kept.', {
+-      timeout: 2_500,
++      timeout: 5_500,
+     })
+     const elapsed = Date.now() - startedAt
+     const inPage = await page.evaluate(() => {
+@@ -53,7 +53,8 @@ test.describe('failure, retry and concurrency', () => {
+       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
+       return {
+         inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
+-        // FR-20's deadline runs from render start, not from the input event.
++        // FR-20's failure-state deadline runs from render start and is 5,000 ms
++        // (HD-MDP-16); it is a different clock from the 2,000 ms success budget.
+         renderStartToFailure:
+           start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
+       }
+@@ -63,7 +64,7 @@ test.describe('failure, retry and concurrency', () => {
+     )
+ 
+     expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(0)
+-    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
++    expect(inPage.renderStartToFailure).toBeLessThan(5_000)
+     expect(await previewInnerHtml(page)).toBe('')
+     await expect(page.locator('#editor')).toHaveValue('# Broken')
+     await expect(page.locator('#retry')).toBeVisible()
+@@ -91,7 +92,7 @@ test.describe('failure, retry and concurrency', () => {
+     await page.locator('#editor').fill('# Never')
+     const startedAt = Date.now()
+     await expect(page.locator('#error-message')).toHaveText('Preview unavailable. Your text is kept.', {
+-      timeout: 2_500,
++      timeout: 6_500,
+     })
+     const elapsed = Date.now() - startedAt
+     const inPage = await page.evaluate(() => {
+@@ -111,14 +112,162 @@ test.describe('failure, retry and concurrency', () => {
+       `MDP-13 never-completing render surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
+     )
+ 
+-    expect(inPage.renderStartToFailure).toBeGreaterThan(1_000)
+-    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
++    // HD-MDP-16: the failure-state watchdog is armed at 4,990 ms, so a
++    // never-completing render commits its failure state shortly before 5,000 ms
++    // and must not be failed at the old 2,000 ms boundary.
++    expect(inPage.renderStartToFailure).toBeGreaterThan(4_000)
++    expect(inPage.renderStartToFailure).toBeLessThan(5_000)
+     expect(await previewInnerHtml(page)).toBe('')
+     await expect(page.locator('#editor')).toHaveValue('# Never')
+     await resetHooks(page)
+   })
+ 
+-  test('MDP-13: an insertion that overruns the 2 second deadline fails closed instead of displaying', async ({
++  test('MDP-13: a render released at about 1,995 ms is accepted, not rejected early', async ({
++    page,
++  }) => {
++    await gotoApp(page)
++    const heldRevision = (await bridgeState(page)).revision + 1
++
++    // Arm the timer before the input so the release is scheduled from the
++    // observed render-start time, inside the 2,000 ms success budget but after
++    // the former 1,990 ms success-side watchdog would have fired.
++    await page.evaluate((revision) => {
++      const bridge = (window as unknown as {
++        __mdpTest: {
++          events: Array<{ type: string; revision: number; at: number }>
++          releaseRender(): void
++        }
++      }).__mdpTest
++      const poll = (): void => {
++        const start = [...bridge.events]
++          .reverse()
++          .find((event) => event.type === 'render-start' && event.revision === revision)
++        if (start === undefined) {
++          setTimeout(poll, 0)
++          return
++        }
++        const wait = Math.max(0, start.at + 1_993 - performance.now())
++        setTimeout(() => bridge.releaseRender(), wait)
++      }
++      poll()
++    }, heldRevision)
++
++    await setHooks(page, { holdRenderAtRevision: heldRevision })
++    await page.locator('#editor').fill('# Held release')
++    await page.waitForFunction(
++      (revision) =>
++        (window as unknown as { __mdpTest: { events: Array<{ type: string; revision: number }> } }).__mdpTest.events.some(
++          (event) =>
++            (event.type === 'validated' || event.type === 'render-error') && event.revision === revision,
++        ),
++      heldRevision,
++      { timeout: 5_000 },
++    )
++
++    const inPage = await page.evaluate((revision) => {
++      const bridge = (window as unknown as {
++        __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
++      }).__mdpTest
++      const start = bridge.events.find(
++        (event) => event.type === 'render-start' && event.revision === revision,
++      )
++      const validated = bridge.events.find(
++        (event) => event.type === 'validated' && event.revision === revision,
++      )
++      const failed = bridge.events.find(
++        (event) => event.type === 'render-error' && event.revision === revision,
++      )
++      return {
++        renderStartToValidated:
++          start && validated ? validated.at - start.at : -1,
++        validated: validated !== undefined,
++        failed: failed !== undefined,
++      }
++    }, heldRevision)
++    console.log(
++      `MDP-13 held render released near 1,995 ms: validated ${inPage.validated}, failed ${inPage.failed}, render-start-to-validated ${inPage.renderStartToValidated.toFixed(1)} ms`,
++    )
++
++    expect(inPage.validated).toBe(true)
++    expect(inPage.failed).toBe(false)
++    expect(inPage.renderStartToValidated).toBeGreaterThanOrEqual(1_990)
++    expect(inPage.renderStartToValidated).toBeLessThan(2_000)
++    await expect(page.locator('#error')).toBeHidden()
++    await expect(page.locator('#preview h1')).toHaveText('Held release')
++    await expect(page.locator('#editor')).toHaveValue('# Held release')
++    await resetHooks(page)
++  })
++
++  test('MDP-13: a render released after 2,000 ms is not accepted as a success but fails closed within 5 seconds', async ({
++    page,
++  }) => {
++    await gotoApp(page)
++    const heldRevision = (await bridgeState(page)).revision + 1
++
++    await page.evaluate((revision) => {
++      const bridge = (window as unknown as {
++        __mdpTest: {
++          events: Array<{ type: string; revision: number; at: number }>
++          releaseRender(): void
++        }
++      }).__mdpTest
++      const poll = (): void => {
++        const start = [...bridge.events]
++          .reverse()
++          .find((event) => event.type === 'render-start' && event.revision === revision)
++        if (start === undefined) {
++          setTimeout(poll, 0)
++          return
++        }
++        const wait = Math.max(0, start.at + 2_100 - performance.now())
++        setTimeout(() => bridge.releaseRender(), wait)
++      }
++      poll()
++    }, heldRevision)
++
++    await setHooks(page, { holdRenderAtRevision: heldRevision })
++    await page.locator('#editor').fill('# Late held release')
++    await expect(page.locator('#error-message')).toHaveText('Preview unavailable. Your text is kept.', {
++      timeout: 5_500,
++    })
++
++    const inPage = await page.evaluate((revision) => {
++      const bridge = (window as unknown as {
++        __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
++      }).__mdpTest
++      const start = bridge.events.find(
++        (event) => event.type === 'render-start' && event.revision === revision,
++      )
++      const validated = bridge.events.find(
++        (event) => event.type === 'validated' && event.revision === revision,
++      )
++      const failed = bridge.events.find(
++        (event) => event.type === 'render-error' && event.revision === revision,
++      )
++      return {
++        renderStartToFailure: start && failed ? failed.at - start.at : -1,
++        validated: validated !== undefined,
++      }
++    }, heldRevision)
++    console.log(
++      `MDP-13 held render released near 2,100 ms: validated ${inPage.validated}, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
++    )
++
++    // The 5,000 ms failure-state deadline does not authorise a success after
++    // 2,000 ms: the released late result must be cleared and failed instead.
++    expect(inPage.validated).toBe(false)
++    expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(2_000)
++    expect(inPage.renderStartToFailure).toBeLessThan(2_600)
++    expect(await previewInnerHtml(page)).toBe('')
++    await expect(page.locator('#editor')).toHaveValue('# Late held release')
++    await expect(page.locator('#retry')).toBeVisible()
++
++    await resetHooks(page)
++    await page.locator('#retry').click()
++    await expect(page.locator('#preview h1')).toHaveText('Late held release')
++  })
++
++  test('MDP-13: a synchronous insertion that overruns 2,000 ms is not displayed and fails closed within 5 seconds', async ({
+     page,
+   }) => {
+     await gotoApp(page)
+@@ -149,19 +298,18 @@ test.describe('failure, retry and concurrency', () => {
+         validated: validated !== undefined,
+       }
+     })
+-    // The seam busy-waits for 2,100 ms on the page's only thread. While that
+-    // synchronous block runs, no timer and no paint can happen, so the failure
+-    // state can only be committed once control returns: the measured
+-    // render-start-to-failure is therefore above 2,000 ms by construction.
+-    // This is recorded as a blocked-thread gap in implementation-correction-r9.md,
+-    // not presented as literal 2-second compliance. The enforcement assertions
+-    // below verify that the late result is never displayed and is cleared
+-    // immediately when the thread is released.
++    // The seam busy-waits for 2,100 ms on the page's only thread, so the
++    // failure state can only be committed once control returns. HD-MDP-16 gives
++    // the failure state 5,000 ms on its own clock, so ~2,104 ms is inside the
++    // failure-state budget, while the 2,000 ms success deadline still rejects
++    // the late result: it is cleared, never displayed as a success.
+     console.log(
+-      `MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms (blocked-thread gap)`,
++      `MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
+     )
+ 
+     expect(inPage.validated).toBe(false)
++    expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(2_000)
++    expect(inPage.renderStartToFailure).toBeLessThan(5_000)
+     expect(await previewInnerHtml(page)).toBe('')
+     await expect(page.locator('#editor')).toHaveValue('# Late insertion')
+     await expect(page.locator('#retry')).toBeVisible()
+diff --git a/tests/unit/app.test.ts b/tests/unit/app.test.ts
+index 41920ab..a61ed1b 100644
+--- a/tests/unit/app.test.ts
++++ b/tests/unit/app.test.ts
+@@ -195,14 +195,18 @@ describe('render failure and retry (FR-20, FR-04, SEC-06)', () => {
+     expect(el.retryButton.hidden).toBe(false)
+   })
+ 
+-  it('fails closed to FR-20 when rendering never completes within 2 seconds', async () => {
++  it('fails closed to FR-20 when rendering never completes within 5 seconds', async () => {
+     vi.useFakeTimers()
+     try {
+       const { el } = createApp({ hooks: { renderNeverCompletes: true } })
+       type(el, '# Title')
+       await vi.advanceTimersByTimeAsync(30)
+       expect(el.errorBox.hidden).toBe(true)
++      // HD-MDP-16: the failure-state deadline is 5,000 ms. Two seconds in, the
++      // failure state must still be pending; only the success budget is 2 s.
+       await vi.advanceTimersByTimeAsync(2_000)
++      expect(el.errorBox.hidden).toBe(true)
++      await vi.advanceTimersByTimeAsync(3_000)
+       expect(el.errorBox.hidden).toBe(false)
+       expect(el.errorMessage.textContent).toBe(MESSAGES.renderFailed)
+       expect(el.preview.childNodes).toHaveLength(0)
+@@ -212,9 +216,49 @@ describe('render failure and retry (FR-20, FR-04, SEC-06)', () => {
+     }
+   })
+ 
+-  it('fails closed when final insertion completes after the 2 second deadline', async () => {
++  it('accepts a held render released at 1,995 ms instead of rejecting it early', async () => {
++    vi.useFakeTimers()
++    try {
++      const { app, el } = createApp()
++      app.hooks.holdRenderAtRevision = 1
++      type(el, '# Held')
++
++      await vi.advanceTimersByTimeAsync(30)
++      expect(app.events.some((event) => event.type === 'render-start')).toBe(true)
++
++      // Wait 1,995 ms from render start, inside the 2,000 ms success budget but
++      // past the former 1,990 ms success-side watchdog. No failure state may be
++      // committed while the success deadline has not elapsed.
++      const start = app.events.find(
++        (event) => event.type === 'render-start' && event.revision === 1,
++      )
++      expect(start).toBeDefined()
++      await vi.advanceTimersByTimeAsync(start!.at + 1_995 - performance.now())
++      expect(el.errorBox.hidden).toBe(true)
++      expect(app.events.some((event) => event.type === 'render-error')).toBe(false)
++
++      app.releaseRender()
++      await vi.advanceTimersByTimeAsync(0)
++
++      const validated = app.events.find(
++        (event) => event.type === 'validated' && event.revision === 1,
++      )
++      expect(validated).toBeDefined()
++      expect(validated!.at - start!.at).toBeGreaterThanOrEqual(1_995)
++      expect(validated!.at - start!.at).toBeLessThan(2_000)
++      expect(app.events.some((event) => event.type === 'render-error' && event.revision === 1)).toBe(false)
++      expect(el.errorBox.hidden).toBe(true)
++      expect(el.preview.querySelector('h1')?.textContent).toBe('Held')
++    } finally {
++      vi.useRealTimers()
++    }
++  })
++
++  it('fails closed when final insertion completes after the 2 second success deadline', async () => {
+     // The watchdog timer cannot fire while synchronous insertion blocks the
+-    // event loop; the post-insertion deadline check must clear the result.
++    // event loop; the post-insertion success-deadline check must clear the
++    // result. HD-MDP-16 keeps the success deadline at 2 s while allowing the
++    // failure state up to 5 s to surface.
+     const { el } = createApp({ hooks: { insertionDelayMs: 2_100 } })
+     type(el, '# Late')
+     await waitFor(() => el.errorBox.hidden === false, { timeout: 6_000 })

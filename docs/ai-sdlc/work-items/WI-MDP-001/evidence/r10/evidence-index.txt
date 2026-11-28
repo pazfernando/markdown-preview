@@ -1,0 +1,26 @@
+evidence/r10 file index (r10, HD-MDP-16)
+git-preflight.txt            root/branch/base/ownership/dirty-state preflight
+environment.txt              host/OS/CPU/node/npm/Playwright/Chromium/model
+typecheck.log                npm run typecheck raw output
+unit.log                     npm run test:unit raw output (114/114)
+build.log                    npm run build raw output
+build-after-commit.log       repeat build at a99e19b
+e2e.log                      full browser suite, list output (57/57)
+e2e-summary.txt              parsed counts from the full-run e2e.json
+resilience-repeat-1..3.log   focused two-clock suite repeats (11/11 each)
+resilience.json              focused suite JSON results (11 passed)
+resilience-json-summary.txt  parsed counts from resilience.json
+resilience-json.err          stderr of the JSON run (webServer build logs)
+performance-repeat.log       performance+clipboard focused run (8/8)
+measurements.md              both clocks, repeats, success-budget table
+change-set.txt               git show --stat of code commit a99e19b
+change-set.patch             full code-commit patch
+source-test-manifest.txt     36-entry source/test/config manifest
+dist-digests.txt             delivery file digests
+dist-digests-after-commit.txt identical repeat digests
+artifact-set-digest.txt      artifact-set digest 58b52f3f...69103
+preservation.txt             expected-vs-actual SHA-256 readback
+cleanup.txt                  process/scratch cleanup evidence
+evidence-index.txt           this file
+hashes.txt                   SHA-256 manifest of this directory (excluding itself)
+commits.txt                  exact code and evidence commit ids

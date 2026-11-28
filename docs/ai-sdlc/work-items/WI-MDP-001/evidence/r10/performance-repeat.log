@@ -1,0 +1,57 @@
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build
+[WebServer] > npm run typecheck && vite build
+[WebServer] 
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 typecheck
+[WebServer] > tsc --noEmit
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 33 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist/index.html                  2.65 kB │ gzip:  1.02 kB
+[WebServer] dist/assets/index-BXN9Scfy.js  141.24 kB │ gzip: 57.47 kB
+[WebServer] 
+[WebServer] ✓ built in 92ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build:test
+[WebServer] > VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 94ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 preview:test
+[WebServer] > vite preview --outDir dist-test --port 4173 --strictPort
+[WebServer] 
+[WebServer]   ➜  Local:   http://localhost:4173/
+[WebServer]   ➜  Network: use --host to expose
+
+Running 8 tests using 1 worker
+
+NF-05 trusted paste 256 KiB: 1 input event(s), editor display 52.7 ms, preview 215.2 ms (validated)
+  ✓  1 tests/e2e/clipboard.spec.ts:12:1 › NF-05: a real trusted 256 KiB clipboard paste displays within 500 ms and previews within 2,000 ms (738ms)
+NF-05 paste 1024 chars: preview median 13.1 ms, max 42.2 ms; editor display median 5.1 ms; outcomes validated
+  ✓  2 tests/e2e/performance.spec.ts:118:1 › NF-05: 20 paste edits over a 1 KiB document complete within 2,000 ms and the editor displays within 500 ms (489ms)
+NF-05 paste 102400 chars: preview median 109.8 ms, max 171.3 ms; editor display median 72.4 ms; outcomes validated
+  ✓  3 tests/e2e/performance.spec.ts:131:1 › NF-05: 20 paste edits over a 100 KiB document complete within 2,000 ms (3.2s)
+NF-05 paste 262144 chars: preview median 335.7 ms, max 415.7 ms; editor display median 190.7 ms; outcomes validated
+  ✓  4 tests/e2e/performance.spec.ts:142:1 › NF-05: 20 paste edits over a 256 KiB document complete within 2,000 ms (8.0s)
+NF-05 typing 262144 chars: preview median 99.0 ms, max 120.1 ms; editor display median 114.1 ms; outcomes validated
+  ✓  5 tests/e2e/performance.spec.ts:155:1 › NF-05: 20 typing edits over a 256 KiB document complete within 2,000 ms (4.6s)
+NF-05 mostly-unique 256 KiB: 2321 paragraphs, preview 1163.8 ms, editor display 1.0 ms
+  ✓  6 tests/e2e/performance.spec.ts:167:1 › NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semantics (1.4s)
+  ✓  7 tests/e2e/performance.spec.ts:206:1 › NF-05: a mostly-unique 256 KiB paste completes within 2,000 ms (1.3s)
+  ✓  8 tests/e2e/performance.spec.ts:226:1 › NF-05: typing at the 256 KiB ceiling displays within 500 ms (817ms)
+
+  8 passed (23.1s)
+perf exit: 0
