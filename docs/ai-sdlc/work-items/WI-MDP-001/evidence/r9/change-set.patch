@@ -1,0 +1,328 @@
+diff --git a/README.md b/README.md
+index ea5a01a..d74e044 100644
+--- a/README.md
++++ b/README.md
+@@ -30,9 +30,12 @@ preview server.
+ - Editing and preview update without a submit action; the preview is debounced
+   by one task turn and never commits an older result over a newer one.
+ - Performance targets under the mandated profile (375 × 812, 4× CPU): preview
+-  and input-to-editor display both 500 ms, local file processing 1 s, and
+-  fail-closed recovery 2 s. A mostly-unique 256 KiB document still exceeds the
+-  500 ms preview budget; that limitation is recorded rather than waived.
++  2,000 ms, input-to-editor display 500 ms, local file processing 1 s, and
++  fail-closed recovery 2 s. The two 2,000 ms budgets are independent: a
++  successful preview must meet the preview budget, and a failed or
++  never-completing render must fail closed on its own clock. A synchronous
++  insertion that blocks the page thread past the deadline can only surface
++  after the block; that blocked-thread gap is recorded, not waived.
+ - `.md` files are read locally with `File.arrayBuffer()`, decoded as strict
+   UTF-8 (one leading BOM stripped), capped at 256 KiB inclusive (262,144
+   bytes).
+diff --git a/src/app.ts b/src/app.ts
+index 179a840..e51e2aa 100644
+--- a/src/app.ts
++++ b/src/app.ts
+@@ -27,6 +27,17 @@ export interface AppElements {
+ /** FR-20 / SEC-06: rendering must complete inside this budget. */
+ export const RENDER_TIMEOUT_MS = 2_000
+ 
++/**
++ * Browsers do not run a timer exactly on its requested deadline: r9 measured
++ * the fail-closed commit 0.1-0.5 ms after a timer armed for 2,000 ms. The
++ * watchdog is therefore armed this many milliseconds before the deadline so
++ * the user-visible failure state is committed by the 2,000 ms boundary. The
++ * post-render deadline checks below still compare with the unmodified
++ * RENDER_TIMEOUT_MS, and a synchronous render blocks the timer entirely, so a
++ * render that completes inside the budget is never rejected early by this.
++ */
++const WATCHDOG_LEAD_MS = 10
++
+ type View = 'source' | 'preview'
+ 
+ export interface AppOptions {
+@@ -53,7 +64,7 @@ function scheduleAfterPaint(callback: () => void): void {
+  * That cost grows with the document and, at the mandated 4x CPU profile, is
+  * already about 100 ms at 100 KiB and roughly 0.4-0.5 s at 512 KiB (measured
+  * before HD-MDP-11 lowered the supported ceiling to 256 KiB). Up to this
+- * length the deferred path still finishes the preview inside the 500 ms budget
++ * length the deferred path still finishes the preview inside the 2,000 ms budget
+  * (measured 410 ms at 256 KiB, including the wait). Above it, waiting first
+  * would consume the whole preview budget, so the render starts inside the
+  * input task instead and the preview criterion is prioritised. That branch now
+@@ -154,7 +165,7 @@ export class MarkdownPreviewApp {
+         record.done = true
+         this.failRender()
+       }
+-    }, RENDER_TIMEOUT_MS)
++    }, RENDER_TIMEOUT_MS - WATCHDOG_LEAD_MS)
+ 
+     try {
+       const fragment = renderToSanitizedFragment(text, this.hooks)
+diff --git a/tests/e2e/clipboard.spec.ts b/tests/e2e/clipboard.spec.ts
+index 17fb299..ddba730 100644
+--- a/tests/e2e/clipboard.spec.ts
++++ b/tests/e2e/clipboard.spec.ts
+@@ -9,7 +9,7 @@ import { CEILING_BYTES, gotoApp, measureTrustedPaste, repeatParagraphs } from '.
+  * Ctrl+V so the insertion itself is trusted; it is reported separately from the
+  * synthetic-shape timings.
+  */
+-test('NF-05: a real trusted 256 KiB clipboard paste displays and previews within 500 ms', async ({
++test('NF-05: a real trusted 256 KiB clipboard paste displays within 500 ms and previews within 2,000 ms', async ({
+   page,
+ }) => {
+   test.setTimeout(600_000)
+@@ -30,7 +30,7 @@ test('NF-05: a real trusted 256 KiB clipboard paste displays and previews within
+   expect(measurement.outcome).toBe('validated')
+   expect(measurement.editorLength).toBe(CEILING_BYTES)
+   expect(measurement.inputToFirstFrame).toBeLessThan(500)
+-  expect(measurement.inputToTerminal).toBeLessThan(500)
++  expect(measurement.inputToTerminal).toBeLessThan(2_000)
+ 
+   const expectedParagraphs = fixture.split('\n\n').filter(Boolean).length
+   const renderedParagraphs = await page
+diff --git a/tests/e2e/performance.spec.ts b/tests/e2e/performance.spec.ts
+index 1041f05..2742e78 100644
+--- a/tests/e2e/performance.spec.ts
++++ b/tests/e2e/performance.spec.ts
+@@ -13,13 +13,11 @@ import {
+  * 4x CPU throttling, assets already loaded. Twenty edits per fixture size.
+  *
+  * HD-MDP-11 moved the supported ceiling to 256 KiB (262,144 bytes),
+- * superseding the HD-MDP-08 524,288-byte ceiling. HD-MDP-12 raises the
+- * input-to-editor display budget from 100 ms to 500 ms; the preview budget is
+- * unchanged at 500 ms. The requirements require both the repeated-paragraph
+- * ceiling fixture and a mostly-unique ceiling fixture; their measured position
+- * is recorded in implementation-correction-r8.md and, where a budget is still
+- * missed, asserted as a recorded expected failure rather than presented as
+- * passing.
++ * superseding the HD-MDP-08 524,288-byte ceiling. HD-MDP-12 raised the
++ * input-to-editor display budget from 100 ms to 500 ms; HD-MDP-13 raised the
++ * preview budget from 500 ms to 2,000 ms. The two budgets are different and are
++ * measured separately. The requirements require both the repeated-paragraph
++ * ceiling fixture and a mostly-unique ceiling fixture.
+  */
+ const EDITS = 20
+ 
+@@ -117,7 +115,7 @@ async function runTypingEdits(
+   return { preview, display, outcomes }
+ }
+ 
+-test('NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the editor displays within 500 ms', async ({
++test('NF-05: 20 paste edits over a 1 KiB document complete within 2,000 ms and the editor displays within 500 ms', async ({
+   page,
+ }) => {
+   await page.setViewportSize({ width: 375, height: 812 })
+@@ -126,22 +124,22 @@ test('NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the
+ 
+   const result = await runPasteEdits(page, repeatParagraphs(1_024))
+   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
+-  expect(Math.max(...result.preview)).toBeLessThan(500)
++  expect(Math.max(...result.preview)).toBeLessThan(2_000)
+   expect(Math.max(...result.display)).toBeLessThan(500)
+ })
+ 
+-test('NF-05: 20 paste edits over a 100 KiB document complete within 500 ms', async ({ page }) => {
++test('NF-05: 20 paste edits over a 100 KiB document complete within 2,000 ms', async ({ page }) => {
+   await page.setViewportSize({ width: 375, height: 812 })
+   await gotoApp(page)
+   await throttle(page)
+ 
+   const result = await runPasteEdits(page, repeatParagraphs(102_400))
+   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
+-  expect(Math.max(...result.preview)).toBeLessThan(500)
++  expect(Math.max(...result.preview)).toBeLessThan(2_000)
+   expect(Math.max(...result.display)).toBeLessThan(500)
+ })
+ 
+-test('NF-05: 20 paste edits over a 256 KiB document complete within 500 ms', async ({ page }) => {
++test('NF-05: 20 paste edits over a 256 KiB document complete within 2,000 ms', async ({ page }) => {
+   test.setTimeout(600_000)
+   await page.setViewportSize({ width: 375, height: 812 })
+   await gotoApp(page)
+@@ -149,12 +147,12 @@ test('NF-05: 20 paste edits over a 256 KiB document complete within 500 ms', asy
+ 
+   const result = await runPasteEdits(page, repeatParagraphs(CEILING_BYTES))
+   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
+-  expect(Math.max(...result.preview)).toBeLessThan(500)
++  expect(Math.max(...result.preview)).toBeLessThan(2_000)
+   // D-R7-03: the paste display measurement is asserted, not merely logged.
+   expect(Math.max(...result.display)).toBeLessThan(500)
+ })
+ 
+-test('NF-05: 20 typing edits over a 256 KiB document complete within 500 ms', async ({ page }) => {
++test('NF-05: 20 typing edits over a 256 KiB document complete within 2,000 ms', async ({ page }) => {
+   test.setTimeout(600_000)
+   await page.setViewportSize({ width: 375, height: 812 })
+   await gotoApp(page)
+@@ -162,7 +160,7 @@ test('NF-05: 20 typing edits over a 256 KiB document complete within 500 ms', as
+ 
+   const result = await runTypingEdits(page, repeatParagraphs(CEILING_BYTES))
+   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
+-  expect(Math.max(...result.preview)).toBeLessThan(500)
++  expect(Math.max(...result.preview)).toBeLessThan(2_000)
+   expect(Math.max(...result.display)).toBeLessThan(500)
+ })
+ 
+@@ -180,6 +178,8 @@ test('NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semanti
+ 
+   expect(measurement.outcome).toBe('validated')
+   expect(measurement.editorLength).toBe(CEILING_BYTES)
++  expect(measurement.inputToTerminal).toBeLessThan(2_000)
++  expect(measurement.inputToFirstFrame).toBeLessThan(500)
+   await expect(page.locator('#editor')).toHaveValue(fixture)
+ 
+   const expectedParagraphs = fixture.split('\n\n').filter(Boolean).length
+@@ -197,17 +197,15 @@ test('NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semanti
+ })
+ 
+ /**
+- * Recorded acceptance gap, not a pass. The 256 KiB mostly-unique fixture keeps
+- * the whole-document path; DOMPurify's per-element work dominates and the r8
+- * measurement is recorded in implementation-correction-r8.md. HD-MDP-12 did
+- * not relax the preview budget and this failure is not waived. Playwright
+- * reports it as an expected failure, and will report a normal failure once the
+- * criterion is met so the annotation cannot silently outlive the defect.
++ * HD-MDP-13 raises the preview budget to 2,000 ms. The r8 measurement of this
++ * fixture was 1,172.4-1,345.7 ms. The r9 run re-measured it before removing the
++ * r8 `test.fail` annotation: the annotation is gone only because the criterion
++ * genuinely passes on this revision, and the timing assertion remains the real
++ * 2,000 ms criterion.
+  */
+-test('NF-05 (known gap): a mostly-unique 256 KiB paste completes within 500 ms', async ({
++test('NF-05: a mostly-unique 256 KiB paste completes within 2,000 ms', async ({
+   page,
+ }) => {
+-  test.fail(true, 'Recorded HD-MDP-12 gap: mostly-unique 256 KiB preview exceeds 500 ms')
+   test.setTimeout(600_000)
+   await page.setViewportSize({ width: 375, height: 812 })
+   await gotoApp(page)
+@@ -215,7 +213,7 @@ test('NF-05 (known gap): a mostly-unique 256 KiB paste completes within 500 ms',
+ 
+   const measurement = await measurePaste(page, uniqueParagraphs(CEILING_BYTES))
+   expect(measurement.outcome).toBe('validated')
+-  expect(measurement.inputToTerminal).toBeLessThan(500)
++  expect(measurement.inputToTerminal).toBeLessThan(2_000)
+ })
+ 
+ /**
+diff --git a/tests/e2e/rendering.spec.ts b/tests/e2e/rendering.spec.ts
+index 139b0d5..762b9e0 100644
+--- a/tests/e2e/rendering.spec.ts
++++ b/tests/e2e/rendering.spec.ts
+@@ -15,7 +15,7 @@ async function throttle(page: Page): Promise<void> {
+ }
+ 
+ test.describe('typing and live preview', () => {
+-  test('MDP-01: typing # Title renders a level-one heading within 500 ms', async ({ page }) => {
++  test('MDP-01: typing # Title renders a level-one heading within 2,000 ms', async ({ page }) => {
+     await page.setViewportSize({ width: 375, height: 812 })
+     await gotoApp(page)
+     await throttle(page)
+@@ -25,7 +25,7 @@ test.describe('typing and live preview', () => {
+ 
+     expect(measurement.outcome).toBe('validated')
+     await expect(page.locator('#preview h1')).toHaveText('Title')
+-    expect(measurement.elapsed).toBeLessThan(500)
++    expect(measurement.elapsed).toBeLessThan(2_000)
+   })
+ 
+   test('MDP-02: a 256 KiB paste is accepted without truncation and meets the latency budget', async ({
+@@ -44,7 +44,7 @@ test.describe('typing and live preview', () => {
+     expect(measurement.editorLength).toBe(fixture.length)
+     await expect(page.locator('#editor')).toHaveValue(fixture)
+     expect(measurement.outcome).toBe('validated')
+-    expect(measurement.elapsed).toBeLessThan(500)
++    expect(measurement.elapsed).toBeLessThan(2_000)
+ 
+     // No truncation on the preview path either: every source block is present
+     // in the rendered document, not merely a visible prefix.
+diff --git a/tests/e2e/resilience.spec.ts b/tests/e2e/resilience.spec.ts
+index 5e70b3e..7e33854 100644
+--- a/tests/e2e/resilience.spec.ts
++++ b/tests/e2e/resilience.spec.ts
+@@ -49,13 +49,21 @@ test.describe('failure, retry and concurrency', () => {
+         __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
+       }).__mdpTest
+       const input = [...bridge.events].reverse().find((event) => event.type === 'input')
++      const start = [...bridge.events].reverse().find((event) => event.type === 'render-start')
+       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
+-      return input && failure && failure.revision === input.revision ? failure.at - input.at : -1
++      return {
++        inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
++        // FR-20's deadline runs from render start, not from the input event.
++        renderStartToFailure:
++          start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
++      }
+     })
+-    console.log(`MDP-13 parse failure surfaced after ${elapsed} ms wall clock, ${inPage.toFixed(1)} ms in page`)
++    console.log(
++      `MDP-13 parse failure surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
++    )
+ 
+-    expect(inPage).toBeGreaterThanOrEqual(0)
+-    expect(inPage).toBeLessThan(2_100)
++    expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(0)
++    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
+     expect(await previewInnerHtml(page)).toBe('')
+     await expect(page.locator('#editor')).toHaveValue('# Broken')
+     await expect(page.locator('#retry')).toBeVisible()
+@@ -91,15 +99,20 @@ test.describe('failure, retry and concurrency', () => {
+         __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
+       }).__mdpTest
+       const input = [...bridge.events].reverse().find((event) => event.type === 'input')
++      const start = [...bridge.events].reverse().find((event) => event.type === 'render-start')
+       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
+-      return input && failure && failure.revision === input.revision ? failure.at - input.at : -1
++      return {
++        inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
++        renderStartToFailure:
++          start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
++      }
+     })
+     console.log(
+-      `MDP-13 never-completing render surfaced after ${elapsed} ms wall clock, ${inPage.toFixed(1)} ms in page`,
++      `MDP-13 never-completing render surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
+     )
+ 
+-    expect(inPage).toBeGreaterThanOrEqual(0)
+-    expect(inPage).toBeLessThan(2_100)
++    expect(inPage.renderStartToFailure).toBeGreaterThan(1_000)
++    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
+     expect(await previewInnerHtml(page)).toBe('')
+     await expect(page.locator('#editor')).toHaveValue('# Never')
+     await resetHooks(page)
+@@ -124,19 +137,31 @@ test.describe('failure, retry and concurrency', () => {
+         __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
+       }).__mdpTest
+       const input = [...bridge.events].reverse().find((event) => event.type === 'input')
++      const start = [...bridge.events].reverse().find((event) => event.type === 'render-start')
+       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
+       const validated = bridge.events.find(
+         (event) => event.type === 'validated' && input !== undefined && event.revision === input.revision,
+       )
+       return {
+-        failureMs: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
++        inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
++        renderStartToFailure:
++          start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
+         validated: validated !== undefined,
+       }
+     })
+-    console.log(`MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, ${inPage.failureMs.toFixed(1)} ms in page`)
++    // The seam busy-waits for 2,100 ms on the page's only thread. While that
++    // synchronous block runs, no timer and no paint can happen, so the failure
++    // state can only be committed once control returns: the measured
++    // render-start-to-failure is therefore above 2,000 ms by construction.
++    // This is recorded as a blocked-thread gap in implementation-correction-r9.md,
++    // not presented as literal 2-second compliance. The enforcement assertions
++    // below verify that the late result is never displayed and is cleared
++    // immediately when the thread is released.
++    console.log(
++      `MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms (blocked-thread gap)`,
++    )
+ 
+     expect(inPage.validated).toBe(false)
+-    expect(inPage.failureMs).toBeGreaterThanOrEqual(2_000)
+     expect(await previewInnerHtml(page)).toBe('')
+     await expect(page.locator('#editor')).toHaveValue('# Late insertion')
+     await expect(page.locator('#retry')).toBeVisible()

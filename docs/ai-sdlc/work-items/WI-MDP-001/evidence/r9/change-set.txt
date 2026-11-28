@@ -1,0 +1,10 @@
+WI-MDP-001 r9 code/test/docs change set
+from 5d35b1af223cb4ab917be6f94ec5ddfd8c536677 to ae274c5e32c32ad8bbb70a36693d2798876f6553
+
+ README.md                     |  9 ++++++---
+ src/app.ts                    | 15 ++++++++++++--
+ tests/e2e/clipboard.spec.ts   |  4 ++--
+ tests/e2e/performance.spec.ts | 46 ++++++++++++++++++++----------------------
+ tests/e2e/rendering.spec.ts   |  6 +++---
+ tests/e2e/resilience.spec.ts  | 47 +++++++++++++++++++++++++++++++++----------
+ 6 files changed, 82 insertions(+), 45 deletions(-)

@@ -1,0 +1,12 @@
+src file identity: r8 manifest vs r9 manifest
+CHANGED src/app.ts
+UNCHANGED src/blocks.ts
+UNCHANGED src/file-loader.ts
+UNCHANGED src/hooks.ts
+UNCHANGED src/main.ts
+UNCHANGED src/messages.ts
+UNCHANGED src/parser.ts
+UNCHANGED src/preview-controller.ts
+UNCHANGED src/sanitize.ts
+UNCHANGED src/test-hooks.ts
+UNCHANGED src/validate.ts

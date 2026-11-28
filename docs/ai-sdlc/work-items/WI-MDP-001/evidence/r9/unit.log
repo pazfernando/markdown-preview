@@ -1,0 +1,14 @@
+
+> markdown-preview@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v5.1.2 /home/pazfernando/projects/markdown-preview
+
+
+ Test Files  6 passed (6)
+      Tests  113 passed (113)
+   Start at  20:38:27
+   Duration  3.67s (environment 55%, tests 41%, import 3%, transform 1%)
+
+unit exit=0

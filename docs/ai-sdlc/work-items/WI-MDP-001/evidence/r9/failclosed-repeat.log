@@ -1,0 +1,168 @@
+=== RUN 1 ===
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build
+[WebServer] > npm run typecheck && vite build
+[WebServer] 
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 typecheck
+[WebServer] > tsc --noEmit
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 33 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist/index.html                  2.65 kB │ gzip:  1.02 kB
+[WebServer] dist/assets/index-cAvYaL3f.js  141.22 kB │ gzip: 57.46 kB
+[WebServer] 
+[WebServer] ✓ built in 92ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build:test
+[WebServer] > VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] dist-test/assets/test-hooks-Bi6b9tgW.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] dist-test/assets/index-BXkpZCbh.js       143.25 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 96ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 preview:test
+[WebServer] > vite preview --outDir dist-test --port 4173 --strictPort
+[WebServer] 
+[WebServer]   ➜  Local:   http://localhost:4173/
+[WebServer]   ➜  Network: use --host to expose
+
+Running 9 tests using 1 worker
+
+  ✓  1 tests/e2e/resilience.spec.ts:16:3 › failure, retry and concurrency › MDP-13: a file-read failure preserves the document and the same file can be retried (211ms)
+MDP-13 parse failure surfaced after 16 ms wall clock, input-to-failure 8.8 ms, render-start-to-failure 0.3 ms
+  ✓  2 tests/e2e/resilience.spec.ts:35:3 › failure, retry and concurrency › MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers (189ms)
+MDP-13 never-completing render surfaced after 2297 ms wall clock, input-to-failure 1991.0 ms, render-start-to-failure 1990.4 ms
+  ✓  3 tests/e2e/resilience.spec.ts:76:3 › failure, retry and concurrency › MDP-13: a sanitiser failure and a render that never completes both fail closed (2.5s)
+MDP-13 slow insertion surfaced after 2120 ms wall clock, input-to-failure 2111.0 ms, render-start-to-failure 2103.6 ms (blocked-thread gap)
+  ✓  4 tests/e2e/resilience.spec.ts:121:3 › failure, retry and concurrency › MDP-13: an insertion that overruns the 2 second deadline fails closed instead of displaying (2.3s)
+  ✓  5 tests/e2e/resilience.spec.ts:174:3 › failure, retry and concurrency › MDP-14: a delayed older render cannot overwrite a newer result (318ms)
+  ✓  6 tests/e2e/resilience.spec.ts:200:3 › failure, retry and concurrency › MDP-14: editing and file selection are disabled while a read is pending (152ms)
+  ✓  7 tests/e2e/resilience.spec.ts:223:3 › privacy, reload and connectivity › MDP-17: no content-bearing request occurs and no persistent draft storage exists (233ms)
+  ✓  8 tests/e2e/resilience.spec.ts:265:3 › privacy, reload and connectivity › MDP-17: a canary filename never appears in a request while a read is failing and retried (131ms)
+  ✓  9 tests/e2e/resilience.spec.ts:289:3 › cancelled picker › MDP-11: a change event with no files is a no-op (real native dialog cancellation is not automatable headlessly) (339ms)
+
+  9 passed (8.9s)
+run 1 exit=0
+=== RUN 2 ===
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build
+[WebServer] > npm run typecheck && vite build
+[WebServer] 
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 typecheck
+[WebServer] > tsc --noEmit
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 33 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist/index.html                  2.65 kB │ gzip:  1.02 kB
+[WebServer] dist/assets/index-cAvYaL3f.js  141.22 kB │ gzip: 57.46 kB
+[WebServer] 
+[WebServer] ✓ built in 93ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build:test
+[WebServer] > VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] dist-test/assets/test-hooks-Bi6b9tgW.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] dist-test/assets/index-BXkpZCbh.js       143.25 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 118ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 preview:test
+[WebServer] > vite preview --outDir dist-test --port 4173 --strictPort
+[WebServer] 
+[WebServer]   ➜  Local:   http://localhost:4173/
+[WebServer]   ➜  Network: use --host to expose
+
+Running 9 tests using 1 worker
+
+  ✓  1 tests/e2e/resilience.spec.ts:16:3 › failure, retry and concurrency › MDP-13: a file-read failure preserves the document and the same file can be retried (217ms)
+MDP-13 parse failure surfaced after 42 ms wall clock, input-to-failure 11.8 ms, render-start-to-failure 0.3 ms
+  ✓  2 tests/e2e/resilience.spec.ts:35:3 › failure, retry and concurrency › MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers (189ms)
+MDP-13 never-completing render surfaced after 2298 ms wall clock, input-to-failure 1991.7 ms, render-start-to-failure 1990.4 ms
+  ✓  3 tests/e2e/resilience.spec.ts:76:3 › failure, retry and concurrency › MDP-13: a sanitiser failure and a render that never completes both fail closed (2.5s)
+MDP-13 slow insertion surfaced after 2122 ms wall clock, input-to-failure 2113.5 ms, render-start-to-failure 2103.6 ms (blocked-thread gap)
+  ✓  4 tests/e2e/resilience.spec.ts:121:3 › failure, retry and concurrency › MDP-13: an insertion that overruns the 2 second deadline fails closed instead of displaying (2.3s)
+  ✓  5 tests/e2e/resilience.spec.ts:174:3 › failure, retry and concurrency › MDP-14: a delayed older render cannot overwrite a newer result (356ms)
+  ✓  6 tests/e2e/resilience.spec.ts:200:3 › failure, retry and concurrency › MDP-14: editing and file selection are disabled while a read is pending (156ms)
+  ✓  7 tests/e2e/resilience.spec.ts:223:3 › privacy, reload and connectivity › MDP-17: no content-bearing request occurs and no persistent draft storage exists (242ms)
+  ✓  8 tests/e2e/resilience.spec.ts:265:3 › privacy, reload and connectivity › MDP-17: a canary filename never appears in a request while a read is failing and retried (132ms)
+  ✓  9 tests/e2e/resilience.spec.ts:289:3 › cancelled picker › MDP-11: a change event with no files is a no-op (real native dialog cancellation is not automatable headlessly) (341ms)
+
+  9 passed (8.9s)
+run 2 exit=0
+=== RUN 3 ===
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build
+[WebServer] > npm run typecheck && vite build
+[WebServer] 
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 typecheck
+[WebServer] > tsc --noEmit
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 33 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist/index.html                  2.65 kB │ gzip:  1.02 kB
+[WebServer] dist/assets/index-cAvYaL3f.js  141.22 kB │ gzip: 57.46 kB
+[WebServer] 
+[WebServer] ✓ built in 94ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build:test
+[WebServer] > VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] dist-test/assets/test-hooks-Bi6b9tgW.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] dist-test/assets/index-BXkpZCbh.js       143.25 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 108ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 preview:test
+[WebServer] > vite preview --outDir dist-test --port 4173 --strictPort
+[WebServer] 
+[WebServer]   ➜  Local:   http://localhost:4173/
+[WebServer]   ➜  Network: use --host to expose
+
+Running 9 tests using 1 worker
+
+  ✓  1 tests/e2e/resilience.spec.ts:16:3 › failure, retry and concurrency › MDP-13: a file-read failure preserves the document and the same file can be retried (214ms)
+MDP-13 parse failure surfaced after 15 ms wall clock, input-to-failure 8.9 ms, render-start-to-failure 0.4 ms
+  ✓  2 tests/e2e/resilience.spec.ts:35:3 › failure, retry and concurrency › MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers (188ms)
+MDP-13 never-completing render surfaced after 2296 ms wall clock, input-to-failure 1991.3 ms, render-start-to-failure 1990.4 ms
+  ✓  3 tests/e2e/resilience.spec.ts:76:3 › failure, retry and concurrency › MDP-13: a sanitiser failure and a render that never completes both fail closed (2.5s)
+MDP-13 slow insertion surfaced after 2123 ms wall clock, input-to-failure 2115.5 ms, render-start-to-failure 2104.0 ms (blocked-thread gap)
+  ✓  4 tests/e2e/resilience.spec.ts:121:3 › failure, retry and concurrency › MDP-13: an insertion that overruns the 2 second deadline fails closed instead of displaying (2.3s)
+  ✓  5 tests/e2e/resilience.spec.ts:174:3 › failure, retry and concurrency › MDP-14: a delayed older render cannot overwrite a newer result (372ms)
+  ✓  6 tests/e2e/resilience.spec.ts:200:3 › failure, retry and concurrency › MDP-14: editing and file selection are disabled while a read is pending (155ms)
+  ✓  7 tests/e2e/resilience.spec.ts:223:3 › privacy, reload and connectivity › MDP-17: no content-bearing request occurs and no persistent draft storage exists (226ms)
+  ✓  8 tests/e2e/resilience.spec.ts:265:3 › privacy, reload and connectivity › MDP-17: a canary filename never appears in a request while a read is failing and retried (129ms)
+  ✓  9 tests/e2e/resilience.spec.ts:289:3 › cancelled picker › MDP-11: a change event with no files is a no-op (real native dialog cancellation is not automatable headlessly) (343ms)
+
+  9 passed (8.9s)
+run 3 exit=0

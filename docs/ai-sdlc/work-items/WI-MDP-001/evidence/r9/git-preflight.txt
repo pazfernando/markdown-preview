@@ -1,0 +1,60 @@
+WI-MDP-001 r9 authoritative Git CLI preflight
+date: 2026-11-28T01:38:12Z
+realpath: /home/pazfernando/projects/markdown-preview
+toplevel: /home/pazfernando/projects/markdown-preview
+branch: feat/wi-mdp-001
+HEAD: ae274c5e32c32ad8bbb70a36693d2798876f6553
+base main: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+merge-base main HEAD: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+main-is-ancestor exit: 0
+remote:
+worktrees:
+/home/pazfernando/projects/markdown-preview  ae274c5 [feat/wi-mdp-001]
+ownership:
+pazfernando:pazfernando .
+pazfernando:pazfernando .git
+index lock present: no
+rebase/merge/cherry-pick in progress: 0
+dirty paths (count): 34
+--- porcelain ---
+ M docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+?? .bench-opt.mjs
+?? .openclaw/
+?? docs/ai-sdlc/work-items/WI-MDP-001/delivery-status-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r8.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/r9/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r5/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r6/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r8.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r8.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r4-sha256-ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r5-sha256-bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r6-sha256-7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r7-sha256-5beb48062dfa2b7c1fe7be118fd3ec442a11a070ad492ad16e39ccb589f245e2.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r4.md
+--- last 6 commits ---
+ae274c5 Align WI-MDP-001 preview tests to the HD-MDP-13 2,000 ms budget
+5d35b1a Record WI-MDP-001 implementation correction r8 evidence for the HD-MDP-12 500 ms editor-display budget
+c384d97 Align WI-MDP-001 editor-display tests to the HD-MDP-12 500 ms budget
+fedc432 Record WI-MDP-001 implementation correction r7 evidence for the HD-MDP-11 256 KiB ceiling
+06717a0 Reduce the supported document ceiling to 256 KiB per HD-MDP-11 for WI-MDP-001
+df2a92b Record the HD-MDP-10 redesign proposal preparation authorization for WI-MDP-001

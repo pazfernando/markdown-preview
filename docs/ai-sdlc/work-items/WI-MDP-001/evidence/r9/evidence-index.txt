@@ -1,0 +1,28 @@
+WI-MDP-001 r9 evidence index — implementation correction r9 (HD-MDP-13 preview 2,000 ms)
+Code revision: ae274c5e32c32ad8bbb70a36693d2798876f6553
+Branch feat/wi-mdp-001, base main 2b78c6f2d96534cdeaca564bbf269f8f6cc18def.
+All commands were run from the repository root by the implementation role. No remote, push, PR,
+login, publication or deployment occurred. These are developer evidence, not independent QA,
+Security or acceptance.
+
+environment.txt             host, OS, CPU, toolchain, Chromium, observed model, base/code revision
+git-preflight.txt           authoritative Git CLI preflight at dispatch and after the code commit
+typecheck.log               npm run typecheck (exit 0)
+unit.log                    npm run test:unit (6 files / 113 tests passed)
+build.log                   npm run build (exit 0)
+e2e.log                     full Playwright run (55 passed, list reporter)
+e2e.json                    machine-readable full run
+e2e-summary.txt             55 result entries; expected=55, passed=55, skipped=0, unexpected=0, flaky=0
+performance-repeat.log      focused performance + trusted clipboard repeat (8/8 passed)
+failclosed-repeat.log       resilience suite run three times (9/9 passed each)
+measurements-raw.txt        raw measurement lines extracted from e2e.log
+measurements.md             consolidated preview/display/fail-closed table and counts
+preservation.txt            hashes of sealed inputs and historical records read back unchanged
+source-test-manifest.txt    SHA-256 of the 36 bound source/test/config/doc files
+src-r8-vs-r9.txt            src/ identity comparison: only app.ts changed
+change-set.txt              diff stat from 5d35b1af to ae274c5
+change-set.patch            full diff of the six changed files
+dist-digests.txt            per-file SHA-256 of the production build
+artifact-set-lines.txt      sorted per-file digest lines
+artifact-set-digest.txt     SHA-256 over the sorted digest lines
+hashes.txt                  SHA-256 manifest of this directory (excluding itself) and the report

@@ -1,0 +1,17 @@
+NF-05 trusted paste 256 KiB: 1 input event(s), editor display 55.9 ms, preview 213.6 ms (validated)
+NF-05 paste 1024 chars: preview median 13.8 ms, max 53.9 ms; editor display median 5.0 ms; outcomes validated
+NF-05 paste 102400 chars: preview median 115.4 ms, max 182.7 ms; editor display median 73.2 ms; outcomes validated
+NF-05 paste 262144 chars: preview median 330.6 ms, max 468.5 ms; editor display median 203.3 ms; outcomes validated
+NF-05 typing 262144 chars: preview median 95.4 ms, max 169.2 ms; editor display median 111.0 ms; outcomes validated
+NF-05 mostly-unique 256 KiB: 2321 paragraphs, preview 1156.6 ms, editor display 1.8 ms
+  ✓  20 tests/e2e/performance.spec.ts:167:1 › NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semantics (1.4s)
+  ✓  21 tests/e2e/performance.spec.ts:206:1 › NF-05: a mostly-unique 256 KiB paste completes within 2,000 ms (1.3s)
+MDP-01 render: 15.7 ms (validated)
+MDP-02 render: 396.9 ms (validated), editor 262144 chars
+MDP-03 1024 bytes: 6.0 ms from read start to load complete
+MDP-03 102400 bytes: 9.4 ms from read start to load complete
+MDP-03 262144 bytes: 43.4 ms from read start to load complete
+MDP-13 parse failure surfaced after 13 ms wall clock, input-to-failure 8.4 ms, render-start-to-failure 0.3 ms
+  ✓  35 tests/e2e/resilience.spec.ts:35:3 › failure, retry and concurrency › MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers (163ms)
+MDP-13 never-completing render surfaced after 2295 ms wall clock, input-to-failure 1993.1 ms, render-start-to-failure 1990.5 ms
+MDP-13 slow insertion surfaced after 2114 ms wall clock, input-to-failure 2107.1 ms, render-start-to-failure 2104.9 ms (blocked-thread gap)

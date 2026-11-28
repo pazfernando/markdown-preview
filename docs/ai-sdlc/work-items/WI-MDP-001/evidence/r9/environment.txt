@@ -1,0 +1,17 @@
+WI-MDP-001 r9 environment
+date: 2026-11-28T01:38:24Z
+host: fernando-OC
+os: Linux Mint 22.3 kernel 7.0.0-43-generic x86_64
+cpu: AMD Ryzen 7 7730U with Radeon Graphics
+cpu threads: 16
+node: v24.22.2
+npm: 11.19.1
+typescript: 7.0.2
+vite: 8.4.0
+vitest: 5.1.2
+playwright: 1.65.1
+chromium: Google Chrome for Testing 159.0.8154.6 
+chromium build dir: chromium-1255, 375x812, clean page, 4x CPU throttling via CDP
+observed runtime model: nan/deepseek-v4-flash (configured default; no override)
+base: 2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+code commit: ae274c5e32c32ad8bbb70a36693d2798876f6553

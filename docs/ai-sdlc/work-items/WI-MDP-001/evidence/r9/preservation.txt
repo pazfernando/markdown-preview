@@ -1,0 +1,22 @@
+WI-MDP-001 r9 preservation readback
+date: 2026-11-28T01:40:22Z
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+3e3906979f7d53f96068151c6df6a51b600458b565ec66f66cda9fa98a821da0  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r8.md
+7c42d58d998dd599bc55eab1ac64bcbb1dc4724e948f371fb7d3ac0f7f627f60  docs/ai-sdlc/scope-2026-11-26.md
+340e59a2acb0ee8374116692e467a32f533db9fabf7406ff14be64c0a7814923  docs/ai-sdlc/GLOSSARY.md
+d6bb8963fc4ebaced407dc34be612e59073d17e4224e1de9c9197032e4d82580  docs/ai-sdlc/PRODUCT_CONSTRAINTS.md
+ec940cf9313a74e45887048da000fe1e65bcc6cd7b30fd3a1106f28bc3242ad1  docs/ai-sdlc/PROJECT.md
+39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
+7f8ac4631fe18527498658c4470a0e43d9fb2ef884bb641a9b1d6f522dc285ca  docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+b18e5578f0963cd6220a5a1e27e965dce6106a9e674d1267e28f7d10bd499f25  docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+5e040286c1e0009ec934c950854d07289a661085c202399a49035f3ec39dbbd4  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r8.md
+7c7818aed466e8aa0c70f53810bd2174ea5fce159773b779e2e3b9f1dad9f58f  docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r8.md
+00fbfa308dcb95445c1bacc90a0e16a903bf296df28c592ca430cd643714dcb7  docs/ai-sdlc/work-items/WI-MDP-001/redesign-proposal.md
+---
+expected: PRODUCT_CONTEXT b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d
+expected: requirements d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245
+expected: requirements-review-r8 3e3906979f7d53f96068151c6df6a51b600458b565ec66f66cda9fa98a821da0
+expected: ASSUMPTIONS-FOR-APPROVAL 751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7
+expected: scope 7c42d58d998dd599bc55eab1ac64bcbb1dc4724e948f371fb7d3ac0f7f627f60
