@@ -9,7 +9,7 @@ import { CEILING_BYTES, gotoApp, measureTrustedPaste, repeatParagraphs } from '.
  * Ctrl+V so the insertion itself is trusted; it is reported separately from the
  * synthetic-shape timings.
  */
-test('NF-05: a real trusted 256 KiB clipboard paste displays and previews within 500 ms', async ({
+test('NF-05: a real trusted 256 KiB clipboard paste displays within 500 ms and previews within 2,000 ms', async ({
   page,
 }) => {
   test.setTimeout(600_000)
@@ -30,7 +30,7 @@ test('NF-05: a real trusted 256 KiB clipboard paste displays and previews within
   expect(measurement.outcome).toBe('validated')
   expect(measurement.editorLength).toBe(CEILING_BYTES)
   expect(measurement.inputToFirstFrame).toBeLessThan(500)
-  expect(measurement.inputToTerminal).toBeLessThan(500)
+  expect(measurement.inputToTerminal).toBeLessThan(2_000)
 
   const expectedParagraphs = fixture.split('\n\n').filter(Boolean).length
   const renderedParagraphs = await page

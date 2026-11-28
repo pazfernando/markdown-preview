@@ -27,6 +27,17 @@ export interface AppElements {
 /** FR-20 / SEC-06: rendering must complete inside this budget. */
 export const RENDER_TIMEOUT_MS = 2_000
 
+/**
+ * Browsers do not run a timer exactly on its requested deadline: r9 measured
+ * the fail-closed commit 0.1-0.5 ms after a timer armed for 2,000 ms. The
+ * watchdog is therefore armed this many milliseconds before the deadline so
+ * the user-visible failure state is committed by the 2,000 ms boundary. The
+ * post-render deadline checks below still compare with the unmodified
+ * RENDER_TIMEOUT_MS, and a synchronous render blocks the timer entirely, so a
+ * render that completes inside the budget is never rejected early by this.
+ */
+const WATCHDOG_LEAD_MS = 10
+
 type View = 'source' | 'preview'
 
 export interface AppOptions {
@@ -53,7 +64,7 @@ function scheduleAfterPaint(callback: () => void): void {
  * That cost grows with the document and, at the mandated 4x CPU profile, is
  * already about 100 ms at 100 KiB and roughly 0.4-0.5 s at 512 KiB (measured
  * before HD-MDP-11 lowered the supported ceiling to 256 KiB). Up to this
- * length the deferred path still finishes the preview inside the 500 ms budget
+ * length the deferred path still finishes the preview inside the 2,000 ms budget
  * (measured 410 ms at 256 KiB, including the wait). Above it, waiting first
  * would consume the whole preview budget, so the render starts inside the
  * input task instead and the preview criterion is prioritised. That branch now
@@ -154,7 +165,7 @@ export class MarkdownPreviewApp {
         record.done = true
         this.failRender()
       }
-    }, RENDER_TIMEOUT_MS)
+    }, RENDER_TIMEOUT_MS - WATCHDOG_LEAD_MS)
 
     try {
       const fragment = renderToSanitizedFragment(text, this.hooks)

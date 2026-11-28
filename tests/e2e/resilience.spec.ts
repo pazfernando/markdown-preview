@@ -49,13 +49,21 @@ test.describe('failure, retry and concurrency', () => {
         __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
       }).__mdpTest
       const input = [...bridge.events].reverse().find((event) => event.type === 'input')
+      const start = [...bridge.events].reverse().find((event) => event.type === 'render-start')
       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
-      return input && failure && failure.revision === input.revision ? failure.at - input.at : -1
+      return {
+        inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
+        // FR-20's deadline runs from render start, not from the input event.
+        renderStartToFailure:
+          start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
+      }
     })
-    console.log(`MDP-13 parse failure surfaced after ${elapsed} ms wall clock, ${inPage.toFixed(1)} ms in page`)
+    console.log(
+      `MDP-13 parse failure surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
+    )
 
-    expect(inPage).toBeGreaterThanOrEqual(0)
-    expect(inPage).toBeLessThan(2_100)
+    expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(0)
+    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
     expect(await previewInnerHtml(page)).toBe('')
     await expect(page.locator('#editor')).toHaveValue('# Broken')
     await expect(page.locator('#retry')).toBeVisible()
@@ -91,15 +99,20 @@ test.describe('failure, retry and concurrency', () => {
         __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
       }).__mdpTest
       const input = [...bridge.events].reverse().find((event) => event.type === 'input')
+      const start = [...bridge.events].reverse().find((event) => event.type === 'render-start')
       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
-      return input && failure && failure.revision === input.revision ? failure.at - input.at : -1
+      return {
+        inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
+        renderStartToFailure:
+          start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
+      }
     })
     console.log(
-      `MDP-13 never-completing render surfaced after ${elapsed} ms wall clock, ${inPage.toFixed(1)} ms in page`,
+      `MDP-13 never-completing render surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
     )
 
-    expect(inPage).toBeGreaterThanOrEqual(0)
-    expect(inPage).toBeLessThan(2_100)
+    expect(inPage.renderStartToFailure).toBeGreaterThan(1_000)
+    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
     expect(await previewInnerHtml(page)).toBe('')
     await expect(page.locator('#editor')).toHaveValue('# Never')
     await resetHooks(page)
@@ -124,19 +137,31 @@ test.describe('failure, retry and concurrency', () => {
         __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
       }).__mdpTest
       const input = [...bridge.events].reverse().find((event) => event.type === 'input')
+      const start = [...bridge.events].reverse().find((event) => event.type === 'render-start')
       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
       const validated = bridge.events.find(
         (event) => event.type === 'validated' && input !== undefined && event.revision === input.revision,
       )
       return {
-        failureMs: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
+        inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
+        renderStartToFailure:
+          start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
         validated: validated !== undefined,
       }
     })
-    console.log(`MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, ${inPage.failureMs.toFixed(1)} ms in page`)
+    // The seam busy-waits for 2,100 ms on the page's only thread. While that
+    // synchronous block runs, no timer and no paint can happen, so the failure
+    // state can only be committed once control returns: the measured
+    // render-start-to-failure is therefore above 2,000 ms by construction.
+    // This is recorded as a blocked-thread gap in implementation-correction-r9.md,
+    // not presented as literal 2-second compliance. The enforcement assertions
+    // below verify that the late result is never displayed and is cleared
+    // immediately when the thread is released.
+    console.log(
+      `MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms (blocked-thread gap)`,
+    )
 
     expect(inPage.validated).toBe(false)
-    expect(inPage.failureMs).toBeGreaterThanOrEqual(2_000)
     expect(await previewInnerHtml(page)).toBe('')
     await expect(page.locator('#editor')).toHaveValue('# Late insertion')
     await expect(page.locator('#retry')).toBeVisible()
