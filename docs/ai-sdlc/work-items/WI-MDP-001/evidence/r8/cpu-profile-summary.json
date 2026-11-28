@@ -1,0 +1,100 @@
+{
+  "result": {
+    "elapsed": 1274.2999999523163,
+    "outcome": "validated",
+    "paragraphs": 2321
+  },
+  "sampledMs": 1388.9,
+  "top": [
+    {
+      "key": "(anonymous) @ index-bgGBnQy2.js:5",
+      "ms": 415.5,
+      "pct": 29.9
+    },
+    {
+      "key": "(program) @ :-1",
+      "ms": 315.1,
+      "pct": 22.7
+    },
+    {
+      "key": "L @ index-bgGBnQy2.js:6",
+      "ms": 45.2,
+      "pct": 3.3
+    },
+    {
+      "key": "Nt @ index-bgGBnQy2.js:6",
+      "ms": 38.5,
+      "pct": 2.8
+    },
+    {
+      "key": "parseFromString @ :-1",
+      "ms": 36.4,
+      "pct": 2.6
+    },
+    {
+      "key": "dr @ index-bgGBnQy2.js:5",
+      "ms": 31.7,
+      "pct": 2.3
+    },
+    {
+      "key": "(garbage collector) @ :-1",
+      "ms": 30.7,
+      "pct": 2.2
+    },
+    {
+      "key": "Q @ index-bgGBnQy2.js:7",
+      "ms": 30,
+      "pct": 2.2
+    },
+    {
+      "key": "Cr @ index-bgGBnQy2.js:5",
+      "ms": 29.5,
+      "pct": 2.1
+    },
+    {
+      "key": "cloneNode @ :-1",
+      "ms": 21.8,
+      "pct": 1.6
+    },
+    {
+      "key": "Dr @ index-bgGBnQy2.js:5",
+      "ms": 20.9,
+      "pct": 1.5
+    },
+    {
+      "key": "get nodeName @ :-1",
+      "ms": 20.1,
+      "pct": 1.4
+    },
+    {
+      "key": "gr @ index-bgGBnQy2.js:5",
+      "ms": 20.1,
+      "pct": 1.4
+    },
+    {
+      "key": "replaceChildren @ :-1",
+      "ms": 19.4,
+      "pct": 1.4
+    },
+    {
+      "key": "get attributes @ :-1",
+      "ms": 15.2,
+      "pct": 1.1
+    },
+    {
+      "key": "tokenize @ index-bgGBnQy2.js:18",
+      "ms": 14.1,
+      "pct": 1
+    },
+    {
+      "key": "k @ index-bgGBnQy2.js:5",
+      "ms": 12.8,
+      "pct": 0.9
+    },
+    {
+      "key": "wr @ index-bgGBnQy2.js:5",
+      "ms": 11.6,
+      "pct": 0.8
+    }
+  ]
+}

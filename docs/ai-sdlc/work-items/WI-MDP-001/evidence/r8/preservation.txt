@@ -1,0 +1,59 @@
+# r8 preservation and sealed-input hashes — 2026-11-27T19:21:14-05:00
+## sealed / reviewed inputs
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+7c42d58d998dd599bc55eab1ac64bcbb1dc4724e948f371fb7d3ac0f7f627f60  docs/ai-sdlc/scope-2026-11-26.md
+5beb48062dfa2b7c1fe7be118fd3ec442a11a070ad492ad16e39ccb589f245e2  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+3dbfc4994c984bb6e6b1d0bc0be7ddf25b9a809cb6bb2a4e9a883077b681ccba  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r7.md
+0986884c1685b775dac85e2c96b35d963f85cc6dd9c94ef9f61053edb3b2b036  docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ef6989ceea1137c09caf377b05a9997e8327349af036aaa92dabbf1978dd1a99  docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+a10b476618b8d7ac3376f7d5041fd480e98f436d8d8a08f09ca9a9db91f41cda  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r7.md
+7406df8882744d0439196792bf62073fe9834d85b17fe13db18dd082c18c8b98  docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r7.md
+00fbfa308dcb95445c1bacc90a0e16a903bf296df28c592ca430cd643714dcb7  docs/ai-sdlc/work-items/WI-MDP-001/redesign-proposal.md
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
+## src files unchanged vs r7 (selected)
+88d1d2b085909316f760ad1b602c806726f6a253491d491ca3151462bda7fb0d  src/app.ts
+c3814505d606a67fc12d7bbc0b70ce35adf7edae99c3d092f6afe126db7ad595  src/file-loader.ts
+e5c29cce1575b15d2bd8e2e66448b312b41bf88c3c21e4121558f1e28f7722a1  src/messages.ts
+efec7a58085035b9ebbf6435e9ffe5686e709bbb8678dfb49b8f7db7e0f0dcfb  src/preview-controller.ts
+75129b20f9fdfb08125f3121efc0e497a3a73b56d81c52ec91dc8676d3af1654  src/sanitize.ts
+## prior r8-external evidence dirs untouched (mtimes)
+2026-11-27 15:52:41.524770253 -0500 docs/ai-sdlc/work-items/WI-MDP-001/evidence/r7/hashes.txt
+2026-11-27 16:22:03.670323333 -0500 docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/hashes.txt
+2026-11-27 19:10:29.319606864 -0500 docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r7/hashes.txt
+## current git status snapshot
+## feat/wi-mdp-001
+ M README.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+ M tests/e2e/helpers.ts
+ M tests/e2e/performance.spec.ts
+?? .bench-opt.mjs
+?? .openclaw/
+?? .r8-clipboard-probe.mjs
+?? .r8-profile.mjs
+?? docs/ai-sdlc/work-items/WI-MDP-001/delivery-status-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r5/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r6/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r4-sha256-ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r5-sha256-bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r6-sha256-7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r4.md
+?? tests/e2e/clipboard.spec.ts
+## note
+requirements.md, requirements-review-r7.md, owner-decisions.md, WORK_ITEM.md and all prior reports/evidence were read only; this round wrote only README.md, tests/e2e/helpers.ts, tests/e2e/performance.spec.ts, new tests/e2e/clipboard.spec.ts, implementation-correction-r8.md and evidence/r8/.

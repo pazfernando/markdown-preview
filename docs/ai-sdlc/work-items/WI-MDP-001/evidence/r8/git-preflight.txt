@@ -1,0 +1,65 @@
+# r8 Git CLI preflight — 2026-11-27T19:20:27-05:00
+## realpath
+/home/pazfernando/projects/markdown-preview
+## toplevel
+/home/pazfernando/projects/markdown-preview
+## branch
+feat/wi-mdp-001
+## HEAD
+fedc4328ca97a521e5bf61983758469d8938bf51
+## main
+2b78c6f2d96534cdeaca564bbf269f8f6cc18def
+## merge-base ancestor main in HEAD (exit)
+exit=0
+## status porcelain v1 -b
+## feat/wi-mdp-001
+ M README.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ M docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+ M tests/e2e/helpers.ts
+ M tests/e2e/performance.spec.ts
+?? .bench-opt.mjs
+?? .openclaw/
+?? .r8-clipboard-probe.mjs
+?? .r8-profile.mjs
+?? docs/ai-sdlc/work-items/WI-MDP-001/delivery-status-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r4.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/r8/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r5/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r6/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/requirements-review-r7/
+?? docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r4/
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-change-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r5.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r6.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r7.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r4-sha256-ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r5-sha256-bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/revisions/requirements-r6-sha256-7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad.md
+?? docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r4.md
+?? tests/e2e/clipboard.spec.ts
+## remote -v
+## worktrees
+/home/pazfernando/projects/markdown-preview  fedc432 [feat/wi-mdp-001]
+## ownership
+pazfernando:pazfernando .
+pazfernando:pazfernando .git
+## locks
+none
+## in-progress operation markers
+none
+## staged (diff --cached --name-only)
+## recent log
+fedc432 Record WI-MDP-001 implementation correction r7 evidence for the HD-MDP-11 256 KiB ceiling
+06717a0 Reduce the supported document ceiling to 256 KiB per HD-MDP-11 for WI-MDP-001
+df2a92b Record the HD-MDP-10 redesign proposal preparation authorization for WI-MDP-001
+b95237c Add the r6 raw evidence logs excluded by the repository log ignore rule
+9a7194a Record WI-MDP-001 continuation r6 browser results and bound the ceiling fixture setup

@@ -1,0 +1,9 @@
+# r8 change set
+## tracked diff stat (README.md, tests)
+ README.md                     |  4 +++
+ tests/e2e/helpers.ts          | 76 +++++++++++++++++++++++++++++++++++++++++++
+ tests/e2e/performance.spec.ts | 46 +++++++++++++++-----------
+ 3 files changed, 107 insertions(+), 19 deletions(-)
+## untracked new test
+-rw-rw-r-- 1 pazfernando pazfernando 1849 Nov 27 19:16 tests/e2e/clipboard.spec.ts
+## src unchanged since HEAD

@@ -1,0 +1,80 @@
+WI-MDP-001 r8 — bounded bottleneck investigation
+=================================================
+Date: 2026-11-27. Profile: Chromium 159.0.8154.6, 375x812, 4x CPU throttle,
+application source unchanged from r7 (source-test-manifest.txt shows the same
+src hashes as evidence/r7).
+
+1. Mostly-unique 256 KiB preview (the known failure)
+-----------------------------------------------------
+Two independent runs, synthetic paste shape:
+  full suite      : 1,172.4 ms, outcome validated, 2,321 paragraphs
+  focused spec    : 1,345.7 ms, outcome validated, 2,321 paragraphs
+  CPU profile run : 1,274.3 ms, outcome validated, 2,321 paragraphs
+
+CPU profile of the 1,274 ms render (Profiler sampling interval 200 us,
+total sampled 1,388.9 ms), top self-time buckets:
+  415.5 ms  29.9%  anonymous function inside the bundled DOMPurify code
+  315.1 ms  22.7%  (program) / engine
+   45.2 ms   3.3%  bundled function L
+   38.5 ms   2.8%  bundled function Nt
+   36.4 ms   2.6%  parseFromString (HTML parsing)
+   31.7 ms   2.3%  bundled function dr
+   30.7 ms   2.2%  (garbage collector)
+   remainder        DOMPurify/bundle helpers, cloneNode, replaceChildren, etc.
+
+Reading: DOMPurify's per-node sanitisation walk dominates. HTML parsing is only
+2.6% of the sampled time. This matches the r6 512 KiB microbenchmark
+(parse 321.8 ms vs sanitise 519.5-582.7 ms over 18,409 elements) and scales down
+to the 256 KiB ceiling.
+
+2. Was any existing-architecture fix available?
+-----------------------------------------------
+No safe one within the authorized boundary. Options considered and rejected:
+  - Change DOMPurify configuration or replace it: prohibited (sanitisation and
+    security must not change; no new dependency).
+  - Token-to-DOM / incremental renderer: a material renderer architecture
+    change; HD-MDP-10/11 explicitly not authorized.
+  - Tighten or bypass the pre/post-insertion validator: prohibited (security).
+  - Relax the block-memoisation heuristic: mostly-unique blocks are distinct, and
+    the bounded 256-entry/16 KiB cache would thrash on 2,321 distinct blocks; the
+    r6 microbenchmark shows the per-block path is slower for unique content.
+Routine micro-optimisations (e.g. avoiding the block split on the whole-document
+path) are on the order of a few milliseconds and cannot close a ~2.5x gap.
+
+Decision: stop the redesign option and report the failure. The mostly-unique
+preview remains a real FR-03/NF-05 miss and is NOT waived by HD-MDP-12.
+
+3. Repeated-fixture path headroom
+---------------------------------
+256 KiB paste, 20 edits, preview max:
+  focused run: 424.3 ms
+  full suite : 384.3 ms
+256 KiB typing, 20 edits, preview max:
+  focused run: 121.9 ms
+  full suite : 140.9 ms
+Both pass 500 ms; the repeated-paste path has the thinnest margin (~15%).
+
+4. Real trusted clipboard paste vs synthetic setup
+--------------------------------------------------
+Real trusted paste = navigator.clipboard.writeText + Ctrl+V; the browser dispatches
+the insertion and one input event. Synthetic paste = editor.value assignment plus
+one dispatched input event (used by the 20-edit performance loop).
+
+Real trusted paste at 256 KiB, two runs:
+  input events 1, editor display 53.7 ms / 55.5 ms, preview 208.9 ms / 235.2 ms
+  (separate probe run: display 52.1 ms, preview 208.3 ms)
+Real trusted paste at 100 KiB: display 22.2 ms, preview 104.3 ms
+Real trusted paste at 1 KiB: display 4.6 ms, preview 43.9 ms
+
+This resolves D-R7-10: a real 256 KiB clipboard paste does complete in this
+environment. The r6 stall was specific to CDP Input.insertText / locator.fill()
+(one insertion expanded into thousands of input events), not to clipboard paste.
+
+5. Fail-closed literal timing (not changed)
+-------------------------------------------
+  never-completing render: 2,001.7 ms in page (2,296 ms wall clock)
+  injected slow insertion : 2,112.1 ms in page (2,119 ms wall clock)
+The watchdog fires on the 2,000 ms timer and the insertion re-check rejects the
+late result; the mechanism works. The literal in-page values still exceed
+2,000 ms, so literal "within 2 seconds" is not demonstrated. This gap is
+recorded, not waived, and no timing semantic was altered.

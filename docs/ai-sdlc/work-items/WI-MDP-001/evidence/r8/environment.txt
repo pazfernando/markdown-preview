@@ -1,0 +1,11 @@
+# r8 environment — 2026-11-27T19:20:27-05:00
+host=fernando-OC
+Linux fernando-OC 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+cpu=AMD Ryzen 7 7730U with Radeon Graphics
+node=v24.22.2
+npm=11.19.1
+typescript=Version 7.0.2
+vite=vite/8.4.0 linux-x64 node-v24.22.2
+vitest=vitest/5.1.2 linux-x64 node-v24.22.2
+playwright=Version 1.65.1
+chromium_executable=/home/pazfernando/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
