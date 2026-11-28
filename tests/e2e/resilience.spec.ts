@@ -32,7 +32,7 @@ test.describe('failure, retry and concurrency', () => {
     await expect(page.locator('#preview h2')).toHaveText('New')
   })
 
-  test('MDP-13: a parse failure shows FR-20 within 2 seconds and Retry recovers', async ({
+  test('MDP-13: a parse failure shows FR-20 within 5 seconds and Retry recovers', async ({
     page,
   }) => {
     await gotoApp(page)
@@ -41,7 +41,7 @@ test.describe('failure, retry and concurrency', () => {
     const startedAt = Date.now()
     await page.locator('#editor').fill('# Broken')
     await expect(page.locator('#error-message')).toHaveText('Preview unavailable. Your text is kept.', {
-      timeout: 2_500,
+      timeout: 5_500,
     })
     const elapsed = Date.now() - startedAt
     const inPage = await page.evaluate(() => {
@@ -53,7 +53,8 @@ test.describe('failure, retry and concurrency', () => {
       const failure = [...bridge.events].reverse().find((event) => event.type === 'render-error')
       return {
         inputToFailure: input && failure && failure.revision === input.revision ? failure.at - input.at : -1,
-        // FR-20's deadline runs from render start, not from the input event.
+        // FR-20's failure-state deadline runs from render start and is 5,000 ms
+        // (HD-MDP-16); it is a different clock from the 2,000 ms success budget.
         renderStartToFailure:
           start && failure && failure.revision === start.revision ? failure.at - start.at : -1,
       }
@@ -63,7 +64,7 @@ test.describe('failure, retry and concurrency', () => {
     )
 
     expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(0)
-    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
+    expect(inPage.renderStartToFailure).toBeLessThan(5_000)
     expect(await previewInnerHtml(page)).toBe('')
     await expect(page.locator('#editor')).toHaveValue('# Broken')
     await expect(page.locator('#retry')).toBeVisible()
@@ -91,7 +92,7 @@ test.describe('failure, retry and concurrency', () => {
     await page.locator('#editor').fill('# Never')
     const startedAt = Date.now()
     await expect(page.locator('#error-message')).toHaveText('Preview unavailable. Your text is kept.', {
-      timeout: 2_500,
+      timeout: 6_500,
     })
     const elapsed = Date.now() - startedAt
     const inPage = await page.evaluate(() => {
@@ -111,14 +112,162 @@ test.describe('failure, retry and concurrency', () => {
       `MDP-13 never-completing render surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
     )
 
-    expect(inPage.renderStartToFailure).toBeGreaterThan(1_000)
-    expect(inPage.renderStartToFailure).toBeLessThan(2_000)
+    // HD-MDP-16: the failure-state watchdog is armed at 4,990 ms, so a
+    // never-completing render commits its failure state shortly before 5,000 ms
+    // and must not be failed at the old 2,000 ms boundary.
+    expect(inPage.renderStartToFailure).toBeGreaterThan(4_000)
+    expect(inPage.renderStartToFailure).toBeLessThan(5_000)
     expect(await previewInnerHtml(page)).toBe('')
     await expect(page.locator('#editor')).toHaveValue('# Never')
     await resetHooks(page)
   })
 
-  test('MDP-13: an insertion that overruns the 2 second deadline fails closed instead of displaying', async ({
+  test('MDP-13: a render released at about 1,995 ms is accepted, not rejected early', async ({
+    page,
+  }) => {
+    await gotoApp(page)
+    const heldRevision = (await bridgeState(page)).revision + 1
+
+    // Arm the timer before the input so the release is scheduled from the
+    // observed render-start time, inside the 2,000 ms success budget but after
+    // the former 1,990 ms success-side watchdog would have fired.
+    await page.evaluate((revision) => {
+      const bridge = (window as unknown as {
+        __mdpTest: {
+          events: Array<{ type: string; revision: number; at: number }>
+          releaseRender(): void
+        }
+      }).__mdpTest
+      const poll = (): void => {
+        const start = [...bridge.events]
+          .reverse()
+          .find((event) => event.type === 'render-start' && event.revision === revision)
+        if (start === undefined) {
+          setTimeout(poll, 0)
+          return
+        }
+        const wait = Math.max(0, start.at + 1_993 - performance.now())
+        setTimeout(() => bridge.releaseRender(), wait)
+      }
+      poll()
+    }, heldRevision)
+
+    await setHooks(page, { holdRenderAtRevision: heldRevision })
+    await page.locator('#editor').fill('# Held release')
+    await page.waitForFunction(
+      (revision) =>
+        (window as unknown as { __mdpTest: { events: Array<{ type: string; revision: number }> } }).__mdpTest.events.some(
+          (event) =>
+            (event.type === 'validated' || event.type === 'render-error') && event.revision === revision,
+        ),
+      heldRevision,
+      { timeout: 5_000 },
+    )
+
+    const inPage = await page.evaluate((revision) => {
+      const bridge = (window as unknown as {
+        __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
+      }).__mdpTest
+      const start = bridge.events.find(
+        (event) => event.type === 'render-start' && event.revision === revision,
+      )
+      const validated = bridge.events.find(
+        (event) => event.type === 'validated' && event.revision === revision,
+      )
+      const failed = bridge.events.find(
+        (event) => event.type === 'render-error' && event.revision === revision,
+      )
+      return {
+        renderStartToValidated:
+          start && validated ? validated.at - start.at : -1,
+        validated: validated !== undefined,
+        failed: failed !== undefined,
+      }
+    }, heldRevision)
+    console.log(
+      `MDP-13 held render released near 1,995 ms: validated ${inPage.validated}, failed ${inPage.failed}, render-start-to-validated ${inPage.renderStartToValidated.toFixed(1)} ms`,
+    )
+
+    expect(inPage.validated).toBe(true)
+    expect(inPage.failed).toBe(false)
+    expect(inPage.renderStartToValidated).toBeGreaterThanOrEqual(1_990)
+    expect(inPage.renderStartToValidated).toBeLessThan(2_000)
+    await expect(page.locator('#error')).toBeHidden()
+    await expect(page.locator('#preview h1')).toHaveText('Held release')
+    await expect(page.locator('#editor')).toHaveValue('# Held release')
+    await resetHooks(page)
+  })
+
+  test('MDP-13: a render released after 2,000 ms is not accepted as a success but fails closed within 5 seconds', async ({
+    page,
+  }) => {
+    await gotoApp(page)
+    const heldRevision = (await bridgeState(page)).revision + 1
+
+    await page.evaluate((revision) => {
+      const bridge = (window as unknown as {
+        __mdpTest: {
+          events: Array<{ type: string; revision: number; at: number }>
+          releaseRender(): void
+        }
+      }).__mdpTest
+      const poll = (): void => {
+        const start = [...bridge.events]
+          .reverse()
+          .find((event) => event.type === 'render-start' && event.revision === revision)
+        if (start === undefined) {
+          setTimeout(poll, 0)
+          return
+        }
+        const wait = Math.max(0, start.at + 2_100 - performance.now())
+        setTimeout(() => bridge.releaseRender(), wait)
+      }
+      poll()
+    }, heldRevision)
+
+    await setHooks(page, { holdRenderAtRevision: heldRevision })
+    await page.locator('#editor').fill('# Late held release')
+    await expect(page.locator('#error-message')).toHaveText('Preview unavailable. Your text is kept.', {
+      timeout: 5_500,
+    })
+
+    const inPage = await page.evaluate((revision) => {
+      const bridge = (window as unknown as {
+        __mdpTest: { events: Array<{ type: string; revision: number; at: number }> }
+      }).__mdpTest
+      const start = bridge.events.find(
+        (event) => event.type === 'render-start' && event.revision === revision,
+      )
+      const validated = bridge.events.find(
+        (event) => event.type === 'validated' && event.revision === revision,
+      )
+      const failed = bridge.events.find(
+        (event) => event.type === 'render-error' && event.revision === revision,
+      )
+      return {
+        renderStartToFailure: start && failed ? failed.at - start.at : -1,
+        validated: validated !== undefined,
+      }
+    }, heldRevision)
+    console.log(
+      `MDP-13 held render released near 2,100 ms: validated ${inPage.validated}, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
+    )
+
+    // The 5,000 ms failure-state deadline does not authorise a success after
+    // 2,000 ms: the released late result must be cleared and failed instead.
+    expect(inPage.validated).toBe(false)
+    expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(2_000)
+    expect(inPage.renderStartToFailure).toBeLessThan(2_600)
+    expect(await previewInnerHtml(page)).toBe('')
+    await expect(page.locator('#editor')).toHaveValue('# Late held release')
+    await expect(page.locator('#retry')).toBeVisible()
+
+    await resetHooks(page)
+    await page.locator('#retry').click()
+    await expect(page.locator('#preview h1')).toHaveText('Late held release')
+  })
+
+  test('MDP-13: a synchronous insertion that overruns 2,000 ms is not displayed and fails closed within 5 seconds', async ({
     page,
   }) => {
     await gotoApp(page)
@@ -149,19 +298,18 @@ test.describe('failure, retry and concurrency', () => {
         validated: validated !== undefined,
       }
     })
-    // The seam busy-waits for 2,100 ms on the page's only thread. While that
-    // synchronous block runs, no timer and no paint can happen, so the failure
-    // state can only be committed once control returns: the measured
-    // render-start-to-failure is therefore above 2,000 ms by construction.
-    // This is recorded as a blocked-thread gap in implementation-correction-r9.md,
-    // not presented as literal 2-second compliance. The enforcement assertions
-    // below verify that the late result is never displayed and is cleared
-    // immediately when the thread is released.
+    // The seam busy-waits for 2,100 ms on the page's only thread, so the
+    // failure state can only be committed once control returns. HD-MDP-16 gives
+    // the failure state 5,000 ms on its own clock, so ~2,104 ms is inside the
+    // failure-state budget, while the 2,000 ms success deadline still rejects
+    // the late result: it is cleared, never displayed as a success.
     console.log(
-      `MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms (blocked-thread gap)`,
+      `MDP-13 slow insertion surfaced after ${elapsed} ms wall clock, input-to-failure ${inPage.inputToFailure.toFixed(1)} ms, render-start-to-failure ${inPage.renderStartToFailure.toFixed(1)} ms`,
     )
 
     expect(inPage.validated).toBe(false)
+    expect(inPage.renderStartToFailure).toBeGreaterThanOrEqual(2_000)
+    expect(inPage.renderStartToFailure).toBeLessThan(5_000)
     expect(await previewInnerHtml(page)).toBe('')
     await expect(page.locator('#editor')).toHaveValue('# Late insertion')
     await expect(page.locator('#retry')).toBeVisible()

@@ -30,12 +30,17 @@ preview server.
 - Editing and preview update without a submit action; the preview is debounced
   by one task turn and never commits an older result over a newer one.
 - Performance targets under the mandated profile (375 × 812, 4× CPU): preview
-  2,000 ms, input-to-editor display 500 ms, local file processing 1 s, and
-  fail-closed recovery 2 s. The two 2,000 ms budgets are independent: a
-  successful preview must meet the preview budget, and a failed or
-  never-completing render must fail closed on its own clock. A synchronous
-  insertion that blocks the page thread past the deadline can only surface
-  after the block; that blocked-thread gap is recorded, not waived.
+  2,000 ms (success), input-to-editor display 500 ms, local file processing
+  1 s, and a fail-closed failure state within 5 s (HD-MDP-16). The success and
+  failure budgets are separate clocks that are never substituted: a successful
+  preview must meet the 2,000 ms success deadline, and a failed or
+  never-completing render must surface the failure state within 5,000 ms from
+  render start. The longer failure budget is not a grace interval — a result
+  completing after 2,000 ms is cleared rather than displayed — and no
+  success-side watchdog fires inside the success budget, so a render released
+  at about 1,995 ms is accepted. A synchronous insertion that blocks the page
+  thread past 2,000 ms is rejected when control returns and its failure state
+  surfaces inside the 5,000 ms failure budget.
 - `.md` files are read locally with `File.arrayBuffer()`, decoded as strict
   UTF-8 (one leading BOM stripped), capped at 256 KiB inclusive (262,144
   bytes).

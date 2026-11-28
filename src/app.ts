@@ -24,17 +24,30 @@ export interface AppElements {
   viewPreview: HTMLButtonElement
 }
 
-/** FR-20 / SEC-06: rendering must complete inside this budget. */
-export const RENDER_TIMEOUT_MS = 2_000
+/**
+ * FR-03: a successful preview must match the latest edit inside this budget.
+ * This is the success criterion, measured from the last input event.
+ */
+export const PREVIEW_SUCCESS_DEADLINE_MS = 2_000
+
+/**
+ * FR-20 / SEC-06: rendering that fails or never completes must surface the
+ * failure state inside this budget, measured on its own render-start ->
+ * failure-state clock. HD-MDP-16 raised only this failure-state deadline from
+ * 2,000 ms to 5,000 ms; it is not a preview grace interval and does not
+ * permit a success after PREVIEW_SUCCESS_DEADLINE_MS.
+ */
+export const FAILURE_STATE_DEADLINE_MS = 5_000
 
 /**
  * Browsers do not run a timer exactly on its requested deadline: r9 measured
- * the fail-closed commit 0.1-0.5 ms after a timer armed for 2,000 ms. The
- * watchdog is therefore armed this many milliseconds before the deadline so
- * the user-visible failure state is committed by the 2,000 ms boundary. The
- * post-render deadline checks below still compare with the unmodified
- * RENDER_TIMEOUT_MS, and a synchronous render blocks the timer entirely, so a
- * render that completes inside the budget is never rejected early by this.
+ * the fail-closed commit 0.1-0.5 ms after a timer armed for its deadline. The
+ * failure-state watchdog is therefore armed this many milliseconds before
+ * FAILURE_STATE_DEADLINE_MS so the user-visible failure state is committed by
+ * that boundary. This lead applies only to the failure clock. The success
+ * deadline is re-checked after the render completes, so a render released
+ * anywhere inside PREVIEW_SUCCESS_DEADLINE_MS is accepted rather than being
+ * failed early by an early success-side timer.
  */
 const WATCHDOG_LEAD_MS = 10
 
@@ -165,12 +178,12 @@ export class MarkdownPreviewApp {
         record.done = true
         this.failRender()
       }
-    }, RENDER_TIMEOUT_MS - WATCHDOG_LEAD_MS)
+    }, FAILURE_STATE_DEADLINE_MS - WATCHDOG_LEAD_MS)
 
     try {
       const fragment = renderToSanitizedFragment(text, this.hooks)
-      if (performance.now() - startedAt > RENDER_TIMEOUT_MS) {
-        throw new Error('render exceeded the 2 second budget')
+      if (performance.now() - startedAt > PREVIEW_SUCCESS_DEADLINE_MS) {
+        throw new Error('render exceeded the 2 second preview budget')
       }
 
       // The "never completes" seam: the watchdog above converts this into
@@ -197,12 +210,13 @@ export class MarkdownPreviewApp {
       }
 
       // FR-20: the watchdog timer cannot fire while synchronous insertion and
-      // post-insertion validation run, so the deadline is re-checked here as
-      // well as before insertion. A render whose final stage completes outside
-      // the 2 second budget must not remain current; throwing routes to
-      // failRender(), which clears the subtree immediately.
-      if (performance.now() - startedAt > RENDER_TIMEOUT_MS) {
-        throw new Error('render exceeded the 2 second budget during insertion')
+      // post-insertion validation run, so the success deadline is re-checked
+      // here as well as before insertion. A render whose final stage completes
+      // outside the 2 second success budget must not remain current; throwing
+      // routes to failRender(), which clears the subtree immediately and
+      // surfaces the failure state inside the 5 second failure-state budget.
+      if (performance.now() - startedAt > PREVIEW_SUCCESS_DEADLINE_MS) {
+        throw new Error('render exceeded the 2 second preview budget during insertion')
       }
 
       record.done = true

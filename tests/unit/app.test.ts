@@ -195,14 +195,18 @@ describe('render failure and retry (FR-20, FR-04, SEC-06)', () => {
     expect(el.retryButton.hidden).toBe(false)
   })
 
-  it('fails closed to FR-20 when rendering never completes within 2 seconds', async () => {
+  it('fails closed to FR-20 when rendering never completes within 5 seconds', async () => {
     vi.useFakeTimers()
     try {
       const { el } = createApp({ hooks: { renderNeverCompletes: true } })
       type(el, '# Title')
       await vi.advanceTimersByTimeAsync(30)
       expect(el.errorBox.hidden).toBe(true)
+      // HD-MDP-16: the failure-state deadline is 5,000 ms. Two seconds in, the
+      // failure state must still be pending; only the success budget is 2 s.
       await vi.advanceTimersByTimeAsync(2_000)
+      expect(el.errorBox.hidden).toBe(true)
+      await vi.advanceTimersByTimeAsync(3_000)
       expect(el.errorBox.hidden).toBe(false)
       expect(el.errorMessage.textContent).toBe(MESSAGES.renderFailed)
       expect(el.preview.childNodes).toHaveLength(0)
@@ -212,9 +216,49 @@ describe('render failure and retry (FR-20, FR-04, SEC-06)', () => {
     }
   })
 
-  it('fails closed when final insertion completes after the 2 second deadline', async () => {
+  it('accepts a held render released at 1,995 ms instead of rejecting it early', async () => {
+    vi.useFakeTimers()
+    try {
+      const { app, el } = createApp()
+      app.hooks.holdRenderAtRevision = 1
+      type(el, '# Held')
+
+      await vi.advanceTimersByTimeAsync(30)
+      expect(app.events.some((event) => event.type === 'render-start')).toBe(true)
+
+      // Wait 1,995 ms from render start, inside the 2,000 ms success budget but
+      // past the former 1,990 ms success-side watchdog. No failure state may be
+      // committed while the success deadline has not elapsed.
+      const start = app.events.find(
+        (event) => event.type === 'render-start' && event.revision === 1,
+      )
+      expect(start).toBeDefined()
+      await vi.advanceTimersByTimeAsync(start!.at + 1_995 - performance.now())
+      expect(el.errorBox.hidden).toBe(true)
+      expect(app.events.some((event) => event.type === 'render-error')).toBe(false)
+
+      app.releaseRender()
+      await vi.advanceTimersByTimeAsync(0)
+
+      const validated = app.events.find(
+        (event) => event.type === 'validated' && event.revision === 1,
+      )
+      expect(validated).toBeDefined()
+      expect(validated!.at - start!.at).toBeGreaterThanOrEqual(1_995)
+      expect(validated!.at - start!.at).toBeLessThan(2_000)
+      expect(app.events.some((event) => event.type === 'render-error' && event.revision === 1)).toBe(false)
+      expect(el.errorBox.hidden).toBe(true)
+      expect(el.preview.querySelector('h1')?.textContent).toBe('Held')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('fails closed when final insertion completes after the 2 second success deadline', async () => {
     // The watchdog timer cannot fire while synchronous insertion blocks the
-    // event loop; the post-insertion deadline check must clear the result.
+    // event loop; the post-insertion success-deadline check must clear the
+    // result. HD-MDP-16 keeps the success deadline at 2 s while allowing the
+    // failure state up to 5 s to surface.
     const { el } = createApp({ hooks: { insertionDelayMs: 2_100 } })
     type(el, '# Late')
     await waitFor(() => el.errorBox.hidden === false, { timeout: 6_000 })
