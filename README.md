@@ -29,6 +29,10 @@ preview server.
 
 - Editing and preview update without a submit action; the preview is debounced
   by one task turn and never commits an older result over a newer one.
+- Performance targets under the mandated profile (375 × 812, 4× CPU): preview
+  and input-to-editor display both 500 ms, local file processing 1 s, and
+  fail-closed recovery 2 s. A mostly-unique 256 KiB document still exceeds the
+  500 ms preview budget; that limitation is recorded rather than waived.
 - `.md` files are read locally with `File.arrayBuffer()`, decoded as strict
   UTF-8 (one leading BOM stripped), capped at 256 KiB inclusive (262,144
   bytes).

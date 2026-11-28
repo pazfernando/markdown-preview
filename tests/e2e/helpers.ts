@@ -322,6 +322,82 @@ export async function measurePaste(page: Page, text: string): Promise<PasteMeasu
   }, text)
 }
 
+export interface TrustedPasteMeasurement {
+  inputToFirstFrame: number
+  inputToTerminal: number
+  outcome: string | null
+  editorLength: number
+  inputEvents: number
+}
+
+/**
+ * Performs a real, trusted clipboard paste: writes `text` to the browser
+ * clipboard, focuses the editor and presses Ctrl+V. This is distinct from
+ * measurePaste(), which assigns editor.value and dispatches a synthetic input
+ * event; both the insertion and the timing here come from the browser's own
+ * paste handling.
+ */
+export async function measureTrustedPaste(
+  page: Page,
+  text: string,
+): Promise<TrustedPasteMeasurement> {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.evaluate(async (value) => navigator.clipboard.writeText(value), text)
+  await page.locator('#editor').focus()
+
+  await page.evaluate(() => {
+    const w = window as unknown as WindowWithProbe
+    const editor = document.getElementById('editor') as HTMLTextAreaElement
+    editor.setSelectionRange(editor.value.length, editor.value.length)
+    w.__mdpTest.events.length = 0
+    w.__mdpProbe = { inputAt: null, firstFrameAt: null }
+    const listener = (): void => {
+      if (w.__mdpProbe.inputAt !== null) return
+      w.__mdpProbe.inputAt = performance.now()
+      requestAnimationFrame(() => {
+        w.__mdpProbe.firstFrameAt = performance.now()
+      })
+      editor.removeEventListener('input', listener, true)
+    }
+    editor.addEventListener('input', listener, true)
+  })
+
+  await page.keyboard.press('Control+V')
+  await page.waitForFunction(
+    (length) => (document.getElementById('editor') as HTMLTextAreaElement).value.length === length,
+    text.length,
+    { timeout: 120_000 },
+  )
+
+  return page.evaluate(async () => {
+    const w = window as unknown as WindowWithProbe
+    const editor = document.getElementById('editor') as HTMLTextAreaElement
+    const startedAt = performance.now()
+    let terminal = [...w.__mdpTest.events]
+      .reverse()
+      .find((event) => event.type === 'validated' || event.type === 'render-error')
+    while (terminal === undefined && performance.now() - startedAt < 30_000) {
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      terminal = [...w.__mdpTest.events]
+        .reverse()
+        .find((event) => event.type === 'validated' || event.type === 'render-error')
+    }
+    return {
+      inputToFirstFrame:
+        w.__mdpProbe.inputAt !== null && w.__mdpProbe.firstFrameAt !== null
+          ? w.__mdpProbe.firstFrameAt - w.__mdpProbe.inputAt
+          : -1,
+      inputToTerminal:
+        w.__mdpProbe.inputAt !== null && terminal !== undefined
+          ? terminal.at - w.__mdpProbe.inputAt
+          : -1,
+      outcome: terminal?.type ?? null,
+      editorLength: editor.value.length,
+      inputEvents: w.__mdpTest.events.filter((event) => event.type === 'input').length,
+    }
+  })
+}
+
 /** Types one character at the end of the editor using the real keyboard and
  * returns the input-event-to-paint and input-event-to-preview timings. */
 export async function typeOneCharacter(page: Page): Promise<{

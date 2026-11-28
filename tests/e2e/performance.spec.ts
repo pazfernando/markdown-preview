@@ -13,11 +13,13 @@ import {
  * 4x CPU throttling, assets already loaded. Twenty edits per fixture size.
  *
  * HD-MDP-11 moved the supported ceiling to 256 KiB (262,144 bytes),
- * superseding the HD-MDP-08 524,288-byte ceiling. The requirements require both
- * the repeated-paragraph ceiling fixture and a mostly-unique ceiling fixture;
- * their measured position is recorded in implementation-correction-r7.md and,
- * where a budget is still missed, asserted as a recorded expected failure
- * rather than presented as passing.
+ * superseding the HD-MDP-08 524,288-byte ceiling. HD-MDP-12 raises the
+ * input-to-editor display budget from 100 ms to 500 ms; the preview budget is
+ * unchanged at 500 ms. The requirements require both the repeated-paragraph
+ * ceiling fixture and a mostly-unique ceiling fixture; their measured position
+ * is recorded in implementation-correction-r8.md and, where a budget is still
+ * missed, asserted as a recorded expected failure rather than presented as
+ * passing.
  */
 const EDITS = 20
 
@@ -115,7 +117,7 @@ async function runTypingEdits(
   return { preview, display, outcomes }
 }
 
-test('NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the editor displays within 100 ms', async ({
+test('NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the editor displays within 500 ms', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
@@ -125,7 +127,7 @@ test('NF-05: 20 paste edits over a 1 KiB document complete within 500 ms and the
   const result = await runPasteEdits(page, repeatParagraphs(1_024))
   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
   expect(Math.max(...result.preview)).toBeLessThan(500)
-  expect(Math.max(...result.display)).toBeLessThan(100)
+  expect(Math.max(...result.display)).toBeLessThan(500)
 })
 
 test('NF-05: 20 paste edits over a 100 KiB document complete within 500 ms', async ({ page }) => {
@@ -136,6 +138,7 @@ test('NF-05: 20 paste edits over a 100 KiB document complete within 500 ms', asy
   const result = await runPasteEdits(page, repeatParagraphs(102_400))
   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
   expect(Math.max(...result.preview)).toBeLessThan(500)
+  expect(Math.max(...result.display)).toBeLessThan(500)
 })
 
 test('NF-05: 20 paste edits over a 256 KiB document complete within 500 ms', async ({ page }) => {
@@ -147,6 +150,8 @@ test('NF-05: 20 paste edits over a 256 KiB document complete within 500 ms', asy
   const result = await runPasteEdits(page, repeatParagraphs(CEILING_BYTES))
   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
   expect(Math.max(...result.preview)).toBeLessThan(500)
+  // D-R7-03: the paste display measurement is asserted, not merely logged.
+  expect(Math.max(...result.display)).toBeLessThan(500)
 })
 
 test('NF-05: 20 typing edits over a 256 KiB document complete within 500 ms', async ({ page }) => {
@@ -158,6 +163,7 @@ test('NF-05: 20 typing edits over a 256 KiB document complete within 500 ms', as
   const result = await runTypingEdits(page, repeatParagraphs(CEILING_BYTES))
   expect(result.outcomes.every((outcome) => outcome === 'validated')).toBe(true)
   expect(Math.max(...result.preview)).toBeLessThan(500)
+  expect(Math.max(...result.display)).toBeLessThan(500)
 })
 
 test('NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semantics', async ({
@@ -191,17 +197,17 @@ test('NF-05: a mostly-unique 256 KiB paste keeps every paragraph and its semanti
 })
 
 /**
- * Recorded acceptance gap, not a pass. At 512 KiB this fixture measured far
- * above 500 ms because DOMPurify's per-element work dominates; HD-MDP-11 lowers
- * the ceiling to 256 KiB and the r7 measurement is recorded in
- * implementation-correction-r7.md. Playwright reports this as an expected
- * failure, and will report a normal failure once the criterion is met so the
- * annotation cannot silently outlive the defect.
+ * Recorded acceptance gap, not a pass. The 256 KiB mostly-unique fixture keeps
+ * the whole-document path; DOMPurify's per-element work dominates and the r8
+ * measurement is recorded in implementation-correction-r8.md. HD-MDP-12 did
+ * not relax the preview budget and this failure is not waived. Playwright
+ * reports it as an expected failure, and will report a normal failure once the
+ * criterion is met so the annotation cannot silently outlive the defect.
  */
 test('NF-05 (known gap): a mostly-unique 256 KiB paste completes within 500 ms', async ({
   page,
 }) => {
-  test.fail(true, 'Recorded HD-MDP-11 gap: mostly-unique 256 KiB preview exceeds 500 ms')
+  test.fail(true, 'Recorded HD-MDP-12 gap: mostly-unique 256 KiB preview exceeds 500 ms')
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
@@ -213,11 +219,13 @@ test('NF-05 (known gap): a mostly-unique 256 KiB paste completes within 500 ms',
 })
 
 /**
- * Recorded acceptance gap for the input-display budget at the ceiling. The
- * native textarea relayout alone costs 380-536 ms under the mandated profile.
+ * HD-MDP-12 raises the editor-display budget to 500 ms. The measured native
+ * textarea relayout plus application work is below that budget, so this test
+ * asserts the real criterion instead of preserving the old expected-failure
+ * annotation. It remains a single focused sample; the 20-edit typing test above
+ * measures the same path twenty times.
  */
-test('NF-05 (known gap): typing at the 256 KiB ceiling displays within 100 ms', async ({ page }) => {
-  test.fail(true, 'Recorded HD-MDP-11 gap: native textarea relayout exceeds 100 ms at 256 KiB')
+test('NF-05: typing at the 256 KiB ceiling displays within 500 ms', async ({ page }) => {
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 812 })
   await gotoApp(page)
@@ -248,5 +256,5 @@ test('NF-05 (known gap): typing at the 256 KiB ceiling displays within 100 ms', 
     CEILING_BYTES,
   )
   const measurement = await typeOneCharacter(page)
-  expect(measurement.inputToFirstFrame).toBeLessThan(100)
+  expect(measurement.inputToFirstFrame).toBeLessThan(500)
 })
