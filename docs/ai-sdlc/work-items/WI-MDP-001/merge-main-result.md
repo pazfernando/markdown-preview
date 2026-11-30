@@ -92,3 +92,10 @@ This record, the `HD-MDP-20` checkpoint in `WORK_ITEM.md`, and the `PROJECT.md` 
 - These premerge checks are developer-executed reproduction, not renewed independent QA/Security. They do not change the r10 PASS bindings, which remain bound to `a99e19b` under requirements r9.
 - The product remains **not deployed** and is not an online or hosted service. No release or production artifact was produced by this merge.
 - The merge changes repository state only; it does not constitute human acceptance of new bytes (there are no new application bytes).
+
+## Post-record read-back (appended)
+
+- Documentation commit `8148faaca5a4848f50abba661bba732853e2c338` (this record, `WORK_ITEM.md` HD-MDP-20, `PROJECT.md` execution facts) was pushed non-force: `b3a9313..8148faa  main -> main`.
+- `git ls-remote origin refs/heads/main` returned `8148faaca5a4848f50abba661bba732853e2c338`, equal to local `main`/`HEAD`.
+- Ancestry re-checked after that push: both `4c0c8c2f876fddd02e26713d2a3d12c1041f66a1` (feature tip) and `bf17cd0226a0373b38d8c076a1fdee27938f0e8f` (original remote main) remain ancestors of `main`.
+- This closing paragraph is carried by the final documentation commit pushed immediately after this read-back; its own non-force push was verified the same way (`git ls-remote` equal to local `HEAD`), and the literal final SHA is stated in the execution report.
