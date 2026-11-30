@@ -306,3 +306,21 @@ Verified execution for this run:
 - Procedure for this correction: commit only these two documentation files (`PROJECT.md` and this `WORK_ITEM.md`), then non-force `git push origin feat/wi-mdp-001`, then re-verify with `git ls-remote`. The verified result — correction commit ID, remote SHA and final read-back — is recorded in `publication-result.md`, written after that verification.
 
 No application code, test, dependency, configuration or build artifact changed in this correction, and no test suite was re-run. The product remains not deployed and is not an online or hosted service. Historical sealed reviews, reports, evidence and hashes are preserved unchanged.
+
+## HD-MDP-20 — local merge into `main` and non-force `main` push (2026-11-30)
+
+Human Product Lead literal instruction: **“haz merge local y empuja el main”**. This is an explicit human exception to the default reviewed-PR flow in `PROJECT_EXECUTION.md` §“Repository and delivery strategy”. Authorized: integrate `feat/wi-mdp-001` into local `main`, preserve the independent remote `main`/`LICENSE` history, and push `main` once, non-force. Not authorized and not performed: pull request, branch-protection or visibility change, bypass of a rejected push, force/reset/rebase/history deletion, tag, release, deployment, hosting or authentication change. No application, dependency or requirement change was made.
+
+Verified facts for this action:
+
+- Route: OpenCode ACP, configured default model, no `model` override, no delegation; `git`/`gh` CLI only. Observed model `nan/deepseek-v4-flash`.
+- Preflight: realpath/top-level `/home/pazfernando/projects/markdown-preview`; ownership `pazfernando:pazfernando`; single worktree; no index/ref lock; no merge/rebase/cherry-pick in progress; no concurrent writer. Branch `feat/wi-mdp-001` at `4c0c8c2f876fddd02e26713d2a3d12c1041f66a1`, local `main` `2b78c6f2d96534cdeaca564bbf269f8f6cc18def`. Dirty tree limited to the excluded untracked `.openclaw/`, `.bench-opt.mjs` and `sec-files.txt`; none staged.
+- Remote state fetched: `origin/main` `bf17cd0226a0373b38d8c076a1fdee27938f0e8f` (single “Initial commit”, `LICENSE` only) and `origin/feat/wi-mdp-001` `4c0c8c2`. `git merge-base main origin/main` had no common ancestor; the license is MIT © 2026 Fernando Paz, the same owner, so no license ambiguity existed.
+- Integration: `git merge --ff-only feat/wi-mdp-001` advanced `main` to `4c0c8c2`; `git merge --allow-unrelated-histories --no-edit origin/main` produced merge commit **`b3a93138dbccf7fb11b10d020031b7720e28ee41`** with parents `4c0c8c2` and `bf17cd0`. One file added (`LICENSE`), no conflicts, neither history rewritten.
+- Checked on the combined tree at `b3a9313`: typecheck clean; `npm run test:unit` **114/114** (6 files); `npm run build` + `build:test` succeeded; `npm run test:e2e` **57/57 passed** (46.1 s, Playwright Chromium). Developer reproduction only, not renewed independent QA/Security.
+- Preserved unchanged on the merged tree: requirements r9 `9f187b09f9d2f6324f717a02a07811b8728d29a984c27ae190ceb28919ab0b2e`, accepted source `a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc`, QA r10 `fd376da60c93f2d6716804c30808bd2a87857e2c54a51a13b4c79f2c83cb661b`, Security r10 `4e187f0848e8172caec41fef8eb9061e8829a9fcdb9b53f774ad4d86a591b498`. `LICENSE` SHA-256 `ff1f47656762d03626b86046e0e298516ac3b257ae83813eefa85eb9fc27912c`, identical to the remote blob.
+- Push: non-force `git push origin main` fast-forwarded `bf17cd0..b3a9313`; `git ls-remote origin refs/heads/main` returned `b3a93138dbccf7fb11b10d020031b7720e28ee41`, equal to local `main`/`HEAD`. Both `4c0c8c2` (feature tip) and `bf17cd0` (original remote main) are ancestors of `b3a9313`. Default branch, visibility, protections, PR, tags and releases unchanged.
+- File delta versus old local `main` `2b78c6f`: 493 files changed, 61,804 insertions, 45 deletions; versus the feature tip only `LICENSE` is added.
+- Artifact: `docs/ai-sdlc/work-items/WI-MDP-001/merge-main-result.md` (this checkpoint’s companion record, including the post-push read-back section).
+
+No new application bytes, dependencies or requirements were introduced, so the r10 PASS bindings stand against `a99e19b` under requirements r9; this merge does not renew or extend them. The product remains NOT DEPLOYED; no release, tag, hosting or production action was performed.
