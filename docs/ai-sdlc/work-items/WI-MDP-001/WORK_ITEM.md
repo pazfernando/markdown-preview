@@ -282,3 +282,27 @@ Verified pre-conditions for this action:
 - Preserved unchanged: requirements r9 `9f187b09f9d2f6324f717a02a07811b8728d29a984c27ae190ceb28919ab0b2e`, accepted source `a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc`, implementation evidence `addae4bf778e45613196e23c05ae6bbed7069f1a`, QA r10 `fd376da60c93f2d6716804c30808bd2a87857e2c54a51a13b4c79f2c83cb661b` (manifest 27/27), Security r10 `4e187f0848e8172caec41fef8eb9061e8829a9fcdb9b53f774ad4d86a591b498` (manifest 11/11).
 
 Observed model for this step: `nan/deepseek-v4-flash` (configured default, no override). Remote-verification result is appended below once the push is executed and read back.
+
+## HD-MDP-19 — public visibility authorized; HD-MDP-18 execution facts corrected (2026-11-30)
+
+Human Product Lead explicit answer to the pending disclosure question: “no va a ser privado, continua con el push”. Authorized: **PUBLIC** publication of this repository's committed governance, QA and Security evidence at `https://github.com/pazfernando/markdown-preview` only, branch `feat/wi-mdp-001` only. No private-visibility requirement remains, and private visibility must not be requested again for this scope.
+
+The HD-MDP-18 section above is retained as the historical record and is not rewritten. Its repository-status statements are corrected here because they did not match the observed provider state:
+
+- Repository existence: the repository **already existed** before this run, created `2026-11-30T22:23:19Z` by the owner with visibility **PUBLIC**. The HD-MDP-18 claims that it was absent before the action and was created private by this run are false.
+- Prior push: **no push had occurred** before this run. `feat/wi-mdp-001` did not exist remotely and the local repository had no remotes configured. The `PROJECT.md` text committed at `df98e1da` claiming a successful push and a default-branch change to `feat/wi-mdp-001` was unverified and false.
+- Default branch: `main` before, during and after this run. It was not changed.
+- Remote `main`: `bf17cd0226a0373b38d8c076a1fdee27938f0e8f` (`Initial commit`, `LICENSE` only), independent of local history and **not merged, rebased onto or modified**. Its presence was not treated as a blocker for publishing a new feature branch.
+- No repository was created, deleted or had its visibility changed by this run.
+
+Verified execution for this run:
+
+- Preflight via Git CLI: realpath/top-level `/home/pazfernando/projects/markdown-preview`, branch `feat/wi-mdp-001`, HEAD `df98e1dae533718dda7af0b31d004897fa592a8c`, base `main` `2b78c6f2d96534cdeaca564bbf269f8f6cc18def`, ownership `pazfernando:pazfernando`, single worktree, no index/ref lock, no merge/rebase/cherry-pick in progress, no concurrent Git writer observed. Working tree clean except the intentionally excluded untracked `.openclaw/`, `.bench-opt.mjs` and `sec-files.txt`.
+- Provider identity: `gh` 2.68.0 authenticated as `pazfernando` (active, keyring, HTTPS); repository `pazfernando/markdown-preview` verified, visibility `PUBLIC`, viewer permission `ADMIN`. No login, credential read, copy or print, and no visibility change.
+- Secret review before public push: pattern scan of the pushed tree for provider tokens, private keys, URL-embedded credentials, bearer/authorization headers and credential assignments found no match; `evidence/security-r10/sec-files.txt` is a SHA-256 manifest.
+- `origin` added once as credential-free `https://github.com/pazfernando/markdown-preview.git`; no unexpected existing destination existed or was overwritten.
+- Non-force `git push -u origin feat/wi-mdp-001` published `df98e1da`; `git ls-remote origin refs/heads/feat/wi-mdp-001` returned exactly `df98e1dae533718dda7af0b31d004897fa592a8c`, equal to local `HEAD`, with upstream `origin/feat/wi-mdp-001` set.
+- Remote state after that push: branches `main` and `feat/wi-mdp-001` only; `main` still `bf17cd02…`; default branch still `main`; no PR, merge, tag, release, visibility change, hosting or deployment.
+- Procedure for this correction: commit only these two documentation files (`PROJECT.md` and this `WORK_ITEM.md`), then non-force `git push origin feat/wi-mdp-001`, then re-verify with `git ls-remote`. The verified result — correction commit ID, remote SHA and final read-back — is recorded in `publication-result.md`, written after that verification.
+
+No application code, test, dependency, configuration or build artifact changed in this correction, and no test suite was re-run. The product remains not deployed and is not an online or hosted service. Historical sealed reviews, reports, evidence and hashes are preserved unchanged.
