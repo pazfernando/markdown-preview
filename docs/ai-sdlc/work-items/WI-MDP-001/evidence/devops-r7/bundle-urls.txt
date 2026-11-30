@@ -1,0 +1,12 @@
+# bundle external-reference characterization
+## distinct http(s) strings in bundle:
+http://$
+http://www.w3.org/1998/Math/MathML
+http://www.w3.org/1999/xhtml
+http://www.w3.org/2000/svg
+
+## count:
+7
+
+## 'example.org' (fixture links) present in bundle?
+0

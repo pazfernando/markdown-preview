@@ -1,0 +1,2 @@
+0aed1c4e1fe9314ac9041df30fe22398643c97049a485eafa6b68e57b02fb174  tests/security-review-r4/security-r4-hostile.test.ts
+8a2d21e6d2edc81d123d68c258dfab996a68e35570f030f275a7044684484b5e  vitest.security-r4.config.ts

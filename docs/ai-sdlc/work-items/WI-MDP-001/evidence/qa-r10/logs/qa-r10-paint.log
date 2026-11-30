@@ -1,0 +1,44 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 100ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5232/
+
+Running 5 tests using 1 worker
+
+[QA9] validation 0: inputToPaint=4.1 ms inputToFrame2=20.4 ms valid=true
+[QA9] validation 1: inputToPaint=6.3 ms inputToFrame2=22.5 ms valid=true
+[QA9] validation 2: inputToPaint=12.1 ms inputToFrame2=28.4 ms valid=true
+[QA9] validation summary: min/med/max 4.1/6.3/12.1 ms
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-paint.spec.ts:146:1 › instrument validation: IO notification lands inside the first rendering frame after a small paste (293ms)
+[QA9] pending corroboration: pendingDelta=0.8 ms valid=true
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-paint.spec.ts:169:1 › instrument corroboration: the app-driven pending indicator lands in the same rendering window (164ms)
+[QA9] paint repeated 0: inputToPaint=261.3 ms frame2Ref=398.4 ms
+[QA9] paint repeated 1: inputToPaint=243.2 ms frame2Ref=385.6 ms
+[QA9] paint repeated 2: inputToPaint=196.6 ms frame2Ref=292.9 ms
+[QA9] paint repeated 3: inputToPaint=240.0 ms frame2Ref=345.2 ms
+[QA9] paint repeated 4: inputToPaint=319.8 ms frame2Ref=415.3 ms
+[QA9] paint mostly-unique 0: inputToPaint=182.9 ms frame2Ref=1100.3 ms
+[QA9] paint mostly-unique 1: inputToPaint=15.5 ms frame2Ref=867.1 ms
+[QA9] paint mostly-unique 2: inputToPaint=17.4 ms frame2Ref=840.7 ms
+[QA9] paint mostly-unique 3: inputToPaint=15.9 ms frame2Ref=809.7 ms
+[QA9] paint mostly-unique 4: inputToPaint=12.4 ms frame2Ref=789.3 ms
+[QA9] paint summary: repeated min/med/max 196.6/243.2/319.8 ms; mostly-unique 12.4/15.9/182.9 ms; budget 500 ms
+  ✓  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-paint.spec.ts:223:1 › NF-05 display (paste): repeated and mostly-unique 256 KiB x5 painted/edit-displayed within 500 ms (7.1s)
+[QA9] typing paint 0: inputToPaint=135.0 ms
+[QA9] typing paint 1: inputToPaint=130.7 ms
+[QA9] typing paint 2: inputToPaint=132.7 ms
+[QA9] typing paint 3: inputToPaint=159.4 ms
+[QA9] typing paint 4: inputToPaint=118.2 ms
+[QA9] typing paint summary: min/med/max 118.2/132.7/159.4 ms
+  ✓  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-paint.spec.ts:268:1 › NF-05 display (typing): a real keystroke at 256 KiB is displayed within 500 ms (5 samples) (1.6s)
+  -  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-paint.spec.ts:304:6 › NF-05 display (trusted Ctrl+V) — skipped: guarded by perf-spec trusted-paste probe and IO instrument limits
+
+  1 skipped
+  4 passed (11.6s)

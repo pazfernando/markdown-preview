@@ -1,0 +1,35 @@
+# devops environment — WI-MDP-001 r7
+2026-11-27T16:09:28-05:00
+
+Linux fernando-OC 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+## cpu
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 7730U with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      68%
+CPU max MHz:                             4547.9458
+
+## toolchain
+node v24.22.2
+npm 11.19.1
+Version 7.0.2
+vitest/5.1.2 linux-x64 node-v24.22.2
+Version 1.65.1
+
+## tool availability (presence only)
+semgrep: NOT INSTALLED
+trivy: NOT INSTALLED
+osv-scanner: NOT INSTALLED
+gitleaks: NOT INSTALLED
+eslint: NOT INSTALLED
+shellcheck: NOT INSTALLED
+hadolint: NOT INSTALLED
+syft: NOT INSTALLED
+cosign: NOT INSTALLED
+
+## chromium
+chromium-1255
+chromium_headless_shell-1255
+ffmpeg-1013

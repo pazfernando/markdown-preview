@@ -1,0 +1,33 @@
+dangerous-API and residue inventory — src + public — 2026-11-28T01:44:01Z
+innerHTML : 2
+src/preview-controller.ts:170:    staging.innerHTML = content
+src/preview-controller.ts:204:  return container.innerHTML
+outerHTML : 0
+insertAdjacentHTML : 0
+document\.write : 0
+eval\( : 0
+new Function : 0
+createContextualFragment : 0
+fetch\( : 0
+XMLHttpRequest : 0
+sendBeacon : 0
+WebSocket : 0
+EventSource : 0
+localStorage : 0
+sessionStorage : 0
+indexedDB : 0
+window\.open : 0
+location\.(assign|replace) : 0
+document\.cookie : 0
+postMessage\( : 0
+--- residue ---
+\bas any\b : 0
+:[[:space:]]*any\b : 0
+@ts-ignore : 0
+@ts-nocheck : 0
+@ts-expect-error : 0
+console\. : 0
+\bdebugger\b : 0
+TODO|FIXME|XXX|HACK : 0
+--- skipped/focused tests ---
+count: 0

@@ -1,0 +1,28 @@
+# hashes — WI-MDP-001 devops r7 evidence (sha256), 2026-11-27T16:22:03-05:00
+# hashes.txt excludes itself.
+
+114d9333968be55895ad13cb28a1163f2cee4d2b2e711855ccd9feb6ca37d9b8  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/artifact-checks.txt
+ab5109ba79fbfc0bd41e1c2a9c3e6120bfe85c0ec6c7933bddba2c729ab1dcbe  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/artifact-set-digest.txt
+d34e0bc1c7da91da201370422c36d2cfe4b6048dbb36d4eb89e98af2dfe8126e  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/artifact-set-lines.txt
+8eff26fb497af67512b433a5b1bab55c46558315aab2e77951b493b83742ebf0  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/build-1.log
+7d9e5de2cc587da9cfd6f3a19bc20e6e7e8effd3208ef834a166854b9c7e1c75  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/build-2.log
+a82b0b2dc4cdccc06d4415162b95d1e4a1dca1a62d698012b904ff997e481cd3  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/bundle-urls.txt
+b4a2a855e5aff478ff012eb73a3ff22b29fbfb5d6013d7c4919bef1e7c18f6bc  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dependency-audit.json
+b4a2a855e5aff478ff012eb73a3ff22b29fbfb5d6013d7c4919bef1e7c18f6bc  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dependency-audit-prod.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dependency-audit.stderr
+8ea3539ede3df0763267e69d0bd637ee7f81ab46f1f00292dde7011817f3864a  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dependency-inventory.txt
+79cc02e222ce4a64529e4c142f39dec94808070fe693170d7998a4c0222344a2  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dependency-licenses.txt
+a5a8d5c16c9e5ba1500d422fb887f6b66760fc414d241cf90ee75df532343f1c  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dist-digests-build1.txt
+ad9b3fece1dbbdbde0fb7fa2c9a2b034cd2ae23eea5c94dbf0721bf01c5efd76  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dist-digests-build2.txt
+cc3d605effe02e67f669d7c10d7a4dd068c3b0afa76684c1a8699e76cc6e9af0  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/dist-preexisting-digests.txt
+e7a63751d6dfb9b02eb66fc5f6b1a1bdf4f43fcaa088525d7b3a41aa644b4908  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/environment.txt
+0b322809f12bb84f3079a00d499ef7e356dfd8d368c3a871f479766a440234a4  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/fixture-recompute.txt
+7c79fb09b6126b6e59ae6a3ec526aba560bec3bcfa56a6c21e2d08c4ec6daac5  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/lockfile-consistency.txt
+fa6ae565fd6a59f299cea434099e46c820f0363da684e9720fc0d6213a63ea61  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/preservation.txt
+6466c829d0051e5662811c60a07ad58b48b8a8c34a8a9c9e211a9cccb16e1f03  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/secret-scan.txt
+16a3e20b10a52b6ad376ff191965ddb06ffcc7a7b4e0f2f51e93005d760a0513  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/static-api-inventory.txt
+32d92ffd18c70384fad304ba4f3273a0c24d7868a9e6190985482e472bc8991b  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/typecheck.log
+fc4a48b1856e04e2c20aa9f0a9ae0d3a19113327a96774ca77de8e2153867a86  /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r7/unit-reproduction.log
+
+## report
+7406df8882744d0439196792bf62073fe9834d85b17fe13db18dd082c18c8b98  devops-report-r7.md

@@ -1,0 +1,185 @@
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build:test
+[WebServer] > VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] dist-test/assets/test-hooks-dZLGmGwG.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] dist-test/assets/index-80JcwmSz.js       141.54 kB │ gzip: 57.71 kB
+[WebServer] 
+[WebServer] ✓ built in 125ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 preview:test
+[WebServer] > vite preview --outDir dist-test --port 4173 --strictPort
+[WebServer] 
+[WebServer]   ➜  Local:   http://localhost:4173/
+[WebServer]   ➜  Network: use --host to expose
+
+Running 26 tests using 1 worker
+
+EQV smallDoc "<p>See <a href=\"https://example.org/defined-here\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">the reference</a> early.</p>\n<p>And a short sentence.</p>\n<p>Also use <a href=\"https://example.org/defined-here\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">the same reference</a> later.</p>\n"
+EQV bigDoc "<p>See [the reference][ref-doc] early.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Also use [the same reference][ref-doc]"
+EQV wholeDocResolves=true blockPathLateResolves=false
+EQV listRefDoc "<p>Use [a ref][r-2] in a list item.</p>\n<ul>\n<li>item one</li>\n</ul>\n<ul>\n<li>item two</li>\n</ul>\n<ul>\n<li>item three</li>\n</ul>\n<ul>\n<li>item four</li>\n</ul>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</p>\n<p>Same repeated filler line.</"
+  ✓   1 qa-block-equiv.spec.ts:29:1 › block path vs whole-document path: reference definitions across blocks (184ms)
+DISP2 idle frameStampGaps=16.7,16.6,16.6,16.7,16.7,16.7,16.6,16.7,16.7,16.6,16.7 max=16.7
+DISP2 1KiB-programmatic eventToFrameStamp=23.1 eventToFrameExec=37.4 valueLen=1024
+DISP2 1MiB-programmatic eventToFrameStamp=-121.2 eventToFrameExec=1413.7 valueLen=1048576
+DISP2 1MiB-plus-one-programmatic eventToFrameStamp=-106.4 eventToFrameExec=1627.3 valueLen=1048577
+  ✘   2 qa-display.spec.ts:103:1 › display isolation: idle cadence, 1 KiB, 1 MiB, native paste (5.1m)
+ISOL warmup-unheld eventToFrameExec=411.9 valueLen=1048577
+ISOL plusone-unheld eventToFrameExec=472.5 valueLen=1048578
+ISOL plusone-HELD eventToFrameExec=192.8 valueLen=1048579
+ISOL plusone-HELD afterReleaseEvents=input@3,render-start@3,insertion@3,validated@3,input@4,render-start@4
+  ✓   3 qa-isolate.spec.ts:58:1 › isolate blocking source on 1 MiB plus-one keystroke (6.6s)
+RUN1 fixtureUniqueBlocks=9166 bytes=1048576
+RUN1 outcome=render-error wallclockMs=4505 terminalDetail="Preview unavailable. Your text is kept."
+  ✓   4 qa-probes.spec.ts:93:5 › QA-UNIQ: unique-content 1 MiB › unique 1 MiB elapsed under 500 ms — run 1 (4.7s)
+RUN2 fixtureUniqueBlocks=9166 bytes=1048576
+RUN2 outcome=render-error wallclockMs=4523 terminalDetail="Preview unavailable. Your text is kept."
+  ✓   5 qa-probes.spec.ts:93:5 › QA-UNIQ: unique-content 1 MiB › unique 1 MiB elapsed under 500 ms — run 2 (4.7s)
+RUN3 fixtureUniqueBlocks=9166 bytes=1048576
+RUN3 outcome=render-error wallclockMs=4436 terminalDetail="Preview unavailable. Your text is kept."
+  ✓   6 qa-probes.spec.ts:93:5 › QA-UNIQ: unique-content 1 MiB › unique 1 MiB elapsed under 500 ms — run 3 (4.6s)
+DISP paste-probe {"eventAt":-1,"displayedAt":-1,"valueAfterPaste":""}
+DISP native-probe {"ok":true,"eventAt":5098.299999952316,"displayedAt":5098.299999952316,"latency":0}
+  ✓   7 qa-probes.spec.ts:142:3 › QA-DISP: input-to-editor-display › typing: input event to visible editor value within 100 ms (5.2s)
+DISP 1MiB-probe {"eventAt":220.59999990463257,"sameTaskAt":221.29999995231628,"frameAt":659.7999999523163,"eventToFrame":439.2000000476837}
+  ✘   8 qa-probes.spec.ts:210:3 › QA-DISP: input-to-editor-display › 1 MiB set-and-display: editor value observable within 100 ms of input event (5.0s)
+SEM reference-link-resolves missing=[] forbidden=[] html="<p>See <a href=\"https://example.org/docs\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">the docs</a>.</p>\n"
+  ✓   9 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: reference-link-resolves (224ms)
+SEM reference-link-first-definition-wins missing=[] forbidden=[] html="<p><a href=\"https://example.org/first\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">x</a></p>\n"
+  ✓  10 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: reference-link-first-definition-wins (187ms)
+SEM reference-link-case-insensitive-label missing=[] forbidden=[] html="<p><a href=\"https://example.org/case\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">Link</a></p>\n"
+  ✓  11 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: reference-link-case-insensitive-label (190ms)
+SEM undefined-reference-stays-literal missing=[] forbidden=[] html="<p>A [broken][nope] reference.</p>\n"
+  ✓  12 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: undefined-reference-stays-literal (171ms)
+SEM simple-unordered-list missing=[] forbidden=[] html="<ul>\n<li>alpha</li>\n<li>beta</li>\n<li>gamma</li>\n</ul>\n"
+  ✓  13 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: simple-unordered-list (173ms)
+SEM simple-ordered-list missing=[] forbidden=[] html="<ol>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ol>\n"
+  ✓  14 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: simple-ordered-list (176ms)
+SEM loose-list-paragraphs missing=[] forbidden=[] html="<ul>\n<li>\n<p>alpha</p>\n</li>\n<li>\n<p>beta</p>\n</li>\n</ul>\n"
+  ✓  15 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: loose-list-paragraphs (188ms)
+SEM list-not-nested-out-of-scope missing=[] forbidden=[] html="<ul>\n<li>alpha\n<ul>\n<li>nested</li>\n</ul>\n</li>\n<li>beta</li>\n</ul>\n"
+  ✓  16 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: list-not-nested-out-of-scope (176ms)
+SEM heading-levels missing=[] forbidden=[] html="<h1>H1</h1>\n<h2>H2</h2>\n<h3>H3</h3>\n"
+  ✓  17 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: heading-levels (177ms)
+SEM emphasis-and-strong missing=[] forbidden=[] html="<p>This is <em>italic</em> and <strong>bold</strong> text.</p>\n"
+  ✓  18 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: emphasis-and-strong (175ms)
+SEM blockquote missing=[] forbidden=[] html="<blockquote>\n<p>quoted text</p>\n</blockquote>\n"
+  ✓  19 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: blockquote (173ms)
+SEM fenced-code missing=[] forbidden=[] html="<pre><code>const x = 1\n</code></pre>\n"
+  ✓  20 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: fenced-code (173ms)
+SEM inline-code missing=[] forbidden=[] html="<p>Use <code>md_preview()</code> inline.</p>\n"
+  ✓  21 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: inline-code (174ms)
+SEM raw-html-escaped-as-text missing=["<img"] forbidden=[] html="<p>&lt;img src=x onerror=alert(1)&gt; and &lt;script&gt;alert(2)&lt;/script&gt;</p>\n"
+  ✘  22 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: raw-html-escaped-as-text (187ms)
+SEM dangerous-link-schemes-neutralised missing=["<a "] forbidden=["javascript:","data:text/html"] html="<p>[x](javascript:alert(1)) and [y](data:text/html,hi)</p>\n"
+  ✘  23 qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: dangerous-link-schemes-neutralised (236ms)
+CANCEL picker state={"revision":1,"busy":false,"pending":false,"error":null,"empty":false} editorUnchanged=true
+  ✓  24 qa-probes.spec.ts:394:3 › QA-CANCEL: cancellation and freshness › file picker cancellation is a no-op (FR-21) (376ms)
+CANCEL stale events=[{"type":"insertion","revision":1,"at":76.20000004768372},{"type":"validated","revision":1,"at":76.29999995231628},{"type":"input","revision":2,"at":81.10000002384186},{"type":"render-start","revision":2,"at":81.10000002384186},{"type":"insertion","revision":2,"at":81.60000002384186},{"type":"validated","revision":2,"at":81.70000004768372}]
+CANCEL stale finalPreview="SECOND-VERSION\n"
+  ✓  25 qa-probes.spec.ts:419:3 › QA-CANCEL: cancellation and freshness › older render never overwrites newer (FR-22) under held render (439ms)
+CANCEL rapid final="EDIT-E\n"
+  ✓  26 qa-probes.spec.ts:446:3 › QA-CANCEL: cancellation and freshness › rapid successive edits converge on the latest content (FR-03/FR-22) (172ms)
+
+
+  1) qa-display.spec.ts:103:1 › display isolation: idle cadence, 1 KiB, 1 MiB, native paste ────────
+
+    Test timeout of 300000ms exceeded.
+
+    Error: page.evaluate: Test timeout of 300000ms exceeded.
+
+      139 |       // Native-equivalent: focus, then real text insertion via the editing
+      140 |       // pipeline (execCommand issues the platform input path synchronously).
+    > 141 |       const native = await page.evaluate(
+          |                                 ^
+      142 |         async (t: string) => {
+      143 |           const editor = document.getElementById('editor') as HTMLTextAreaElement
+      144 |           editor.focus()
+        at measure (/home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/qa-display.spec.ts:141:33)
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/qa-display.spec.ts:198:18
+
+    Error Context: results/qa-display-display-isolati-38754-ce-1-KiB-1-MiB-native-paste/error-context.md
+
+  2) qa-probes.spec.ts:210:3 › QA-DISP: input-to-editor-display › 1 MiB set-and-display: editor value observable within 100 ms of input event 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 100
+    Received:   439.2000000476837
+
+      248 |     expect(result.eventAt).toBeGreaterThanOrEqual(0)
+      249 |     expect(result.eventToFrame).toBeGreaterThanOrEqual(0)
+    > 250 |     expect(result.eventToFrame).toBeLessThan(100)
+          |                                 ^
+      251 |   })
+      252 | })
+      253 |
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/qa-probes.spec.ts:250:33
+
+    Error Context: results/qa-probes-QA-DISP-input-to-87a3b-ithin-100-ms-of-input-event/error-context.md
+
+  3) qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: raw-html-escaped-as-text ────────
+
+    Error: missing expected semantics in raw-html-escaped-as-text
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "<img",
+    + ]
+
+      380 |         `SEM ${c.name} missing=${JSON.stringify(missing)} forbidden=${JSON.stringify(forbidden)} html=${JSON.stringify(html.slice(0, 400))}`,
+      381 |       )
+    > 382 |       expect(missing, `missing expected semantics in ${c.name}`).toEqual([])
+          |                                                                  ^
+      383 |       expect(forbidden, `forbidden content in ${c.name}`).toEqual([])
+      384 |       expect(text.length).toBeGreaterThan(0)
+      385 |     })
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/qa-probes.spec.ts:382:66
+
+    Error Context: results/qa-probes-QA-SEM-semantic--beff7-ic-raw-html-escaped-as-text/error-context.md
+
+  4) qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: dangerous-link-schemes-neutralised 
+
+    Error: missing expected semantics in dangerous-link-schemes-neutralised
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "<a ",
+    + ]
+
+      380 |         `SEM ${c.name} missing=${JSON.stringify(missing)} forbidden=${JSON.stringify(forbidden)} html=${JSON.stringify(html.slice(0, 400))}`,
+      381 |       )
+    > 382 |       expect(missing, `missing expected semantics in ${c.name}`).toEqual([])
+          |                                                                  ^
+      383 |       expect(forbidden, `forbidden content in ${c.name}`).toEqual([])
+      384 |       expect(text.length).toBeGreaterThan(0)
+      385 |     })
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r4/qa-probes.spec.ts:382:66
+
+    Error Context: results/qa-probes-QA-SEM-semantic--a9bed-us-link-schemes-neutralised/error-context.md
+
+  Slow test file: qa-display.spec.ts (5.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 failed
+    qa-display.spec.ts:103:1 › display isolation: idle cadence, 1 KiB, 1 MiB, native paste ─────────
+    qa-probes.spec.ts:210:3 › QA-DISP: input-to-editor-display › 1 MiB set-and-display: editor value observable within 100 ms of input event 
+    qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: raw-html-escaped-as-text ─────────
+    qa-probes.spec.ts:368:5 › QA-SEM: semantic output › semantic: dangerous-link-schemes-neutralised 
+  22 passed (5.7m)

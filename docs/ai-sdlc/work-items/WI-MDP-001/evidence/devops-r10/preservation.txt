@@ -1,0 +1,12 @@
+# Preservation readback 2026-11-28T15:36:01-05:00
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+9f187b09f9d2f6324f717a02a07811b8728d29a984c27ae190ceb28919ab0b2e  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+85f6a4ad14f46e86239ef65b286bc9cb4fb8814d4cd54ab1f0a26a4f4b8aa81d  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r9.md
+760c67d4a24c88090624f9f34af35c0ae3563b3519503525ba555616c35c0237  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r10.md
+bb71c3fe046d19028cd91d901e5ece67775659240f61d450b17ef7021131e6e5  docs/ai-sdlc/work-items/WI-MDP-001/qa-report-r9.md
+ff42a6f6317667b1403ef64fb1477f8c750f2a29529b9aff67974617f4b6f5bf  docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r9.md
+fab5a75efea32320bdab22e5147a613e65b02a7806bd93fcc72b412d05a3a32d  docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r9.md
+ec940cf9313a74e45887048da000fe1e65bcc6cd7b30fd3a1106f28bc3242ad1  docs/ai-sdlc/PROJECT.md
+d6bb8963fc4ebaced407dc34be612e59073d17e4224e1de9c9197032e4d82580  docs/ai-sdlc/PRODUCT_CONSTRAINTS.md
+39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md
+c93c44605ee54ac29ca8ba95466d493113ddb489428d2844af8451a129a94ed5  package-lock.json

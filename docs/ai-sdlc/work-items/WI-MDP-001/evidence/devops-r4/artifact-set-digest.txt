@@ -1,0 +1,26 @@
+## DevOps r4 evidence file hashes
+date_utc: 2026-11-27T15:58:01Z
+note: artifact-set-digest.txt itself is not self-hashed; devops-report-r4.md is hashed separately and returned in the handoff.
+
+c89df5740ad48a3cd1c3ecac7ff1fe0ea27b51a9ddc658aad0252426736db78a  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/artifact-checks.txt
+2063f62293c29bcc340862f84d1d861a33e452ed63268cfb155e91feb1c155e8  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/build-1.log
+d4869a86f11b61990937a39d24d66563c3f4483b4ff1db7ebde0c54eb75a2aef  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/build-2.log
+95c2d58f893a71635de071bf05f19a2ade439a7a66572c1d3099018d01369792  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/cleanup.txt
+b4a2a855e5aff478ff012eb73a3ff22b29fbfb5d6013d7c4919bef1e7c18f6bc  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/dependency-audit.json
+b4a2a855e5aff478ff012eb73a3ff22b29fbfb5d6013d7c4919bef1e7c18f6bc  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/dependency-audit-prod.json
+96ba2ec7faa4763d6ddec4b64a79935f0de5e6fed5a2386e86e8c84743ee6d8f  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/dependency-audit-summary.txt
+2382ffd42aa19dc3714991ba340814baf0fe73f543d32e0be8863195780cdc19  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/dependency-inventory.txt
+8a38c188a2844ba35302db91c462bfad757c97532ae918009aa64859de446197  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/dist-digests-build1.txt
+8a38c188a2844ba35302db91c462bfad757c97532ae918009aa64859de446197  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/dist-digests-build2.txt
+628328355ae4799b331755c3cce91147d7bd168c12d528f7c59a46f2566be984  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/environment.txt
+338abcb34f32e50a451cfc6c72365c1de882ae7e6fa6da18f79c04fbae298f9d  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/evidence-crosscheck.txt
+1a69296ce6a54047cbcc45a5138062c38c8586873b9a1bee5240b8e98686625f  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/fixture-recompute.txt
+b14e92357a06246c253f208ddb36097b8b6084bd514421c326724a358d211cff  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/reproducibility.txt
+4b6eb9a5f457c8a996cd030ea9cd544678f38df28dab1bdb0a58c9eb0d8361e3  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/runtime-dependency-versions.txt
+c8a02172c5ad41fe7a27b2773cd995f9876c26a464ccedf64ce41ffcd5bb2b7e  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/secret-scan.txt
+0f7ffc00b7df3c85a9d62a67864f57c5f0f14ae0fc7821ad7cf1428305bed405  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/source-test-manifest.txt
+60df517af62efcc3f72b27bc3c16e55e7f45b65c4bf3eb69a532d4b16249fc24  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/static-api-inventory.txt
+a6eac589218fd54a5d2436071e787f0c0fb73e720b226bad2f79cc75b1d2243f  docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r4/unit-reproduction.log
+
+## artifact set digest (delivery build)
+artifact_set_sha256: 8a38c188a2844ba35302db91c462bfad757c97532ae918009aa64859de446197

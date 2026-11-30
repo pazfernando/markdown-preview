@@ -1,0 +1,7 @@
+# Final evidence manifest — requirements review r7 (2026-11-27, reviewer ai-sdlc-security)
+5beb48062dfa2b7c1fe7be118fd3ec442a11a070ad492ad16e39ccb589f245e2  requirements.md
+975880afc5f6253ef3c564798b87ea31da04c1079670cb494410207a96858a20  requirements-change-r7.md
+7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad  revisions/requirements-r6-sha256-7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad.md
+3dbfc4994c984bb6e6b1d0bc0be7ddf25b9a809cb6bb2a4e9a883077b681ccba  requirements-review-r7.md
+ce54df663c8ea3355f704f2791da2e2f5e36b84290555c669b3a608151cd1d33  requirements-review-r6.md
+sha256  153d6966868609000552a814a4b7e130c8e2ce875c5fc92a82cf03319b9a3bd4  evidence/requirements-review-r7/diff-actual.diff

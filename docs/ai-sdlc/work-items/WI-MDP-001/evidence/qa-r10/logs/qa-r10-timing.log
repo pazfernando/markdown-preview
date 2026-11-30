@@ -1,0 +1,31 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 100ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5232/
+
+Running 6 tests using 1 worker
+
+[QA9] parse-throw render-start->render-error: 0.20 ms
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-timing.spec.ts:32:1 › FR-20 (parse throw): failure state within 5,000 ms; cleared preview; Retry recovers (260ms)
+[QA9] never-completing render-start->render-error: 4990.40 ms
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-timing.spec.ts:55:1 › FR-20 (never completes): failure at the ~4,990 ms watchdog commit, inside 5,000 ms and never before 5,000 ms minus lead (5.5s)
+[QA9] r3-10 boundary: startMs=118.8 validated=true render-error=false validatedDelta=1998.5ms messageVisible=false
+  ✓  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-timing.spec.ts:80:1 › FR-03/FR-05 success-side boundary: held render released ~1,995 ms is ACCEPTED with validated before 2,000 ms (2.5s)
+[QA9] r3-11 boundary: validated=true render-error=true errorDelta=2101.2ms
+  ✓  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-timing.spec.ts:137:1 › FR-03/FR-20 success ceiling: held render released ~2,100 ms is REJECTED (no validated) and fails inside 5,000 ms (2.7s)
+[QA9] blocked-thread 2,100 ms: validated=false render-start->render-error=2103.600000023842
+  ✓  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-timing.spec.ts:191:1 › FR-20 (synchronous 2,100 ms blocked-thread insertion): rejected as success; FR-20 inside 5,000 ms (2.3s)
+[QA9] blocked-thread sample 0: 2103.4 ms
+[QA9] blocked-thread sample 1: 2100.8 ms
+[QA9] blocked-thread sample 2: 2100.6 ms
+[QA9] blocked-thread worst of 3: 2103.4 ms (budget 5,000 ms)
+  ✓  6 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-timing.spec.ts:227:1 › FR-20 blocked-thread literal failure timing: three independent samples stay inside 5,000 ms (6.6s)
+
+  6 passed (22.4s)

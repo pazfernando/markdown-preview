@@ -1,0 +1,126 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/test-hooks-Bi6b9tgW.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/index-BXkpZCbh.js       143.25 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 224ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5231/
+
+Running 8 tests using 1 worker
+
+[QA9] keystroke length 262144 -> 262145; tail "graph with **strong*" -> "raph with **strong*X"
+[QA9] keystroke paint bound at 256KiB: 343.5 ms (upper bound)
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-keypaint.spec.ts:15:1 › paint: a real keystroke at the 256 KiB ceiling (1.5s)
+[QA9] paint bound repeated 256KiB paste: 566.7 ms (upper bound)
+  ✘  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:46:1 › paint bound: repeated 256 KiB paste becomes visible within 500 ms (1.7s)
+[QA9] paint bound unique 256KiB paste: 1397.6 ms (upper bound); preview 17.0 ms
+  ✘  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:69:1 › paint bound: mostly-unique 256 KiB paste becomes visible before its ~1 s render finishes (2.3s)
+[QA9] paint bound real keystroke at 256KiB: -1.0 ms (upper bound)
+  ✘  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:101:1 › paint bound: a real keystroke at the 256 KiB ceiling becomes visible within 500 ms (11.4s)
+[QA9] native repeated 256KiB paint: 373.0 ms; attempts 1; capture min/med 90.8/90.8 ms
+  ✓  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint2.spec.ts:70:1 › paint: native 256 KiB textarea layout without application render (735ms)
+[QA9] app repeated 256KiB paste paint: 494.9 ms (attempts 1); preview 361.8 ms (validated)
+  ✓  6 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint2.spec.ts:88:1 › paint: 256 KiB paste with application render (repeated fixture) (816ms)
+[QA9] native unique 256KiB paint: 294.1 ms; attempts 1
+  ✓  7 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint2.spec.ts:118:1 › paint: native 256 KiB mostly-unique textarea layout without application render (602ms)
+[QA9] app unique 256KiB paste paint: 1332.2 ms (attempts 1); preview 1200.7 ms (validated)
+  ✘  8 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint2.spec.ts:138:1 › paint: 256 KiB paste with application render (mostly-unique fixture) (2.2s)
+
+
+  1) docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:46:1 › paint bound: repeated 256 KiB paste becomes visible within 500 ms 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   566.6999999284744
+
+      64 |   log(`paint bound repeated 256KiB paste: ${elapsed.toFixed(1)} ms (upper bound)`)
+      65 |   expect(elapsed).toBeGreaterThanOrEqual(0)
+    > 66 |   expect(elapsed).toBeLessThan(DISPLAY_BUDGET)
+         |                   ^
+      67 | })
+      68 |
+      69 | test('paint bound: mostly-unique 256 KiB paste becomes visible before its ~1 s render finishes', async ({
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:66:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint-paint-bound-repea-35c48-comes-visible-within-500-ms/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint-paint-bound-repea-35c48-comes-visible-within-500-ms/error-context.md
+
+  2) docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:69:1 › paint bound: mostly-unique 256 KiB paste becomes visible before its ~1 s render finishes 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   1397.5999999046326
+
+       96 |   )
+       97 |   expect(elapsed).toBeGreaterThanOrEqual(0)
+    >  98 |   expect(elapsed).toBeLessThan(DISPLAY_BUDGET)
+          |                   ^
+       99 | })
+      100 |
+      101 | test('paint bound: a real keystroke at the 256 KiB ceiling becomes visible within 500 ms', async ({
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:98:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint-paint-bound-mostl-248fd-ore-its-1-s-render-finishes/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint-paint-bound-mostl-248fd-ore-its-1-s-render-finishes/error-context.md
+
+  3) docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:101:1 › paint bound: a real keystroke at the 256 KiB ceiling becomes visible within 500 ms 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -1
+
+      119 |   }, { x: box!.x, y: box!.y, width: Math.min(box!.width, 320), height: 80 })
+      120 |   log(`paint bound real keystroke at 256KiB: ${elapsed.toFixed(1)} ms (upper bound)`)
+    > 121 |   expect(elapsed).toBeGreaterThanOrEqual(0)
+          |                   ^
+      122 |   expect(elapsed).toBeLessThan(DISPLAY_BUDGET)
+      123 | })
+      124 |
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:121:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint-paint-bound-a-rea-17029-comes-visible-within-500-ms/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint-paint-bound-a-rea-17029-comes-visible-within-500-ms/error-context.md
+
+  4) docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint2.spec.ts:138:1 › paint: 256 KiB paste with application render (mostly-unique fixture) 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   1332.2000000476837
+
+      163 |   expect(terminal!.preview).toBeLessThan(2_000)
+      164 |   expect(result.elapsed).toBeGreaterThanOrEqual(0)
+    > 165 |   expect(result.elapsed).toBeLessThan(DISPLAY_BUDGET)
+          |                          ^
+      166 | })
+      167 |
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint2.spec.ts:165:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint2-paint-256-KiB-pa-d9364-nder-mostly-unique-fixture-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-paint2-paint-256-KiB-pa-d9364-nder-mostly-unique-fixture-/error-context.md
+
+  4 failed
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:46:1 › paint bound: repeated 256 KiB paste becomes visible within 500 ms 
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:69:1 › paint bound: mostly-unique 256 KiB paste becomes visible before its ~1 s render finishes 
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint.spec.ts:101:1 › paint bound: a real keystroke at the 256 KiB ceiling becomes visible within 500 ms 
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-paint2.spec.ts:138:1 › paint: 256 KiB paste with application render (mostly-unique fixture) 
+  4 passed (25.2s)

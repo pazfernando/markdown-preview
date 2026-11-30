@@ -1,0 +1,33 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 98ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5232/
+
+Running 2 tests using 1 worker
+
+[QA9] fixture script: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture imgOnerror: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture svgScript: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture mathHref: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture formSubmit: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture iframeSrcdoc: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture baseElement: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture metaRefresh: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture clobberIdName: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture encodedJs: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture tabJs: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture caseJs: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture dataJs: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+[QA9] fixture nestedForeign: forbidden=0 handlers=0 style=0 idOrName=0 unsafeHref=[] controls=true/true base=true name=true
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-hostile.spec.ts:50:1 › MDP-16: every hostile parser-output fixture is sanitised before insertion; nothing active survives (722ms)
+[QA9] post-insertion violation: cleared={"childCount":0,"hiddenResidue":0,"previewHidden":false}
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-hostile.spec.ts:111:1 › SEC-08 forced post-insertion violation: immediate clear (never retained hidden), FR-20 state, Retry recovers (225ms)
+
+  2 passed (3.4s)

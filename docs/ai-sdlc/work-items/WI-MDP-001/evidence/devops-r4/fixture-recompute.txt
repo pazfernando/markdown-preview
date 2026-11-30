@@ -1,0 +1,5 @@
+paragraph_length=79
+fixture_bytes=1048576
+blocks=13274
+unique_blocks=2
+memoised_path_selected=true

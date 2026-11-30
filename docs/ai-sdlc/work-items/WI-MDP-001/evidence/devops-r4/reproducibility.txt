@@ -1,0 +1,35 @@
+## Build reproducibility record
+
+date_utc: 2026-11-27T15:56:35Z
+command: npm run build   (runs: npm run typecheck && vite build)
+working_directory: /home/pazfernando/projects/markdown-preview
+node: v24.22.2
+npm: 11.19.1
+vite: 8.4.0
+typescript: 7.0.2
+
+### Pre-existing dist (produced by the implementation e2e webServer at 2026-11-27 10:51)
+2aa8560ec354c4ed6e187637b9443c733ad04009151830823e10c02eb09de4f5  dist/assets/index-CnzLGAYA.js
+16e8c9a29b269d3b57faee9a69e8ec832357d9535dd8c9468ac130671d641e75  dist/index.html
+e9cf44fb8cc9a6c6727bae98a225c849945b4f9988b76c44d63bf1683d763b15  dist/styles.css
+
+### Clean rebuild 1 (dist removed first)
+dist/assets/index-CnzLGAYA.js  2aa8560ec354c4ed6e187637b9443c733ad04009151830823e10c02eb09de4f5
+dist/index.html                16e8c9a29b269d3b57faee9a69e8ec832357d9535dd8c9468ac130671d641e75
+dist/styles.css                e9cf44fb8cc9a6c6727bae98a225c849945b4f9988b76c44d63bf1683d763b15
+build log: build-1.log, exit 0, "✓ 33 modules transformed", "✓ built in 93ms"
+
+### Clean rebuild 2 (dist removed again)
+dist digests byte-identical to rebuild 1 (diff of digest files: no output)
+build log: build-2.log, exit 0
+
+### Result
+- build1 == build2 == pre-existing dist: content-deterministic on this host/toolchain.
+- artifact_set_sha256: 8a38c188a2844ba35302db91c462bfad757c97532ae918009aa64859de446197
+  (SHA-256 over the sorted "sha256  path" lines of dist; see dist-digests-build1.txt)
+- Only three delivery files: index.html, assets/index-CnzLGAYA.js, styles.css. No sourcemaps, no test-hooks chunk.
+
+### Limits of this reproducibility claim
+- Reproduced from the existing, lockfile-consistent node_modules. `npm ci` from scratch was NOT executed: dependency installation is outside this task's authorization. `npm ci --dry-run` exited 0 ("up to date"), and package-lock.json has 128 integrity/resolved entries, lockfileVersion 3.
+- Determinism is shown for this Linux x64 host and these exact tool versions only; cross-platform/bit-reproducibility is not claimed.
+- dist/ and dist-test/ are gitignored build outputs; their presence is not part of the reviewed source revision.

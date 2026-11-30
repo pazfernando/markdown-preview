@@ -1,0 +1,4 @@
+repeated fixture bytes 262144 paragraph length 79 full paragraphs 3318 unique blocks 1
+unique fixture bytes 262144 paragraph blocks 2321 distinct blocks 2321
+memoisation threshold check: blocks>=16 -> true unique*2 <= blocks -> false
+boundary: 262145 fixture bytes would be 262145

@@ -1,0 +1,44 @@
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build
+[WebServer] > npm run typecheck && vite build
+[WebServer] 
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 typecheck
+[WebServer] > tsc --noEmit
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 33 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist/index.html                  2.65 kB │ gzip:  1.02 kB
+[WebServer] dist/assets/index-CnzLGAYA.js  139.51 kB │ gzip: 56.86 kB
+[WebServer] 
+[WebServer] ✓ built in 335ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 build:test
+[WebServer] > VITE_TEST_HOOKS=true vite build --outDir dist-test --emptyOutDir
+[WebServer] 
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] dist-test/assets/test-hooks-dZLGmGwG.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] dist-test/assets/index-80JcwmSz.js       141.54 kB │ gzip: 57.71 kB
+[WebServer] 
+[WebServer] ✓ built in 147ms
+[WebServer] 
+[WebServer] > markdown-preview@0.1.0 preview:test
+[WebServer] > vite preview --outDir dist-test --port 4173 --strictPort
+[WebServer] 
+[WebServer]   ➜  Local:   http://localhost:4173/
+[WebServer]   ➜  Network: use --host to expose
+
+Running 1 test using 1 worker
+
+NF-05 1048576 bytes, 20 edits: median 362.2 ms, max 477.6 ms, outcomes validated
+  ✓  1 tests/e2e/performance.spec.ts:54:1 › NF-05: 20 edits over a 1 MiB document complete within 500 ms (33.0s)
+
+  1 passed (35.4s)

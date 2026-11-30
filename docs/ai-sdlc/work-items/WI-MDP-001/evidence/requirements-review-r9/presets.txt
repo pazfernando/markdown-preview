@@ -1,0 +1,12 @@
+# requirements-review-r9 evidence — expected SHA-256 values
+# Verified by the reviewer against disk before report writing; manifest-verify recomputes these.
+9f187b09f9d2f6324f717a02a07811b8728d29a984c27ae190ceb28919ab0b2e  requirements.md (r9)
+d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245  revisions/requirements-r8-sha256-d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245.md
+a4daf800a0a3a8b8d2da0cf9e563331ebd8f5f53b1425f1d80daf2b1473e74e7  requirements-change-r9.md
+4340ed825b3e573ce122b5e03d603971079dcb1a41267d97d85eb2f171facdfd  embedded fenced diff (extracted from requirements-change-r9.md)
+8241c836ab99a18580fff6eee6f73b2529eda5cbd9f8d0ac55157fea2a7dd147  WORK_ITEM.md
+5d115cea8bd5c6cf4ade418acf0487c57c6c0095f62f69dd3eb505ca0f2eed38  owner-decisions.md
+bb71c3fe046d19028cd91d901e5ece67775659240f61d450b17ef7021131e6e5  qa-report-r9.md
+ff42a6f6317667b1403ef64fb1477f8c750f2a29529b9aff67974617f4b6f5bf  security-review-implementation-r9.md
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+3e3906979f7d53f96068151c6df6a51b600458b565ec66f66cda9fa98a821da0  requirements-review-r8.md (prior PASS, r8 only)

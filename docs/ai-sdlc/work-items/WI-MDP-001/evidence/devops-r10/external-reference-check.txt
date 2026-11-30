@@ -1,0 +1,8 @@
+External reference check
+- src/, index.html, public/: only https?:// occurrence is the W3C XHTML namespace
+  constant 'http://www.w3.org/1999/xhtml' in src/validate.ts; it is a DOM namespace
+  string, not a request target.
+- built index.html and styles.css: zero http(s) references.
+- built JS bundle contains library-internal protocol/namespace literals (DOMPurify,
+  markdown-it, punycode); these are parser/sanitizer tables, not application network calls.
+- application network primitives in the bundle: 0 (see bundle-network-primitives.txt).

@@ -1,0 +1,11 @@
+lockfile consistency — 2026-11-28T01:44:05Z
+
+up to date in 297ms
+
+24 packages are looking for funding
+  run `npm fund` for details
+npm-ci-dry-run exit=0
+--- lockfileVersion/integrity ---
+lockfileVersion 3
+entries 128
+with integrity 128

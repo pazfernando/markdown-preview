@@ -1,0 +1,20 @@
+## Lockfile dependency inventory (from package-lock.json, no install)
+source_sha256: c93c44605ee54ac29ca8ba95466d493113ddb489428d2844af8451a129a94ed5
+lockfileVersion: 3
+total entries: 129
+
+### direct runtime dependencies
+argparse@3.0.4 license=PSF-2.0
+dompurify@3.5.0 license=(MPL-2.0 OR Apache-2.0)
+entities@8.1.0 license=BSD-2-Clause
+linkify-it@6.1.0 license=MIT
+markdown-it@15.0.3 license=MIT
+mdurl@2.1.0 license=MIT
+punycode.js@2.3.1 license=MIT
+@types/trusted-types@2.0.7 license=MIT
+uc.micro@3.0.0 license=MIT
+
+### count by scope
+runtime_or_transitive_non_dev=9
+dev=119
+optional=50

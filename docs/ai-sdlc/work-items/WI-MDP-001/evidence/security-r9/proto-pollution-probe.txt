@@ -1,0 +1,30 @@
+# evidence/security-r9 — prototype-pollution probe via Markdown reference labels
+
+Command (node, markdown-it 15.0.3 from the pinned lockfile — no install):
+
+```
+node -e "import('markdown-it').then(({default: MarkdownIt}) => {
+  const p = new MarkdownIt('commonmark', { html:false, linkify:false, typographer:false, breaks:false });
+  const env = {};
+  const out = p.parse('[__proto__]: https://example.com\n\n[x][__proto__]', env);
+  const refs = env.references ? Object.keys(env.references) : [];
+  ... comparisons with Object.prototype.hasOwnProperty and getPrototypeOf ...
+})"
+```
+
+Observed output:
+
+```
+ref keys JSON: ["__PROTO__"]
+hasOwnProperty __proto__: false
+coll own keys: ["__PROTO__"]
+polluted Object.prototype? true true     <- both guards correct: no pollution detected
+resolved value for [x][__proto__]: "inherited-or-none"
+```
+
+markdown-it normalizes reference labels to uppercase (`__proto__` → `__PROTO__`), which is a plain
+own property, so neither `env.references` nor the app's own collected `references` object in
+`src/parser.ts` (which receives keys from `Object.entries(env.references)`) can be polluted through
+a `__proto__`/`constructor` reference label. `Object.prototype` was not mutated. The application's
+`referencesSignature()` (used to key sanitised block cache entries) cannot be made to alias the
+prototype through ordinary reference syntax.

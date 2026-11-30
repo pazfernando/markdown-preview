@@ -1,0 +1,62 @@
+Requirements r5 independent review — recovery verification log
+Reviewer: ai-sdlc-security (declared requirements reviewer)
+Date: 2026-11-27
+Root: /home/pazfernando/projects/markdown-preview
+Work dir for commands: docs/ai-sdlc/work-items/WI-MDP-001
+Runtime-resolved model reported by this session: nan/deepseek-v4-flash (HD-MDP-09 single-attempt authorization)
+Tool versions: sha256sum 9.4, diff 3.10, patch 2.7.6, python3 3.12.3, stat 9.4
+No Git/.git read, no network, no build, no test, no application execution.
+
+1) Exact input hashes (sha256sum, files as found on disk)
+bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037  requirements.md
+02addeabef65fa9fd3bd330f18dd98fa0a4c85e2fbd38b84fe5e82d2a098f377  requirements-change-r5.md
+044789407773c35fe1de22fbeda8fc6cf2517fa3e252c3ac4201f446e213524d  requirements-review-r4.md
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  ASSUMPTIONS-FOR-APPROVAL.md
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde  revisions/requirements-r4-sha256-ef0ca725....md (r4 snapshot)
+0fc27d1306787076bd8048ef8ca43b19518e95c18eceefbd96826817aa845bb0  owner-decisions.md (current, includes HD-MDP-09)
+0ddf258cb021dbfb534330b3a2531235c7d94874837b0aec0f7c1903b0b0d657  WORK_ITEM.md (current, includes r5 recovery section)
+39be8930... AGENTS.md; ec940cf9... PROJECT.md; 340e59a2... GLOSSARY.md; d6bb8963... PRODUCT_CONSTRAINTS.md; 7c42d58d... scope-2026-11-26.md (all matched records)
+Historical snapshots intact: r1 cc755d95..., r2 6add860f..., r3 0f411c15...; patch 6c6cbdf2...; r4 delta fcc4f559...
+
+2) Evidence copies are byte-identical to originals (cmp)
+r5-copy.md == requirements.md
+r4-copy.md == r4 snapshot
+change-r5-copy.md == requirements-change-r5.md
+
+3) Independent delta
+diff -u <r4 snapshot> requirements.md  (7 hunks, 12 removed lines, 28 added lines)
+Recorded diff (extracted from requirements-change-r5.md) == diff-recorded.diff byte-for-byte.
+diff-actual.diff differs from my diff only in the two header path lines; bodies identical (diff of bodies: no output).
+Deleted-line inventory: r4 table row, r4 status paragraph, FR-03, FR-04, FR-18, NF-05, MDP-02, MDP-03, MDP-05, two §9 provenance rows, DEC-03. Nothing else.
+
+4) Forward/reverse reconstruction (patch 2.7.6 in /tmp/recon)
+cp r4 snapshot requirements-r4.md; patch -p0 < recorded diff -> fwd.md
+  sha256(fwd.md) = bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037
+  cmp fwd.md requirements-r5.md -> identical
+cp requirements.md requirements-r5.md; patch -R -p0 < recorded diff -> rev.md
+  sha256(rev.md) = ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde
+  cmp rev.md r4 snapshot -> identical
+Both directions byte-exact.
+
+5) Section byte-equality (awk extraction piped to sha256sum)
+§5 Rendering-safety: r4 f3c15e06... == r5 f3c15e06...
+§7 Observable behaviour/states: r4 8e36ca50... == r5 8e36ca50...
+§10/§11 differ only because DEC-03 changed (expected).
+
+6) Numeric and coverage checks
+512*1024 = 524288 (python3); 524289 = ceiling+1.
+"512 KiB" appears 10x; "524,288" 6x; "524,289" 2x; no "512 KB"/"0.5 MiB" variants.
+No "1,048,576"/"1,048,577" remains anywhere in r5; "1 MiB" survives only at r5-overlay line 15 (supersession statement), r4-overlay line 29 (historical) and r3 change log line 46 (historical).
+Budgets preserved (occurrence counts r4 -> r5): "500 ms" 6->7, "100 ms" 3->4, "1 second" 3->4, "2 seconds" 2->3, "4x CPU" 2->3, "375 x 812" 1->2, "44 x 44" 2->2, "4.5:1" 2->2.
+  (+1 each is the r5 overlay's own preservation sentence; no criterion value changed.)
+User-message strings: only "File too large. Maximum: 1 MiB." -> "File too large. Maximum: 512 KiB."; all other messages identical.
+Requirement IDs: 44 total = FR 22, SEC 8, NF 8, DEC 6. Provenance recount: 20 SOURCED + 24 DESIGN ASSUMPTION + 0 UNRESOLVED.
+
+7) Append-only proof for the two changed binding hashes
+owner-decisions.md: bytes truncated immediately before "## HD-MDP-09" hash to a3606657cfe7cea9c04eed952f446d52c4df80e4c390d5145a02932119c06707 (the hash r5 cites).
+WORK_ITEM.md: bytes truncated immediately before "### Requirements r5 review delivery blocker" hash to 513ce2dfc8f4e6e35ce9d3b180a8a848e441ee6d4862ca8e01d4b5364d0e00cb (the hash the r5 change record cites).
+Therefore both hash deltas are exactly the later HD-MDP-09 / r5-blocker append, not requirement drift.
+
+8) Post-write re-hash
+See recovery-hashes.txt (written after the review artifact was saved).

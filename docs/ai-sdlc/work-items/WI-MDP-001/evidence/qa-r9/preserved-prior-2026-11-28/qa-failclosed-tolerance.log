@@ -1,0 +1,43 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/test-hooks-Bi6b9tgW.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/index-BXkpZCbh.js       143.25 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 95ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5231/
+
+Running 1 test using 1 worker
+
+[QA9] release at ~1,995 ms: validated=false render-error=true; message=true
+  ✘  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:143:1 › FR-20/FR-03 tolerance window: a held render released inside 2,000 ms must complete, not fail at 1,990 ms (2.5s)
+
+
+  1) docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:143:1 › FR-20/FR-03 tolerance window: a held render released inside 2,000 ms must complete, not fail at 1,990 ms 
+
+    Error: render completing at <2,000 ms must be accepted
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      182 |   // and the output must be accepted. The implementation's 1,990 ms watchdog lead
+      183 |   // rejects it first. Executed violation of the success-side condition.
+    > 184 |   expect(success.validated, 'render completing at <2,000 ms must be accepted').not.toBeNull()
+          |                                                                                    ^
+      185 |   await resetHooks(page)
+      186 | })
+      187 |
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:184:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-failclosed-FR-20-FR-03--e7a66-mplete-not-fail-at-1-990-ms/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-failclosed-FR-20-FR-03--e7a66-mplete-not-fail-at-1-990-ms/error-context.md
+
+  1 failed
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:143:1 › FR-20/FR-03 tolerance window: a held render released inside 2,000 ms must complete, not fail at 1,990 ms 

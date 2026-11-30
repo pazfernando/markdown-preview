@@ -1,0 +1,5 @@
+paragraph literal bytes: 79
+repeated length: 262144 blocks: 3319 distinct: 2
+unique length: 262144 blocks: 2321 distinct: 2321
+memoised eligible (unique*2<=blocks)? false
+boundary bytes: 262145 delta: 1

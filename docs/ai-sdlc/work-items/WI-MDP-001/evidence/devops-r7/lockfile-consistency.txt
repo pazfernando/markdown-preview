@@ -1,0 +1,7 @@
+# npm ci --dry-run (no install performed)
+
+up to date in 274ms
+
+24 packages are looking for funding
+  run `npm fund` for details
+EXIT=0

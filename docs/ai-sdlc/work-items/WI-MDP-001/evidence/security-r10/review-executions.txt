@@ -1,0 +1,10 @@
+== typecheck ==
+OK
+> tsc --noEmit
+
+== unit ==
+OK
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m114 passed[39m[22m[90m (114)[39m
+== secret regex scan ==
+secret-scan-exit=1 (1 = no matches)

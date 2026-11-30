@@ -1,0 +1,35 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 100ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5232/
+
+Running 7 tests using 1 worker
+
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-a11y.spec.ts:70:1 › MDP-10/NF-01/02: 320/375 px stacked mode — no overflow, no overlap, both surfaces reachable via the view switch (362ms)
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-a11y.spec.ts:85:1 › MDP-10/NF-01/02: 768/1280 px desktop shows both panels side by side without overlap (213ms)
+[QA9] zoom proxy: scrollWidth=375 clientWidth=375
+  ✓  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-a11y.spec.ts:96:1 › MDP-10/NF-02: simulated 200% zoom keeps the page usable without horizontal overflow (proxy, recorded) (291ms)
+  ✓  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-a11y.spec.ts:114:1 › MDP-10/NF-03: interactive hit areas are at least 44x44 CSS px, including Retry in the error state (253ms)
+[QA9] keyboard order in source view from open-file: view-source -> view-preview -> editor -> BODY -> open-file
+  ✓  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-a11y.spec.ts:144:1 › MDP-10/NF-03: keyboard order reaches editor, view switch, preview region and Retry; no trap (253ms)
+  ✓  6 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-a11y.spec.ts:198:1 › MDP-10/NF-04: accessible names, roles and live-region announcement counts (140ms)
+[QA9] contrast body text: 17.76:1 (threshold 4.5)
+[QA9] contrast status: 7.56:1 (threshold 4.5)
+[QA9] contrast pending: 7.56:1 (threshold 4.5)
+[QA9] contrast empty hint: 7.56:1 (threshold 4.5)
+[QA9] contrast error message: 7.75:1 (threshold 4.5)
+[QA9] contrast button text: 6.88:1 (threshold 4.5)
+[QA9] contrast tab text: 17.76:1 (threshold 4.5)
+[QA9] contrast active tab text: 6.88:1 (threshold 4.5)
+[QA9] contrast disabled button text: 9.05:1 (threshold 4.5)
+[QA9] focus indicator computed: {"style":"solid","width":"3px","color":"rgb(11, 79, 209)","offset":"2px"}
+  ✓  7 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-a11y.spec.ts:262:1 › MDP-10/NF-04: text contrast is at least 4.5:1 for the specified computed-style pairs (139ms)
+
+  7 passed (4.2s)

@@ -1,0 +1,46 @@
+built-artifact checks — 2026-11-28T01:44:11Z
+--- dist file list ---
+dist/assets/index-cAvYaL3f.js
+dist/index.html
+dist/styles.css
+file count: 3
+--- CSP content attribute (whitespace-collapsed) ---
+content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'"
+--- policy directives containing unsafe-* (excluding the source comment) ---
+0
+--- unsafe-* textual occurrences overall ---
+1
+--- inline script blocks without src ---
+<script type="module" crossorigin src="/assets/index-cAvYaL3f.js">
+--- inline style attributes ---
+0
+--- external http(s) urls in html ---
+count: 0
+--- sourcemaps ---
+0
+--- bundle network/storage/eval tokens ---
+fetch( : 0
+XMLHttpRequest : 0
+sendBeacon : 0
+WebSocket : 0
+EventSource : 0
+localStorage : 0
+sessionStorage : 0
+indexedDB : 0
+eval( : 0
+new Function : 0
+--- test bridge markers ---
+__mdpTest : 0
+test-hooks : 0
+VITE_TEST_HOOKS : 0
+--- innerHTML occurrences in bundle ---
+5
+--- ceiling literals ---
+n`,n.chooseMd);if(e.size>262144)throw new r(`size`,n.too
+dFailed)}if(o.byteLength>262144)throw new r(`size`,n.too
+.el.editor.value.length<=262144?so(e):queueMicrotask(e)}
+--- w3.org namespace constants ---
+http://www.w3.org/1998/Math/MathML`
+http://www.w3.org/1999/xhtml
+http://www.w3.org/1999/xhtml`
+http://www.w3.org/2000/svg`

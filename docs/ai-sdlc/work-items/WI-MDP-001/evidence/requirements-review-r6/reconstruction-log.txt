@@ -1,0 +1,45 @@
+WI-MDP-001 requirements r6 reconstruction verification log
+Reviewer: ai-sdlc-security. All commands executed locally at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001.
+No Git, .git, network, build, browser or application test was executed.
+
+1. Input hashes (sha256sum, before analysis)
+- requirements.md = 7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad (matches handoff)
+- requirements-change-r6.md = 8efc8c7ab4c9f914e83e3b427aa0f893891cdbd9c8433ad4611e8ed3efce75ae (matches handoff)
+- revisions/requirements-r5-sha256-bc6d6b6f...md = bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037 (matches filename and handoff)
+- requirements-review-r5.md = f83401b1265780d622013bcd0b6beba483f762a6c860b53e9127c09add7dae7f (matches handoff)
+- owner-decisions.md = e46b5c6711c3ddc177b30127356136e453cc8b805c692b4b6294cd509f47f880 (matches handoff and r6 overlay)
+- WORK_ITEM.md = 1ba4b6a4c36e1cf072ac3623b0c31095d19409fc2a8836f2fa40ad12bdae078b (matches handoff and r6 overlay)
+- PRODUCT_CONTEXT.md = b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d, AGENTS.md = 39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4,
+  PROJECT.md = ec940cf9..., GLOSSARY.md = 340e59a2..., PRODUCT_CONSTRAINTS.md = d6bb8963..., scope-2026-11-26.md = 7c42d58d... (all equal to the change record's preservation table)
+- ASSUMPTIONS-FOR-APPROVAL.md = 751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7 (sealed, byte-identical)
+- requirements-change-r5.md = 02addeabef65fa9fd3bd330f18dd98fa0a4c85e2fbd38b84fe5e82d2a098f377
+- revisions r1/r2/r3, r3-to-r4.patch, r4-delta.md, r4 snapshot: cc755d95... / 6add860f... / 0f411c15... / 6c6cbdf2... / fcc4f559... / ef0ca725... (all equal)
+
+2. Embedded diff extraction
+- ````diff` block extracted from requirements-change-r6.md via python3 regex; body SHA-256 66e6d359743205f9470718b30a59a0d1b4b625233b209f01b828bb2c53f608ad (7 hunks).
+- Stored as evidence/requirements-review-r6/diff-embedded-change-record.diff.
+
+3. Independent r5->r6 diff
+- diff -u of the r5 snapshot against requirements.md: 7 hunks (@@ -6,9; -91,8; -106,7; -137,7; -169,10; -197,11; -212,7), identical hunks to the embedded diff.
+- After normalising the two header path/timestamp lines, actual diff and embedded diff are byte-equal except studio header lines: diff header line set comparison showed the only divergent lines are the +++ header line (and the strings differ only by date/timestamp/path content vs '-'). Body hunks identical. Stored as evidence/requirements-review-r6/diff-actual.diff.
+
+4. Forward reconstruction (executed)
+- r5 snapshot copied to /tmp/recon-r6/requirements-r5.md; embedded diff applied with patch -p0.
+- Result sha256 = 7c2c9d59b6d885e72da08b00a5fd2776a0bcd0c73e7b551c1d913caea29528ad; cmp identical to requirements.md -> FORWARD EXACT.
+
+5. Reverse reconstruction (executed)
+- requirements.md copied and the same diff applied with patch -p0 -R -o requirements-r6-back-recon.md.
+- Result sha256 = bc6d6b6f04b9c741072ca422602b719847c5ad02a7a9bccb0e622ca111f74037; cmp identical to the preserved r5 snapshot -> REVERSE EXACT.
+
+6. Scope checks
+- awk-extracted section "## 5. Rendering-safety acceptance criteria" hashed identically (553f0116e67d561a29dfcda13d22f9811239c164172b46a564331890b9037278) in r5 and r6.
+- awk-extracted section "## 7. Observable behaviour and states" hashed identically (b787297896986d9a78cde624d118083957dcc012308ef084c9a0c9fc58318760) in r5 and r6.
+- Operative changed lines: FR-03, FR-04, FR-18, NF-05, MDP-02, MDP-03, MDP-05, two §9 provenance rows, DEC-03 = 10 lines, matching the change record's claim. MDP-04 is untouched context.
+- grep: no "524,288"/"524,289"/"512 KiB" outside the r6 supersession sentence (line 16) and the historical r5 overlay (line 30). "1 MiB" survives only at historical lines 30/44/61.
+- Budget occurrence grep counts r5 -> r6: "500 ms" 6->7, "100 ms" 4->5, "1 second" 4->5, "2 seconds" 3->4, "4× CPU" 3->4, "375 × 812" 2->3, "44 × 44" 2->2, "4.5:1" 2->2; each +1 is the r6 overlay's own preservation sentence.
+- Message variant check: only "256 KiB" and byte forms 262,144/262,145 used; no "256 KB"/"256KB"/"0.25 MiB". Unique message string "File too large. Maximum: 256 KiB." appears exactly twice (FR-18 and DEC-03); MDP-05 references it.
+- python3 assert: 256*1024 = 262144; 262145 = ceiling+1 boundary.
+- Provenance counts line unchanged: 44 IDs, 20 SOURCED / 24 DESIGN ASSUMPTION / 0 UNRESOLVED.
+
+7. Read-back after write
+- sha256sum re-run over all inputs and snapshots after staging evidence: all unchanged from §1 values.

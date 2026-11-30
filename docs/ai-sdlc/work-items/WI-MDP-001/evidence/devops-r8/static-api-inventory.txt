@@ -1,0 +1,37 @@
+=== dangerous API inventory: src + public ===
+innerHTML : 2
+outerHTML : 0
+insertAdjacentHTML : 0
+document\.write : 0
+eval\( : 0
+new Function : 0
+createContextualFragment : 0
+fetch\( : 0
+XMLHttpRequest : 0
+sendBeacon : 0
+WebSocket : 0
+EventSource : 0
+localStorage : 0
+sessionStorage : 0
+indexedDB : 0
+window\.open : 0
+location\.(assign|replace) : 0
+document\.cookie : 0
+postMessage\( : 0
+
+=== innerHTML occurrences (file:line) ===
+src/preview-controller.ts:170:    staging.innerHTML = content
+src/preview-controller.ts:204:  return container.innerHTML
+
+=== type suppression / residue in src ===
+as any : 0
+: any : 0
+@ts-ignore : 0
+@ts-nocheck : 0
+@ts-expect-error : 0
+console\.(log|debug|warn|error) : 0
+debugger : 0
+TODO|FIXME|XXX|HACK : 0
+
+=== skipped/focused tests ===
+0

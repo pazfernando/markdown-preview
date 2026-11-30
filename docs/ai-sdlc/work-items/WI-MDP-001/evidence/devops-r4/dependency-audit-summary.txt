@@ -1,0 +1,16 @@
+## npm audit (registry metadata only; no user content)
+command: npm audit --json
+date_utc: 2026-11-27T15:56:11Z
+npm: 11.19.1
+vulnerabilities_total: 0
+info: 0
+low: 0
+moderate: 0
+high: 0
+critical: 0
+deps_total: 128
+deps_prod: 9
+deps_dev: 119
+deps_optional: 50
+prod_scope_vulnerabilities: 0 (info 0, low 0, moderate 0, high 0, critical 0)
+prod_deps: 9, dev_deps: 119

@@ -1,0 +1,35 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/test-hooks-Bi6b9tgW.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/index-BXkpZCbh.js       143.25 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 266ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5231/
+
+Running 7 tests using 1 worker
+
+[QA9] repeated 256KiB paste x20: preview min/med/max 258.9/288.2/413.9 ms; frame1 med 1.0 ms; frame2 min/med/max 259.4/288.6/414.5 ms; outcomes validated
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-timing.spec.ts:34:1 › NF-05/MDP-02: 20 paste edits over repeated 256 KiB preview <= 2,000 ms and display <= 500 ms (7.7s)
+[QA9] unique 256KiB round 0: preview 1164.2 ms, display frame2 1164.9 ms, paragraphs 2362
+[QA9] unique 256KiB round 1: preview 914.1 ms, display frame2 914.2 ms, paragraphs 2362
+[QA9] unique 256KiB round 2: preview 829.2 ms, display frame2 829.3 ms, paragraphs 2362
+[QA9] unique 256KiB preview samples min/med/max 829.2/914.1/1164.2 ms
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-timing.spec.ts:67:1 › NF-05/MDP-02: mostly-unique 256 KiB paste completes, keeps every paragraph and previews <= 2,000 ms (3.2s)
+[QA9] repeated 256KiB typing x20: preview min/med/max 80.2/103.8/144.9 ms; frame1 med 119.2 ms; frame2 min/med/max 106.8/129.2/168.3 ms; outcomes validated
+  ✓  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-timing.spec.ts:92:1 › NF-05: 20 real keyboard edits at 256 KiB preview <= 2,000 ms and display <= 500 ms (4.6s)
+[QA9] 1024 bytes paste x20: preview median/max 19.5/39.0 ms; display frame2 median/max 26.3/39.2 ms
+[QA9] 102400 bytes paste x20: preview median/max 108.8/153.0 ms; display frame2 median/max 109.0/153.1 ms
+  ✓  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-timing.spec.ts:121:1 › NF-05: 20 paste edits over 1 KiB and 100 KiB documents stay inside preview and display budgets (3.7s)
+[QA9] trusted paste 256KiB round 0: 1 input event(s), frame1 53.9 ms, frame2 64.8 ms, preview 200.1 ms (validated)
+[QA9] trusted paste 256KiB round 1: 1 input event(s), frame1 50.5 ms, frame2 61.0 ms, preview 182.2 ms (validated)
+  ✓  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-timing.spec.ts:146:1 › NF-05/MDP-02: real trusted 256 KiB clipboard paste meets display and preview budgets (1.3s)
+[QA9] screenshot pixel-change bound after 256KiB paste: 495.2 ms (includes capture overhead)
+  ✓  6 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-timing.spec.ts:172:1 › NF-05 display cross-check: pixel change in the editor is visible within 500 ms of the input event (793ms)
+[QA9] MDP-01 preview 16.5 ms (validated)
+  ✓  7 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-timing.spec.ts:213:1 › FR-03/MDP-01: typing # Title renders a level-one heading without submit (147ms)
+
+  7 passed (24.1s)

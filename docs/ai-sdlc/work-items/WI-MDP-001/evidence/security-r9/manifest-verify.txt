@@ -1,0 +1,40 @@
+# evidence/security-r9 — manifest verification log (ai-sdlc-security, run 2026-11-27/28)
+
+Reviewer: ai-sdlc-security. All commands executed by this reviewer from
+`/home/pazfernando/projects/markdown-preview` (root/cwd) unless noted. No Git, `.git`, provider,
+network-target or installation operation was performed. Only files under
+`docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r9/` and
+`security-review-implementation-r9.md` were written by this reviewer.
+
+## Context hash verification (sha256sum)
+
+```
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md          == handoff
+d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md == r8 handoff
+3e3906979f7d53f96068151c6df6a51b600458b565ec66f66cda9fa98a821da0  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r8.md == handoff
+d953acf7d79fec5e6cf03ab801176a027bcd2fd1bdb830144c8c53773fd896b4  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r9.md == handoff
+fab5a75efea32320bdab22e5147a613e65b02a7806bd93fcc72b412d05a3a32d  docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r9.md == handoff
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md == handoff
+```
+All six reproduced exactly.
+
+## evidence/r9 manifest reverify
+
+Command: `sha256sum -c docs/ai-sdlc/work-items/WI-MDP-001/evidence/r9/hashes.txt`
+Result: 21 files OK + implementation-correction-r9.md OK (22/22 as declared).
+
+## source/test manifest reverify
+
+Command (from repo root): `sha256sum -c docs/ai-sdlc/work-items/WI-MDP-001/evidence/r9/source-test-manifest.txt`
+Result: exit 0, 36/36 OK, 0 FAILED. The reviewed bytes (including the exact `src/app.ts`,
+sanitizer, parser, validator and all tests) are the bytes on disk.
+
+## evidence/devops-r9 manifest reverify
+
+Command: `sha256sum -c docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r9/hashes.txt`
+Result: 25/25 OK.
+
+## Implementation report manifest (preservation.txt readback)
+
+READ (not recomputed line-by-line by this reviewer beyond the files above; contents read and
+consistent with §9 of implementation-correction-r9.md).

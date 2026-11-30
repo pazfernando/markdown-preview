@@ -1,0 +1,38 @@
+# built-artifact checks (python extraction; supersedes a failed single-line grep)
+files:
+  dist/assets/index-Bz451nN2.js
+  dist/index.html
+  dist/styles.css
+
+## CSP meta policy:
+   default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'
+  unsafe-inline present: False
+  unsafe-eval present: False
+  requires_self_script: True
+
+## inline script blocks without src: 0
+## inline style= attributes: 0
+## external http(s) URLs in index.html: none
+
+## bundle token counts
+  fetch(           0
+  XMLHttpRequest   0
+  sendBeacon       0
+  WebSocket        0
+  EventSource      0
+  localStorage     0
+  sessionStorage   0
+  indexedDB        0
+  eval(            0
+  new Function     0
+  innerHTML        5
+
+## test-hook markers in production bundle
+  __mdpTest          0
+  test-hooks         0
+  mdpTestBridge      0
+
+## sourcemaps: 0
+## bundle sha256: 94ed0d7fe51018c650c07746ab98ffe98d786c04bcf4f2dbf1fd59c093b9aac1 dist/assets/index-Bz451nN2.js
+## ceiling message in bundle: True
+## bundle bytes: 141235

@@ -1,0 +1,29 @@
+# runtime dependency licenses and lockfile integrity 2026-11-27T16:17:25-05:00
+markdown-it  15.0.3 license=MIT integrity=present
+dompurify    3.5.0 license=(MPL-2.0 OR Apache-2.0) integrity=present
+linkify-it   6.1.0 license=MIT integrity=present
+mdurl        2.1.0 license=MIT integrity=present
+punycode.js  2.3.1 license=MIT integrity=present
+uc.micro     3.0.0 license=MIT integrity=present
+entities     8.1.0 license=BSD-2-Clause integrity=present
+lockfile packages: 128 withIntegrity: 128 lockfileVersion: 3
+installed dompurify: 3.5.0 (MPL-2.0 OR Apache-2.0)
+installed markdown-it: 15.0.3 MIT
+
+## declared ranges
+{
+ "version": "0.1.0",
+ "dependencies": {
+  "dompurify": "^3.5.0",
+  "markdown-it": "^15.0.3"
+ },
+ "devDependencies": {
+  "@playwright/test": "^1.65.1",
+  "@types/markdown-it": "^14.2.0",
+  "@types/node": "^26.6.11",
+  "jsdom": "^31.0.1",
+  "typescript": "^7.0.2",
+  "vite": "^8.4.0",
+  "vitest": "^5.1.2"
+ }
+}

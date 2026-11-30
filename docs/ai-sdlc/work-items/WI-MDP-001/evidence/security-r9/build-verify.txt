@@ -1,0 +1,31 @@
+# evidence/security-r9 — build/typecheck/unit/artifact verification
+
+Reviewer: ai-sdlc-security, executed 2026-11-27/28 UTC timestamps. Bounded local commands only.
+
+## Build reproduction and artifact digest
+
+```
+rm -rf dist && npm run build      # exit 0
+sha256sum dist/index.html dist/styles.css dist/assets/*.js
+f45bd233276351cf322ee78f2770d7bcd099a03677798b0d1a2b15bf33bf1048  dist/index.html
+e9cf44fb8cc9a6c6727bae98a225c849945b4f9988b76c44d63bf1683d763b15  dist/styles.css
+f65cd7ac061bc8f6f2f743ebde228d631881c649ddd2ff37ea39bf931e238c9d  dist/assets/index-cAvYaL3f.js
+```
+These match `evidence/devops-r9/artifact-set-lines.txt` digit-for-digit, whose own SHA-256 is
+`b76b7a36b6f408f2ea32668bb3010199728e059965ba8087f16977d709688450`
+(`sha256sum artifact-set-lines.txt` → same value). The delivered candidate artifact is therefore
+independently reproduced from the reviewed source bytes by this reviewer.
+
+## dist-test build for hostile probes
+
+```
+npm run build:test    # exit 0 (test bundle with __mdpTest bridge, NOT the delivery artifact)
+```
+
+## typecheck and unit tests
+
+```
+npm run typecheck   # exit 0, clean
+npm run test:unit   # exit 0 — Test Files 6 passed (6); Tests 113 passed (113)
+```
+Unit pass counts independently reproduced (113/113), not merely restated from developer reports.

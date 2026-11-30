@@ -1,0 +1,35 @@
+Requirements review r7 — independent diff reconstruction log
+Reviewer: ai-sdlc-security (requirements gate). Observed model: nan/glm5.3-flash. Date: 2026-11-27.
+
+Executed commands and results (all run by this reviewer from WI dir; no Git/.git access performed):
+
+1. sha256sum docs/ai-sdlc/PRODUCT_CONTEXT.md docs/ai-sdlc/scope-2026-11-26.md WORK_ITEM.md owner-decisions.md revisions/requirements-r6-...md requirements.md requirements-change-r7.md requirements-review-r6.md
+   -> b17b146a409ecaa54a45627136b4ff6d..ok (7c42d58d scope, b81a2e30 WI, 0986884c owner; all matched handoff),
+      snapshot 7c2c9d59e7b551c1d913caea29528ad ok, requirements 5beb4806ccb589f245e2 ok, change record 975880af0b207a96858a20 ok, review-r6 ce54df63551c1d33 ok.
+
+2. diff -u revisions/requirements-r6-sha256-...md requirements.md  (forward reconstruction, independent of the change record)
+   -> 3 hunks: (a) revision table/status update + new "Revision 7 — current authority and bounded delta" overlay;
+      (b) NF-05 operative line: "input-to-editor-display stays within 100 ms" -> "stays within 500 ms";
+      (c) MDP-02 operative line: "input display meets 100 ms" -> "meets 500 ms".
+   Content matches the "Exact reversible unified diff" embedded in requirements-change-r7.md.
+
+3. patch -R on r7 work copy -> /tmp/r6-reconstructed.md; sha256 7c2c9d59e7b551c1d913caea29528ad
+   -> byte-identical to revisions/requirements-r6-sha256-7c2c9d59...md (reverse reconstruction succeeds).
+
+4. Python section comparison r6 snapshot vs r7: sections "5. Rendering-safety", "7. Observable behaviour",
+   "9. Provenance table", "10. Product decisions", "11. Blocking questions" byte-identical.
+   NF-05 500ms asserted once in S6; MDP-02 500ms once in S8; no residual operative "stays within 100 ms"/"meets 100 ms".
+   Counts line unchanged: 44 IDs = 20 SOURCED / 24 DESIGN ASSUMPTION / 0 UNRESOLVED.
+   Ceiling strings preserved: "262,144 bytes inclusive" x2, "262,145" x4; budgets preview 500 ms, file 1 s, fail-closed 2 s intact.
+
+5. Residual "100 ms" mentions in requirements.md r7: only the r7 overlay description (line 17) and the preserved
+   historical r4/r5/r6 overlay narrative (lines 33/47/59) — superseded by the Revision 7 overlay per its own text,
+   preserved byte-identical as historical record. No operative criterion contains a 100 ms editor-display budget.
+
+6. Preservation spot-checks (independent hashes vs change record table): AGENTS.md 39be8930 ok; GLOSSARY 340e59a2 ok;
+   PRODUCT_CONSTRAINTS d6bb8963 ok; PROJECT.md ec940cf9 ok; scope 7c42d58d ok; PRODUCT_CONTEXT b17b146a ok;
+   WORK_ITEM b81a2e30 ok; owner-decisions 0986884c ok; ASSUMPTIONS-FOR-APPROVAL 751d2b41 ok;
+   redesign-proposal 00fbfa30 ok; REVIEWER-AND-ARCHITECTURE-PROPOSAL 6fb2cab3 ok; requirements-review-r6 ce54df66 ok.
+   Full table includes many developer-evidence/logs entries not re-hashed individually (declared limitation).
+
+Documentary-only task: no application test, build, browser run or performance measurement was executed.

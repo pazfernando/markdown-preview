@@ -145,3 +145,54 @@ Explicitly NOT authorized by this decision:
 - Any acceptance of the current implementation or of a future design.
 
 This decision changes no requirement, no approved architecture (HD-MDP-02 remains in force for the current implementation) and no verification gate. A later owner answer is required before any prototype or construction.
+
+
+## HD-MDP-11 — maximum size reduced to 256 KiB, prototypes NOT AUTHORIZED (2026-11-27)
+
+Literal instruction from Fernando Paz:
+
+> "baja a 256kb no hagas prototipos, cambia la implementacion con ese parametro... ademas no entiendo para que quieres tener prototipos ....cual es tu razonamiento?"
+
+Interpretation stated to Fernando before execution and recorded here: **256 KiB = 262,144 bytes**, using the same KiB convention already recorded in HD-MDP-08 (512 KiB = 524,288 bytes). It governs loaded-file byte counting and every size boundary or fixture.
+
+What this decision authorizes and changes:
+
+- Reduce the maximum loaded `.md` size from 524,288 bytes (HD-MDP-08) to **262,144 bytes inclusive**, measured in raw bytes before decoding, with the rejection message reworded accordingly in the next requirements revision.
+- Change the **existing implementation only** with that parameter: no prototype, no redesign, no new architecture and no alternative renderer.
+- All other criteria remain unchanged: preview 500 ms, input-to-editor display 100 ms, file processing 1 s, fail-closed 2 s, the mandated 375 × 812 viewport with 4× CPU throttling, document semantics, security protections and accessibility obligations. A smaller ceiling is not evidence that those budgets pass.
+- Requirements revision r6 (ceiling only) must be reviewed independently by the declared reviewer `ai-sdlc-security` on its exact hash before any application code changes. The r5 PASS remains bound only to `bc6d6b6f…f74037`; it does not certify 262,144-byte fixtures or measurements.
+
+Explicitly closed by this decision:
+
+- The prototype/redesign approval question labelled HD-MDP-11 in `redesign-proposal.md` (SHA-256 `00fbfa30…dcb7`) is answered **"no"**. The prototype request is **NOT AUTHORIZED**. HD-MDP-10 remains a historical design-only record; nothing in it is constructed, benchmarked or added as a dependency.
+- No architecture change, dependency, reduced-scope exception, criteria change other than the ceiling, or fallback that weakens acceptance.
+
+Reasoning given to Fernando, recorded so the question is not left implicit: the r5/r6 developer measurements showed the unchanged budgets missed even at 524,288 bytes (mostly-unique-block preview 849–1,031 ms and editor display above 100 ms), and the existing memoised path had already been tuned. A bounded prototype was proposed only to test, cheaply and outside production code, whether a windowed or incremental design could meet those budgets before committing to one. It was never requested as a deliverable, feasibility was never claimed, and no prototype was built. With the ceiling reduced and prototypes closed, the work returns to the existing implementation and a measured 256 KiB correction.
+
+Not authorized by this record: remote, push, PR, login, publication, hosting, deployment, human acceptance, substitution for QA or Security evidence, or any claim that the implementation meets the unchanged budgets.
+
+
+## HD-MDP-12 — editor response budget 500 ms (2026-11-27)
+
+Fernando Paz: “aumento a 500ms el tiempo y continua”. Coordinator interpretation stated before execution: increase input-to-editor display from 100 ms to 500 ms; preview already has 500 ms and retains it. Retain 256 KiB (262,144 raw bytes), 1 s file processing, 2 s fail-closed, mobile/4x CPU profile and all semantics/security/accessibility protections. Existing architecture only; no prototype or redesign. Continue requirements revision, independent review, implementation/test alignment and independent QA/Security. No remote, publication or deployment. Mostly-unique preview failure is not waived; historical timing evidence is not retroactively certified.
+
+
+## HD-MDP-13 — preview budget 2 seconds (2026-11-27)
+
+Fernando Paz's literal instruction: “aumenta a 2 segundos”. The Coordinator stated the contextual interpretation before execution: increase the live-preview acceptance budget from 500 ms to 2,000 ms, the outstanding performance failure. Editor display remains 500 ms, ceiling 262,144 raw bytes, file processing 1 s, fail-closed 2 s, mandated viewport/CPU profile and all semantics/security/accessibility unchanged. No prototype, redesign, sanitizer replacement or deployment authorized. Continue bounded requirements revision and independent review before test/implementation alignment and independent QA/Security. Equal preview and fail-closed budgets do not waive either criterion or certify historical results.
+
+
+## HD-MDP-14 — r8 requirements review model recovery (2026-11-27)
+
+Fernando Paz answered “si” to using DeepSeek V4 Flash for another attempt at the r8 requirements review. Authorize nan/deepseek-v4-flash for this recovery only, retaining ai-sdlc-security, all criteria and independent-review obligations. No standing default change or silent model substitution; if unavailable, report the blocker. No prototype/redesign, publication or deployment.
+
+## HD-MDP-15 — r9 QA and Security report recovery model (2026-11-28)
+Fernando Paz explicitly answered “si autorizo” to using DeepSeek V4 Flash to recover both missing r9 reports, QA and implementation Security. Authorize nan/deepseek-v4-flash for one recovery attempt per existing specialist only. Preserve captured evidence and unchanged criteria: 262,144 bytes, preview 2,000 ms, editor 500 ms, file 1 s, fail-closed 2 s. No standing default change; no silent substitute if unavailable. No prototype, redesign, source changes, publication, deployment or acceptance authorized.
+
+## HD-MDP-16 — failure-state deadline 5 seconds (2026-11-28)
+Fernando Paz: “pon a 5 segundos , quiero que ya salgamos de ese pantano”. Context: Security S9-01 reports failure-state surfacing at 2.10 s vs 2 s. Coordinator interpretation explicitly stated before action: increase only the fail-closed failure-state deadline to 5,000 ms. Preview success remains 2,000 ms; editor display 500 ms; maximum 262,144 raw bytes; file processing 1 s and all security, semantics, accessibility criteria remain. Continue bounded existing-implementation adjustment and independent verification. No prototype, redesign, dependency/sanitizer replacement, publication, deployment, waiver of other findings or acceptance authorized. Historical FAIL reports remain point-in-time records. Requirements must distinguish preview success deadline from failure-state deadline; no success after 2,000 ms is newly authorized by this instruction.
+
+## HD-MDP-17 — human acceptance of the verified local version (2026-11-28)
+Fernando Paz explicitly answered “si acepto” to the Coordinator's question accepting the local version with its disclosed limitations. Acceptance binds code a99e19bbcf791b8a1d3da82926ddb27f8ddde3cc, implementation evidence addae4bf778e45613196e23c05ae6bbed7069f1a, requirements r9 9f187b09f9d2f6324f717a02a07811b8728d29a984c27ae190ceb28919ab0b2e, QA PASS qa-report-r10.md (SHA-256 fd376da60c93f2d6716804c30808bd2a87857e2c54a51a13b4c79f2c83cb661b), and Security PASS security-review-implementation-r10.md (SHA-256 4e187f0848e8172caec41fef8eb9061e8829a9fcdb9b53f774ad4d86a591b498). Report hashes independently reproduced at acceptance recording.
+Scope: maximum 262,144 raw bytes; preview success 2,000 ms; editor display 500 ms; failure state 5,000 ms. Local-only environment and disclosed verification limitations/advisories remain as documented in the r10 completion checkpoint and specialist reports, including single host/Chromium, instrumented browser builds, simulated accessibility checks and the same-reviewer limitation.
+Status: ACCEPTED LOCAL VERSION. No active work or pending acceptance decision. Acceptance does not authorize publication, hosting, push, PR, merge, deployment or changes to architecture/dependencies. Not deployed. No Git operations or commits performed to record this acceptance.

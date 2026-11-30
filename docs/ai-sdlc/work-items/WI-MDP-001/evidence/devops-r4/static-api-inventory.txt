@@ -1,0 +1,36 @@
+## Static dangerous-API inventory (src + public)
+date_utc: 2026-11-27T15:56:17Z
+count[innerHTML]=2
+  src/preview-controller.ts:143:    staging.innerHTML = content
+  src/preview-controller.ts:177:  return container.innerHTML
+count[outerHTML]=0
+count[insertAdjacentHTML]=0
+count[document\.write]=0
+count[eval\(]=0
+count[new Function]=0
+count[setTimeout\("]=0
+count[setInterval\("]=0
+count[fetch\(]=0
+count[XMLHttpRequest]=0
+count[sendBeacon]=0
+count[WebSocket]=0
+count[EventSource]=0
+count[localStorage]=0
+count[sessionStorage]=0
+count[indexedDB]=0
+count[window\.open]=0
+count[location\.(assign|replace)]=0
+count[createContextualFragment]=0
+count[DOMPurify]=6
+  src/validate.ts:21: * browser normalisation rather than trusting that DOMPurify removed everything.
+  src/sanitize.ts:1:import DOMPurify from 'dompurify'
+  src/sanitize.ts:39: * DOMPurify have already decoded character references), after removing all
+  src/sanitize.ts:83:DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+  src/sanitize.ts:113:  return DOMPurify.sanitize(dirty, {
+  src/preview-controller.ts:94: * DOMPurify returns a DocumentFragment, so the sanitised result is never
+
+## Type-suppression inventory (src)
+none
+
+## Test-only suppression inventory (tests)
+none

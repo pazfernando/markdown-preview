@@ -1,0 +1,48 @@
+# AI-SDLC security requirements review — WI-MDP-001 r8 delta verification log
+
+Reviewer: ai-sdlc-security — 2026-11-27 (UTC-5). Work-item directory: /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001. No Git/.git access, no code/test edits, no installs, no delegation, no external effects. Writes: only requirements-review-r8.md and evidence/requirements-review-r8/.
+
+## 0. Recovery context
+- Coordinator confirmed requirements-review-r8.md absent before this run (`ls: cannot access 'requirements-review-r8.md': No such file or directory` in this reviewer's own check). The earlier r8 review dispatch ended in provider timeout without a delivered verdict; no prior report or PASS existed to inherit. This is the single bounded recovery authorized by the Coordinator; configured default model used, no override.
+
+## 1. Input hashes (sha256sum, direct from disk)
+All matched the handoff and prior records:
+- requirements.md (r8 reviewed artifact) d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245
+- revisions/requirements-r7-sha256-5beb48062dfa2b7c1fe7be118fd3ec442a11a070ad492ad16e39ccb589f245e2.md 5beb4806...5f245e2 (predecessor snapshot, hash reproduced)
+- requirements-change-r8.md a6cc6896...b0d55ec49b77
+- requirements-review-r7.md 3dbfc499...b681ccba (predecessor PASS read on disk)
+- docs/ai-sdlc/PRODUCT_CONTEXT.md b17b146a...1b36b4ff6d (matches handoff)
+- docs/ai-sdlc/scope-2026-11-26.md 7c42d58d...0f627f60 (matches handoff)
+- WORK_ITEM.md ab75a71a...9603b8e681e7 (matches r8 overlay binding)
+- owner-decisions.md (HD-MDP-13 read) 5ef3ecc9...d5026a0c6d (matches handoff)
+- docs/ai-sdlc/PROJECT.md ec940cf9...8bc3242ad1; GLOSSARY.md 340e59a2...14923; PRODUCT_CONSTRAINTS.md d6bb8963...4d82580; AGENTS.md 39be8930...40ba4 (all match the r7 review's recorded values and the change record's preservation table)
+- docs/ai-sdlc/REVIEWER-AND-ARCHITECTURE-PROPOSAL.md 6fb2cab3...768479c12 (matches preservation table)
+- devops-report-r8.md 7c7818ae...dad9f58f and implementation-correction-r8.md 5e040286...39dbbd4 (match WORK_ITEM r8 checkpoint records)
+- Implementation facts (branch feat/wi-mdp-001, base 2b78c6f2..., test/docs c384d97d..., evidence HEAD 5d35b1af...) treated as Coordinator-supplied documentary references only; no Git or .git inspection performed.
+
+## 2. Forward diff reconstruction (independent)
+- `diff -u revisions/requirements-r7-sha256-5beb...md requirements.md` produced 60 lines / 3 hunks; captured in evidence/requirements-review-r8/diff-actual.diff.
+- Hunks found: (a) revision table r7 row updated to PASS + r8 row/status added + Revision 8 overlay inserted (administrative); (b) FR-03 preview 500 ms -> 2,000 ms; (c) NF-05 preview completes within FR-03's 500 ms -> 2,000 ms; (d) MDP-01 within 500 ms -> 2,000 ms and MDP-02 latest safe preview meets 500 ms -> 2,000 ms. Exactly four operative preview-budget substitutions, matching the change record's operative inventory.
+- python3 difflib cross-check of sections 4/6/8 confirmed exactly FR-03, NF-05, MDP-01, MDP-02 lines differ; every other line identical.
+- Sections byte-identical (python3 section compare, r7 snapshot vs r8): SS5 SEC-01-08, SS7 states, SS9 provenance (44 = 20 SOURCED / 24 DESIGN ASSUMPTION / 0 UNRESOLVED preserved), SS10 DEC-01-06, SS11 blocking questions. Only SS6/SS4/SS8 differ, solely at NF-05 / FR-03 / MDP-01 / MDP-02.
+
+## 3. Embedded diff correspondence and reversibility
+- The diff fenced in requirements-change-r8.md differs from the actual diff only in whitespace representation of empty deleted/context lines. Applied forward to a copy of the r7 snapshot with `patch --ignore-whitespace`, the embedded diff yields bytes byte-identical (cmp) to requirements.md r8 (d71c3f4b...). Captured: evidence/requirements-review-r8/r8-forward-reconstruction.md.
+- Reverse: `patch -R` with the reviewer's own forward diff reconstructs SHA-256 5beb4806...5f245e2, `cmp` byte-identical to the sealed r7 snapshot. Captured: evidence/requirements-review-r8/r7-reversed-reconstruction.md.
+
+## 4. Operative budget audit (python3 string/regex counts, r8 vs r7)
+- "2,000 ms": r8=5 (FR-03, NF-05, MDP-01, MDP-02, r8 overlay), r7=0.
+- "500 ms": r8=10 vs r7=12; the four removed occurrences are exactly the four preview assertions; remaining 500 ms occurrences are editor-display (NF-05, MDP-02), historical overlays and r8 overlay references. Section-4/6/8-level checks confirm FR-03/NF-05/MDP-01/MDP-02 now carry 2,000 ms and no preview line retains a 500 ms budget.
+- "1 second": r8=7 vs r7=6 (+1 from r8 overlay prose; criterion unchanged). "2 seconds": r8=7 vs r7=5 (+2 overlay prose; FR-20 fail-closed 2 s unchanged; MDP-13 "FR-20 appears by 2 seconds" unchanged). "262,144": r8=8 vs r7=7; "262,145": r8=5 vs r7=4 (both +1 overlay prose; ceiling/rejection unchanged). "375 × 812": r8=5; "4× CPU": r8=6 (unchanged operative occurrences).
+- Provenance counts line byte-identical; no relabelling attached to HD-MDP-13 beyond the overlay's SOURCED timing attribution.
+
+## 5. Authority reconciliation
+- owner-decisions.md HD-MDP-13: literal "aumenta a 2 segundos"; contextual interpretation stated before execution: preview 500 -> 2,000 ms ONLY, editor 500 ms / 262,144 raw bytes / file 1 s / fail-closed 2 s / profile unchanged; equal budgets waive neither; no prototype/redesign/sanitizer replacement/deployment; continue requirements revision, independent review before test/implementation alignment, and independent QA/Security.
+- WORK_ITEM.md HD-MDP-13 section matches; r7 requirements and its independent PASS hashes reproduced unchanged on disk.
+- Context declares requirements_review agent ai-sdlc-security (this reviewer) and skills [] explicitly; no skill claimed.
+
+## 6. Preservation spot-checks
+All checked entries of the change record's preservation table reproduced exactly: AGENTS.md, README.md, PRODUCT_CONTEXT.md, PROJECT.md, GLOSSARY.md, PRODUCT_CONSTRAINTS.md, scope-2026-11-26.md, ASSUMPTIONS-FOR-APPROVAL.md, redesign-proposal.md, REVIEWER-AND-ARCHITECTURE-PROPOSAL.md, WORK_ITEM.md, owner-decisions.md, requirements-change-r5/r6/r7, reviews r-2..r7 (r4..r7 re-hashed), requirements-review.md, devops-report-r8.md, implementation-correction-r8.md, implementation-decisions.md. Remaining listed developer evidence/log files were not exhaustively re-hashed (developer assertions retained).
+
+## Stored file hashes (completion)
+See hashes.txt (written after requirements-review-r8.md).

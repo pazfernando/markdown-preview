@@ -1,0 +1,11 @@
+markdown-preview@0.1.0 /home/pazfernando/projects/markdown-preview
+├─┬ dompurify@3.5.0
+│ └── @types/trusted-types@2.0.7
+└─┬ markdown-it@15.0.3
+  ├── argparse@3.0.4
+  ├── entities@8.1.0
+  ├── linkify-it@6.1.0
+  ├── mdurl@2.1.0
+  ├── punycode.js@2.3.1
+  └── uc.micro@3.0.0
+

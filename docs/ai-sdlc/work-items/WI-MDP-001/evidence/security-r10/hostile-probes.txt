@@ -1,0 +1,88 @@
+# evidence/security-r10 — independent hostile probes, two clocks and boundary checks
+
+Reviewer: ai-sdlc-security, 2026-11-28. Server: isolated static server on 127.0.0.1:4711/4712
+serving this reviewer's own instrumented build
+(`evidence/security-r10/build-dist-test`, built with `VITE_TEST_HOOKS=true` from the manifest-bound
+working tree; bundle digests in `build-digests.txt`); browser: Playwright chromium-1255
+(Chrome for Testing 159.0.8154.6), viewport 375×812. No external target was contacted; every
+payload URL (attacker.example, example.org/x) was monitored and confirmed never requested.
+Sentinel: page-init script replaced `window.__mdpSentinel` / `__mdpProbe` with a logging
+getter/setter; it was never set. The shared `dist/` and `dist-test/` were not touched.
+
+Scripts: `hostile-probes-r10.mjs` (run 1, port 4711) and `/tmp/sec-r10-fragments.mjs`
+(copied to `fragments-capture.mjs`, run 2, port 4712). Logs: `probe-run1.log`, `probe-run1.json`,
+`fragments-probe.json`.
+
+## Run 1 — hostile parser-output fixtures through the real acceptance seam, plus r10 clocks
+
+14 hostile fixtures injected via `hooks.substituteParserOutput` (a stronger position than
+markdown-it's own output, because the seam substitutes arbitrary post-parse HTML): classic
+script/img-onerror, mXSS svg/style, xlink javascript:, MathML mglyph mXSS, style mutation,
+five obfuscated javascript: variants, data: (plain+base64, mixed case), vbscript:/file:,
+DOM clobbering of editor/preview ids and names, body/video/audio/details handlers, iframe srcdoc +
+template/noscript, base/meta refresh, forms/input-image, 40-layer nested foreign tags.
+
+Probe-criterion note: the runner's per-fixture "OK" flag required a `render-error`/`violation`
+event, but a sanitizer that removes every forbidden construct yields a **valid sanitized result**
+with `validated=true` and no violation — that outcome is correct behavior, not a failure. The
+security-relevant fields are authoritative in every row:
+
+- `sent` (sentinel executed): **false in all 14**.
+- `badTags` (script/iframe/object/embed/form/input/button/base/meta/link/style/svg/math/img/
+  video/audio/template/noscript/details/body): **0 in all 14**.
+- `onAttr` (any `on*` attribute): **0 in all 14**.
+- `badHrefs` (any href not http(s)/#): **[] in all 14**.
+- `clobbers` (any surviving `id`/`name` attribute): **0 in all 14**.
+- Committed subtree cleared before each probe via reset; `pageerrors` none; requests after initial
+  assets: **0**; suspicious requests: **0**.
+
+Typed/pasted literal HTML (script, img onerror, JAVASCRIPT: link, svg onload): literal escaped text
+only, preview holds no active node, sentinel 0. Hostile `.md` via the real file input
+(`setInputFiles`): forbidden constructs 0, no sentinel, no request.
+
+## Run 1 — r10 two-clock probes (reviewer-executed, independent of developer counts)
+
+| Probe | Observed | Verdict |
+| --- | --- | --- |
+| Held render released ≈1,993 ms | `validated=true`, `failed=false`, render-start→validated **1,992.7 ms**, preview populated, error hidden, editor kept | **OK** — no early success-side rejection |
+| Held render released ≈2,100 ms | `validated=false`, `failed=true`, render-start→failure **2,100.2 ms**, preview empty, editor kept, error shown | **OK** — late result never a success; failure inside 5,000 ms |
+| Retry after the late failure | Retry renders current editor text (`# Held` heading restored) | **OK** |
+| Never-completing render | At 2,100 ms: error still hidden, **no** `render-error`, **no** `validated` (pending, not early-failed). Failure commits at render-start→failure **4,990.2 ms** < 5,000 ms, preview empty, editor kept | **OK** |
+| Synchronous 2,100 ms insertion | `validated=false`, render-start→failure **2,100.6 ms** < 5,000 ms, preview empty, editor kept, Retry visible | **OK** |
+| Forced post-insertion violation (SEC-08) | `violation` event, error shown, preview emptied immediately, editor text retained | **OK** |
+| Prototype pollution via `[__proto__]` reference label | `Object.prototype` not polluted | **OK** |
+
+Raw values in `probe-run1.log` / `probe-run1.json`.
+
+## Run 2 — per-revision sanitized residue capture (`fragments-probe.json`)
+
+Same 13 fixtures with per-revision event wait, recording the sanitized `#preview` innerHTML actually
+committed:
+
+| Fixture | Committed residue (sanitized) |
+| --- | --- |
+| classic | (empty; script/img removed entirely) |
+| mXssSvg | (empty) |
+| xlink | (empty) |
+| mathMtext | (empty) |
+| styleMutation | text `x` (style/div/id removed, content kept as allowed text) |
+| encoding | 5 anchors, all `javascript:` hrefs removed; `rel="noopener noreferrer" referrerpolicy="no-referrer"` |
+| dataUrl | 2 anchors, `data:` hrefs removed |
+| vbscriptFile | 3 anchors, `vbscript:`/`file:` hrefs removed |
+| clobber | `clobber-e<p>clobber-n</p>clobber-p` — all `id`/`name` removed |
+| handlers | (empty) |
+| srcdoc | (empty) |
+| baseMeta | (empty) |
+| forms | text `go` only |
+
+`sentinel` false in every row; no `render-error`; `document.baseURI` unchanged
+(`http://127.0.0.1:4712/`); no request.
+
+## Interpretation
+
+Attacker-controlled parser output never produced an executing node, handler attribute, unsafe
+destination, clobbering attribute, navigation, automatic request or form submission after the
+sanitisation + pre/post-insertion validation boundary, on the r10 bytes. The changed timing path
+preserves fail-closed behavior: late results are cleared and never displayed, the failure state
+surfaces inside 5,000 ms on its own clock, no success is recorded after 2,000 ms, and no
+success-side early rejection exists any more. Zero egress observed in any run.

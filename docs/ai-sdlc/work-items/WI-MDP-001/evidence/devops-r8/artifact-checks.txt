@@ -1,0 +1,50 @@
+=== dist files ===
+dist/assets/index-Bz451nN2.js
+dist/index.html
+dist/styles.css
+
+=== normalized CSP meta ===
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'" />
+
+=== policy (content attr) ===
+default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'
+
+=== unsafe-inline/unsafe-eval textual occurrences (expect only comment) ===
+7:      Strict Content Security Policy. No 'unsafe-inline' or 'unsafe-eval'.
+
+=== script tags in built html ===
+<script type="module" crossorigin src="/assets/index-Bz451nN2.js">
+
+=== inline style attributes ===
+0
+
+=== external http(s) URLs in dist/index.html ===
+0
+
+=== sourcemaps ===
+0
+
+=== bundle forbidden tokens ===
+fetch( : 0
+XMLHttpRequest : 0
+sendBeacon : 0
+WebSocket : 0
+EventSource : 0
+localStorage : 0
+sessionStorage : 0
+indexedDB : 0
+eval( : 0
+new Function : 0
+__mdpTest : 0
+test-hooks : 0
+
+=== innerHTML occurrences in bundle ===
+5
+
+=== 256 KiB rejection string in bundle ===
+1
+
+=== external URL scheme strings in bundle (w3.org namespaces expected) ===
+      1 http://www.w3.org/1998/Math/MathML
+      3 http://www.w3.org/1999/xhtml
+      1 http://www.w3.org/2000/svg

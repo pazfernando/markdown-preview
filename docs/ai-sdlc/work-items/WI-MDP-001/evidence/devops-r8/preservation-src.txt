@@ -1,0 +1,8 @@
+=== src hashes: r7 vs r8 manifest ===
+ALL src/ hashes identical
+
+=== changed vs r7 manifest (file-level) ===
+CHANGED  README.md
+NEW      tests/e2e/clipboard.spec.ts
+CHANGED  tests/e2e/helpers.ts
+CHANGED  tests/e2e/performance.spec.ts

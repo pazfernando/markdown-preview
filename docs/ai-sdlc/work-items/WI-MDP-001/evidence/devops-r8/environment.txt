@@ -1,0 +1,18 @@
+== host ==
+fernando-OC
+Linux 7.0.0-43-generic x86_64
+NAME="Linux Mint"
+VERSION="22.3 (Zena)"
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 7730U with Radeon Graphics
+== toolchain ==
+node v24.22.2
+npm 11.19.1
+tsc Version 7.0.2
+vite vite/8.4.0 linux-x64 node-v24.22.2
+vitest vitest/5.1.2 linux-x64 node-v24.22.2
+playwright Version 1.65.1
+== model ==
+runtime model nan/deepseek-v4-flash (configured default; no override)
+== git-free note ==
+DevOps performed no git/.git/provider command

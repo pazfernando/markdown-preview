@@ -1,0 +1,120 @@
+# evidence/security-r9 — recovery run verification log
+
+Reviewer: ai-sdlc-security. Date: 2026-11-28 (America/Bogota). Observed runtime model:
+nan/deepseek-v4-flash (authorized for this recovery only by HD-MDP-15). Working directory for every
+command: /home/pazfernando/projects/markdown-preview (repository root). No Git, .git, provider,
+remote, network-target, install or dependency operation was performed. No source, test, config,
+QA or DevOps file was written. Only
+docs/ai-sdlc/work-items/WI-MDP-001/security-review-implementation-r9.md and files under
+docs/ai-sdlc/work-items/WI-MDP-001/evidence/security-r9/ were written.
+
+Provenance note: this directory already contained reviewer-captured probe/build output produced
+earlier in the same recovery attempt (file timestamps 2026-11-28 14:25-14:27 local). Those files were
+preserved byte-for-byte and are NOT rewritten. The checks below were executed again in this session
+so the report's hash binding and the cheap deterministic claims rest on executions made now.
+
+## 1. Handoff input hashes (sha256sum, computed now)
+
+```
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+3e3906979f7d53f96068151c6df6a51b600458b565ec66f66cda9fa98a821da0  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r8.md
+d953acf7d79fec5e6cf03ab801176a027bcd2fd1bdb830144c8c53773fd896b4  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r9.md
+fab5a75efea32320bdab22e5147a613e65b02a7806bd93fcc72b412d05a3a32d  docs/ai-sdlc/work-items/WI-MDP-001/devops-report-r9.md
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
+```
+All six reproduce the handoff values exactly (the two handoff hashes not listed here were verified
+in the earlier capture and are unchanged: evidence HEAD d4f95850..., code ae274c5... are
+documentary Supplied by Implementation, not re-proved by this reviewer).
+
+## 2. Manifest re-verification
+
+```
+cd docs/ai-sdlc/work-items/WI-MDP-001/evidence/r9 && sha256sum -c hashes.txt
+```
+Result: 22 entries OK (21 evidence files plus ../../implementation-correction-r9.md), exit 0.
+
+```
+cd /home/pazfernando/projects/markdown-preview
+sha256sum -c docs/ai-sdlc/work-items/WI-MDP-001/evidence/r9/source-test-manifest.txt
+```
+Result: 36 entries OK, exit 0 (source and test bytes on disk are the reviewed bytes).
+
+```
+cd docs/ai-sdlc/work-items/WI-MDP-001/evidence/devops-r9 && sha256sum -c hashes.txt
+```
+Result: 25 entries OK, exit 0.
+
+## 3. Delivered artifact identity (sha256sum, computed now)
+
+```
+f45bd233276351cf322ee78f2770d7bcd099a03677798b0d1a2b15bf33bf1048  dist/index.html
+e9cf44fb8cc9a6c6727bae98a225c849945b4f9988b76c44d63bf1683d763b15  dist/styles.css
+f65cd7ac061bc8f6f2f743ebde228d631881c649ddd2ff37ea39bf931e238c9d  dist/assets/index-cAvYaL3f.js
+```
+Identical to implementation-correction-r9.md §8, to evidence/r9/dist-digests.txt and to all three
+lines of evidence/devops-r9/artifact-set-lines.txt (whose own SHA-256 is
+b76b7a36b6f408f2ea32668bb3010199728e059965ba8087f16977d709688450, reproduced now).
+
+## 4. Build, types and unit tests executed now
+
+```
+npm run typecheck
+> tsc --noEmit
+(exit 0, no diagnostics)
+```
+
+```
+npm run test:unit
+ Test Files  6 passed (6)
+      Tests  113 passed (113)
+   Duration  3.72s
+```
+Including "fails closed when final insertion completes after the 2 second deadline 2120ms" as a
+passing enforcement test (it asserts enforcement, not literal latency; see DevOps D-R9-09).
+
+## 5. Delivered-artifact static checks executed now
+
+```
+grep -c '__mdpTest' dist/assets/*.js dist/index.html
+dist/assets/index-cAvYaL3f.js:0
+dist/index.html:0
+```
+```
+grep -o 'fetch(\|XMLHttpRequest\|sendBeacon\|WebSocket\|EventSource\|localStorage\|sessionStorage\|indexedDB' dist/assets/*.js
+(no matches)
+```
+```
+grep -rniE '(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|BEGIN (RSA|EC|OPENSSH|DSA|PGP) PRIVATE KEY|AIza[0-9A-Za-z_-]{35})' \
+  src tests public index.html package.json tsconfig.json vite.config.ts playwright.config.ts README.md
+(no matches; grep exit 1 = zero matches)
+```
+
+## 6. Reviewed-change confirmation
+
+```
+cat evidence/r9/src-r8-vs-r9.txt
+CHANGED src/app.ts
+UNCHANGED src/blocks.ts, src/file-loader.ts, src/hooks.ts, src/main.ts, src/messages.ts,
+src/parser.ts, src/preview-controller.ts, src/sanitize.ts, src/test-hooks.ts, src/validate.ts
+```
+The 36/36 source/test manifest run above is what makes this file-level comparison binding on disk.
+
+## 7. Source read in this session
+
+Read directly (no execution): src/app.ts (watchdog, render, failRender, file path),
+src/preview-controller.ts (sanitizeAndValidate, block cache, insertAndValidate, clone-not-reuse),
+src/sanitize.ts (DOMPurify allowlist, isSafeHref, afterSanitizeAttributes hook), src/validate.ts
+(SEC-08 walker), index.html (CSP meta and controls), src/file-loader.ts (262,144-byte limit,
+fatal UTF-8 decode, BOM handling, defensive re-check).
+
+## 8. Captured probe evidence preserved from 14:25-14:27 (not re-executed now)
+
+build-verify.txt, dist-checks.txt, hostile-probes.mjs, hostile-probe-run1.json, hostile-probes.txt,
+fragments-probe.mjs, fragments-probe.json, proto-pollution-probe.txt, manifest-verify.txt.
+Their SHA-256 values are recorded in manifest-r9-security.txt. Internal consistency checked against
+the current source and artifact: the probe scripts target dist-test built from these source bytes,
+the sentinel flags are false in every row, and the sanitised residues match sanitize.ts's allowlist.
+
+No temporary reviewer process, server or browser is running after this run (the probe servers were
+closed by their own scripts; no background job was started in this session).

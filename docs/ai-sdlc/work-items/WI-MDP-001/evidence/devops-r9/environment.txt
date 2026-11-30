@@ -1,0 +1,25 @@
+environment — 2026-11-28T01:44:36Z
+host: fernando-OC
+os: Linux Mint 22.3 (Zena)
+kernel: 7.0.0-43-generic x86_64
+cpu: AMD Ryzen 7 7730U with Radeon Graphics
+cpu threads: 16
+node: v24.22.2
+npm: 11.19.1
+typescript: Version 7.0.2
+vite: vite/8.4.0 linux-x64 node-v24.22.2
+vitest: vitest/5.1.2 linux-x64 node-v24.22.2
+playwright: Version 1.65.1
+browsers:
+chromium-1255
+chromium_headless_shell-1255
+ffmpeg-1013
+chromium browser version:
+Chrome for Testing 159.0.8154.6 (playwright chromium v1255)
+  Install location:    /home/pazfernando/.cache/ms-playwright/chromium-1255
+  Install location:    /home/pazfernando/.cache/ms-playwright/ffmpeg-1013
+Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255)
+  Install location:    /home/pazfernando/.cache/ms-playwright/chromium_headless_shell-1255
+observed runtime model: nan/deepseek-v4-flash (configured default; no override)
+git operations executed by DevOps: NONE
+environment identity: LOCAL-ONLY / NOT PROVISIONED

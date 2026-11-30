@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Strict Content Security Policy. No 'unsafe-inline' or 'unsafe-eval'.
+      Document content can never trigger a network request, form submission,
+      worker, frame or plugin; the page loads only its own bundled assets.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Markdown Preview</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" crossorigin src="/assets/index-bgGBnQy2.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Markdown Preview</h1>
+      <button id="open-file" class="button" type="button">Open .md file</button>
+      <input
+        id="file-input"
+        class="visually-hidden"
+        type="file"
+        accept=".md,text/markdown"
+        tabindex="-1"
+        aria-hidden="true"
+      />
+    </header>
+
+    <div class="view-switch" role="group" aria-label="Choose view">
+      <button id="view-source" class="tab" type="button" aria-pressed="true">Source</button>
+      <button id="view-preview" class="tab" type="button" aria-pressed="false">Preview</button>
+    </div>
+
+    <main id="layout" class="layout" data-view="source">
+      <div class="panel editor-panel">
+        <h2 id="editor-heading">Markdown source</h2>
+        <textarea
+          id="editor"
+          class="editor"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          aria-labelledby="editor-heading"
+        ></textarea>
+      </div>
+
+      <div class="panel preview-panel">
+        <h2 id="preview-heading">Preview</h2>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="pending" class="pending" aria-hidden="true" hidden>Preview updating&hellip;</p>
+        <p id="empty-hint" class="empty-hint">Nothing to preview</p>
+        <div
+          id="preview"
+          class="preview"
+          role="region"
+          aria-labelledby="preview-heading"
+          tabindex="0"
+        ></div>
+        <div id="error" class="error" role="alert" hidden>
+          <p id="error-message" class="error-message"></p>
+          <button id="retry" class="button" type="button" hidden>Retry</button>
+        </div>
+      </div>
+    </main>
+
+  </body>
+</html>

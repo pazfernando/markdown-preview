@@ -1,0 +1,3 @@
+94ed0d7fe51018c650c07746ab98ffe98d786c04bcf4f2dbf1fd59c093b9aac1  docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r7/build-dist/assets/index-Bz451nN2.js
+764d00e9cb9d0b9ea17d7227dca95b93419ffd65f9d20f66dbb39c57759ab828  docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r7/build-dist/index.html
+e9cf44fb8cc9a6c6727bae98a225c849945b4f9988b76c44d63bf1683d763b15  docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r7/build-dist/styles.css

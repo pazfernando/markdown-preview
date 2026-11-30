@@ -1,0 +1,40 @@
+# evidence/security-r9 — delivered dist artifact checks and secret-pattern scan
+
+Reviewer: ai-sdlc-security, bounded local commands only.
+
+## Delivered dist (reproduced artifact, digest b76b7a36…)
+
+```
+grep -c '__mdpTest' dist/assets/*.js dist/index.html
+dist/assets/index-cAvYaL3f.js:0
+dist/index.html:0
+```
+No acceptance-seam bridge in the delivery artifact.
+
+```
+grep -o 'fetch(\|XMLHttpRequest\|sendBeacon\|WebSocket\|EventSource\|localStorage\|sessionStorage\|indexedDB' dist/assets/*.js | sort | uniq -c
+(no output — zero occurrences)
+```
+
+```
+grep -o '>262144\|<=262144' dist/assets/*.js
+>262144
+>262144
+<=262144
+```
+Ceiling literals present (262,144 accepted / 262,145 rejected), matching FR-18 inclusive semantics.
+
+CSP meta is present in `dist/index.html` with `default-src 'none'; script-src 'self'; …` and no
+`unsafe-inline`/`unsafe-eval` — verified byte-identical via the reproduced artifact digests
+(DevOps `artifact-checks.txt` also records exact CSP string; reviewer reproduced the artifact it
+inspected before reading DevOps's check file).
+
+## Bounded regex secret-pattern scan (working tree, source/config only; no history scan)
+
+Script:
+```
+grep -rniE '(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|BEGIN (RSA|EC|OPENSSH|DSA|PGP) PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|password"|api_key"|access_token"|client_secret")' src tests public index.html package.json tsconfig.json vite.config.ts playwright.config.ts README.md
+```
+Result: zero matches. Limits: regex-only, working tree only; `gitleaks` and any Git-history scan
+were unavailable to this reviewer — a clean working-tree result does not prove absence of secrets
+in history (matches DevOps D-R9-05 scope note; no tool was installed by this reviewer either).

@@ -1,0 +1,33 @@
+{
+  "results": [
+    "hostile:classic: FAIL {\"sent\":false,\"state\":{\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:mXssSvg: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:xlink: FAIL {\"sent\":false,\"state\":{\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:mathMtext: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:styleMutation: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:encoding: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:dataUrl: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:vbscriptFile: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:clobber: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:handlers: FAIL {\"sent\":false,\"state\":{\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:srcdoc: FAIL {\"sent\":false,\"state\":{\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:baseMeta: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:forms: FAIL {\"sent\":false,\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "hostile:nestedForeign: FAIL {\"sent\":false,\"state\":{\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"errState\":{\"validated\":true,\"violation\":false}}\n",
+    "typed:0: OK {\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0}\n",
+    "typed:1: OK {\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0}\n",
+    "typed:2: OK {\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0}\n",
+    "typed:3: OK {\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0}\n",
+    "file:hostile: OK {\"state\":{\"children\":2,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"badRequests\":[]}\n",
+    "network:clean: OK requests after assets: 0; suspicious: 0\n",
+    "pageerrors: OK none\n",
+    "sentinelNeverSet: OK never set\n",
+    "clock:early-1993-accepted: OK {\"validated\":true,\"failed\":false,\"renderStartToValidated\":1992.7000000476837,\"renderStartToFailure\":-1,\"previewChildren\":2,\"errorHidden\":true,\"editorKept\":true}\n",
+    "clock:late-2100-rejected: OK {\"validated\":false,\"failed\":true,\"renderStartToValidated\":-1,\"renderStartToFailure\":2100.1999999284744,\"previewChildren\":0,\"errorHidden\":false,\"editorKept\":true}\n",
+    "clock:late-retry-recovers: OK retry after late failure renders current text\n",
+    "clock:never-completing: OK {\"ncPending\":{\"errorHidden\":true,\"anyFailure\":false,\"anyValidated\":false},\"ncTiming\":{\"renderStartToFailure\":4990.199999928474,\"previewChildren\":0,\"editorKept\":true}}\n",
+    "clock:sync-2100-rejected: OK {\"renderStartToFailure\":2100.600000023842,\"validated\":false,\"previewChildren\":0,\"editorKept\":true,\"retryVisible\":true}\n",
+    "sec08:post-insertion-violation-clears: OK {\"vState\":{\"children\":0,\"badTags\":0,\"onAttr\":0,\"badHrefs\":[],\"clobbers\":0},\"vErr\":{\"errorShown\":true,\"children\":0,\"editorKept\":true}}\n",
+    "proto:not-polluted: OK {\"polluted\":false}\n"
+  ]
+}

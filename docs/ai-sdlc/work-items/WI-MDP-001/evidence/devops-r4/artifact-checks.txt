@@ -1,0 +1,22 @@
+## Build artifact integrity checks
+dist files:
+dist/assets/index-CnzLGAYA.js
+dist/index.html
+dist/styles.css
+
+CSP meta tag:
+content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'"
+
+unsafe-inline occurrences: 1
+unsafe-eval occurrences: 1
+external http(s) references in dist: 5
+  http://${e.url}`
+  http://${i}`
+  http://www.w3.org/1998/Math/MathML`,gn=`http://www.w3.org/2000/svg`,W=`http://www.w3.org/1999/xhtml`,_n=W,vn=!1,yn=null,bn=j({},[hn,gn,W],_e
+  http://www.w3.org/1999/xhtml
+  http://www.w3.org/1999/xhtml`,jt=new
+inline script blocks (script without src): 0
+inline style attributes: 0
+test-hook marker in dist: 0
+sourcemaps: 0
+file count: 3

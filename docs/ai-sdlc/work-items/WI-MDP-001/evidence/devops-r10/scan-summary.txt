@@ -1,0 +1,57 @@
+# Local scan summary — devops-r10 (2026-11-28)
+# Local-only, no network audit DB refresh, no DAST target, no provider.
+
+TYPECHECK (tsc --noEmit): PASS (exit 0), see typecheck.log
+
+DEPENDENCY AUDIT
+- command: npm audit --offline --json
+- exit: 0
+- advisories: 0 total (info 0 / low 0 / moderate 0 / high 0 / critical 0)
+- dependency counts: prod 9, dev 119, optional 50, total 128
+- LIMITATION: offline mode uses the local npm cache; advisory freshness/date is not
+  independently established and no registry consultation occurred.
+
+DEPENDENCY TREE
+- command: npm ls --all
+- exit: 0
+- 69 "UNMET OPTIONAL DEPENDENCY" lines, all platform-specific optional binaries
+  (e.g. @typescript/typescript-<platform>, rolldown platform bindings); no required
+  dependency is missing/invalid.
+
+SBOM
+- command: npm sbom --sbom-format cyclonedx
+- format: CycloneDX 1.5, tool npm/cli 11.19.1, components: 82
+- file: sbom-cyclonedx.json
+
+SECRET SCAN (application/config scope)
+- scope: src, tests, public, index.html, package.json, package-lock.json, tsconfig.json,
+  vite.config.ts, playwright.config.ts, README.md, AGENTS.md
+- patterns: AWS key id, GitHub token, Slack token, PEM private key header, generic
+  password/token/api_key assignment of >=8 chars
+- findings: 0
+- NOTE: a repo-wide variant also matched two historical report lines that quote earlier
+  scan patterns; those are documentation text, not credentials. No secret value printed.
+
+CONTENT SECURITY POLICY / INLINE CONTENT (source and built index.html)
+- CSP present: yes
+- unsafe-inline: absent; unsafe-eval: absent
+- non-empty inline <script> blocks: 0; inline on*= handlers: 0; style= attributes: 0
+- policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none';
+  font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none';
+  frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none';
+  form-action 'none'; base-uri 'none'
+
+NETWORK / STORAGE PRIMITIVES
+- built bundle occurrences: fetch( 0, XMLHttpRequest 0, WebSocket 0, sendBeacon 0,
+  EventSource 0, localStorage 0, sessionStorage 0, indexedDB 0
+- external http(s) references in built index.html/styles.css: 0
+- source external URLs: only the W3C XHTML namespace constant in src/validate.ts
+  (not a network request)
+- no application network API usage found in src/index.html/public
+
+ABSENT SCANNERS (recorded, not claimed)
+- semgrep, eslint, snyk, trivy, grype, syft, osv-scanner, retire, gitleaks,
+  detect-secrets: all ABSENT on this host.
+- No SAST engine, secret-scanner binary, container/IaC scanner or DAST target exists
+  locally. DAST is not applicable: there is no runnable API target; the product is a
+  static client-side page and no preview server was started for scans.

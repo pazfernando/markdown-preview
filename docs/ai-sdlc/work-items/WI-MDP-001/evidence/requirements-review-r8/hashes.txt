@@ -1,0 +1,16 @@
+# WI-MDP-001 r8 independent requirements review — final evidence manifest
+# Reviewer: ai-sdlc-security; date 2026-11-27 (America/Bogota, UTC-5); artifact: requirements gate only.
+# Verdict: PASS bound only to requirements.md SHA-256 d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245
+# Working directory for verification: docs/ai-sdlc/work-items/WI-MDP-001 (paths below are relative to it).
+# Verify with: sha256sum -c evidence/requirements-review-r8/hashes.txt
+# hashes.txt cannot contain its own hash; it is not covered by this manifest.
+
+3e3906979f7d53f96068151c6df6a51b600458b565ec66f66cda9fa98a821da0  requirements-review-r8.md
+a6cc6896c6171171de68e3ffa3c2a280bc8ce87794523c0a39abf0d55ec49b77  evidence/requirements-review-r8/change-r8-copy.md
+57df934f66e7c31697e2d47d05d6d2b9ead9145035769fe77e3e3e17d64a38c2  evidence/requirements-review-r8/diff-actual.diff
+a9275c16dc641878ccb6eb62b4298b79a97313b1db0457882853554bab230957  evidence/requirements-review-r8/reconstruction-log.txt
+ab7240bece26033f1470a9a78364a226f4c09e51f01d00762534d9fa219a446d  evidence/requirements-review-r8/review-execution-r8.txt
+5beb48062dfa2b7c1fe7be118fd3ec442a11a070ad492ad16e39ccb589f245e2  evidence/requirements-review-r8/r7-reversed-reconstruction.md
+5beb48062dfa2b7c1fe7be118fd3ec442a11a070ad492ad16e39ccb589f245e2  evidence/requirements-review-r8/r7-snapshot-copy.md
+d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245  evidence/requirements-review-r8/r8-copy.md
+d71c3f4b49e7c1fe92fea73f849505b9845612a30d6897608957d3d3b6ed3245  evidence/requirements-review-r8/r8-forward-reconstruction.md

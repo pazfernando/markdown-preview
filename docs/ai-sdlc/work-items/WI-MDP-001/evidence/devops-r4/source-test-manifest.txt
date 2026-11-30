@@ -1,0 +1,65 @@
+# SHA-256 manifest — WI-MDP-001 revision 8afc6a3 working tree
+# generated: 2026-11-27T15:56:35Z by ai-sdlc-devops (content-based; no Git command used)
+# root: /home/pazfernando/projects/markdown-preview
+
+## application source and static assets
+68e9bffa3de710960bd03d4754188b2b1ed2dee06bd8d67491649f6128c70d44  index.html
+e9cf44fb8cc9a6c6727bae98a225c849945b4f9988b76c44d63bf1683d763b15  public/styles.css
+c2086efa8184139341a99d430357d9e6551c6a168eefe8a17e4709cef215f509  src/app.ts
+687df0719a8fc49e4264d9ba97ae3f44ff2444ffb7d7e94bea10b9602397aa8e  src/blocks.ts
+d5ed14788937bd95a6241701fa8a2485b4c8c8220339955056ddcfec2ab25e5c  src/file-loader.ts
+416dd0eb817645430f284c87a55f22815e9178bcfc8cc5ff479801842846388f  src/hooks.ts
+a1e0ec185c686ad0e7f5783e218bc463bc8ab6285883adb8a1d720a0ca9aa078  src/main.ts
+a495bda9a468b92c8c8ffe1ff13cff4ce7d25e2882f59d7eb3b4c707bb755e8a  src/messages.ts
+b2db762e422db804ebc1b7d4080727bae026b337743ad0b12a5e26e96cb9b17f  src/parser.ts
+07ce3a0413d2eedf910842c3ac417c32b4abeb6fb57e6bbdb41a19afe42a74f0  src/preview-controller.ts
+75129b20f9fdfb08125f3121efc0e497a3a73b56d81c52ec91dc8676d3af1654  src/sanitize.ts
+6399dfe2159ba2e6e2ed300d72f686f99ae245e80196d5464e8cf8cf8c71f914  src/test-hooks.ts
+20f8a2e9ccf7dbb9e9222541330d1ce605f7d85d2274c23ad42b6e83ab8ccf27  src/validate.ts
+
+## tests
+7a25165975175d20ff0b750a74c9a2776148617bc81cb38cda1f0f3fa0c6f455  tests/e2e/helpers.ts
+886a0214f346f6931f727d25b8f5b5dc07bdec37662fa4ddb03e653f2fda7d21  tests/e2e/layout.spec.ts
+dd1f15eadffc541a3ed40aa3115c6978e759acb2179fe9aac275adddbfc2bd4c  tests/e2e/performance.spec.ts
+e322765093859de39930f3f4608dcc1ca17c41d2780f4aff044e02e8efe76d74  tests/e2e/rendering.spec.ts
+172d936099af44459f8b545e55e3ed7e7eb675c941a18492ea1d7ef3956659b2  tests/e2e/resilience.spec.ts
+a536699d111b3ada73a6bb2ef8b2c3f94509bdb83e5e0162eceaaf1c0beee3c5  tests/e2e/security.spec.ts
+6cf1f1a0dbaa13bf6763e7f3d6477188d7a68e2b6854f47c21022a562999e1ec  tests/e2e/smoke.spec.ts
+c7486817f76afefff766422a6b2729b911cb4fdb5d80d8ff57f05ed5ef2568f8  tests/unit/app.test.ts
+0917190a2d8d43a918f07f7d3eff702e05f136df8f2671a6633aad8c3709257a  tests/unit/blocks.test.ts
+7713ba45460f9d5e62ef4fc657b252ed61a6ed45885a0dc86da62bf225627ac6  tests/unit/file-loader.test.ts
+4b94b7ec02335bd3a6b4c191c267f873eb7940eac273e06d2d5458213ffb7558  tests/unit/helpers.ts
+981ea0608dda65841b0b519978412045a8c817d007de686301178497fa8f9781  tests/unit/rendering.test.ts
+de072442a55e6a9baffe0862fdda2362c6bf9cca31a30f6254536a1cda3b7031  tests/unit/xss.test.ts
+
+## build/test configuration and dependency lock
+956dfd87325329d941364efa7bbf2a2f4a7fc5a8c4fc1860262c247abfe5994d  .gitignore
+4fcef2b531d386c9e06f7de529f8d7c4dc0ed2966fad05e2309cc87caff4dd17  package.json
+c93c44605ee54ac29ca8ba95466d493113ddb489428d2844af8451a129a94ed5  package-lock.json
+2e4259529a1e91b084e3640f9f362402f49679c18b9cd4816bd47febf7d8689d  playwright.config.ts
+f82e4cbf16731bf2e32447b83960835d22ca477b0dd8f99125a99cd3c958c231  tsconfig.json
+188b4c15d1aaa964263aa8054e5e8e234589e977ad438e88dba686bf99646139  vite.config.ts
+
+## repository-level documents
+39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md
+340e59a2acb0ee8374116692e467a32f533db9fabf7406ff14be64c0a7814923  docs/ai-sdlc/GLOSSARY.md
+d6bb8963fc4ebaced407dc34be612e59073d17e4224e1de9c9197032e4d82580  docs/ai-sdlc/PRODUCT_CONSTRAINTS.md
+b17b146ae741403995e4bf3593e2f3cacb36b364409ecaa54a45627136b4ff6d  docs/ai-sdlc/PRODUCT_CONTEXT.md
+ec940cf9313a74e45887048da000fe1e65bcc6cd7b30fd3a1106f28bc3242ad1  docs/ai-sdlc/PROJECT.md
+7c42d58d998dd599bc55eab1ac64bcbb1dc4724e948f371fb7d3ac0f7f627f60  docs/ai-sdlc/scope-2026-11-26.md
+447dd45623beef328526728150af7acba3068884bc89d14470fa013168fa4d0a  README.md
+
+## work-item documents reviewed for this task
+751d2b41ee5b395b9557ba126e29f40cc9ef5e22b264efc38a55874b68434bf7  docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md
+3b62224a5bf4e09c4d1b6c34d75d4b3e31cedd2663ef968713c390a356307549  docs/ai-sdlc/work-items/WI-MDP-001/implementation-correction-r4.md
+8ea8d777689bf249c09815c48115e7a0cbc5d5d23a1e131909abb7b4f8f60fb6  docs/ai-sdlc/work-items/WI-MDP-001/implementation-decisions.md
+0e9de11dd86404110ab448a0169e886392d0503c3c8af55a700bac0a946a8bef  docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md
+ef0ca7256f8446f049ee6743c0a34280b1e85c6b867484881c7e5be0929e0dde  docs/ai-sdlc/work-items/WI-MDP-001/requirements.md
+044789407773c35fe1de22fbeda8fc6cf2517fa3e252c3ac4201f446e213524d  docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r4.md
+
+## implementation evidence (raw logs)
+d52d5799603008b900f67126007e8ec7f8925ee31f2fcd49b5c3537b9faa9295  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r4/e2e.log
+5b1a0ab1a86a5706b73c64028ffe6cc5d6b97016b4d707d8baddf6963381bc58  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r4/environment.txt
+424bf33182fac6fb2cd639d462731e9597a659c676e2a8ab5c2bfbd61b3ef6c1  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r4/input-hashes.txt
+12e60446f58aba356783d5723de1d4d8821ca2c48bfe8654f2198f5717056464  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r4/typecheck-unit.log
+633476add014d6f567f853720ab70e5d19d51adcf53023a2a9e9a17c8b9e280b  docs/ai-sdlc/work-items/WI-MDP-001/evidence/r4/unique-1mib.txt

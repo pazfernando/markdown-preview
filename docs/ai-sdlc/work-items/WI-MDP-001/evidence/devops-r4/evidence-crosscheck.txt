@@ -1,0 +1,19 @@
+## Independent cross-checks of implementation evidence (no Git used)
+date_utc: 2026-11-27T15:57:02Z
+
+1. raw evidence file digests: see hashes above; all five match implementation-correction-r4.md §4/§7.
+2. input-hashes.txt verification against disk:
+   docs/ai-sdlc/PRODUCT_CONTEXT.md: OK
+   docs/ai-sdlc/work-items/WI-MDP-001/requirements.md: OK
+   docs/ai-sdlc/work-items/WI-MDP-001/requirements-review-r4.md: OK
+   docs/ai-sdlc/work-items/WI-MDP-001/owner-decisions.md: OK
+   docs/ai-sdlc/work-items/WI-MDP-001/ASSUMPTIONS-FOR-APPROVAL.md: OK
+   docs/ai-sdlc/work-items/WI-MDP-001/implementation-decisions.md: OK
+   docs/ai-sdlc/work-items/WI-MDP-001/WORK_ITEM.md: FAILED
+   AGENTS.md: OK
+   sha256sum: WARNING: 1 computed checksum did NOT match
+   -> WORK_ITEM.md differs; recorded hash 1119ad66... predates the 2026-11-27 10:55:44 update of that document (post-handoff document drift, not source drift).
+3. typecheck-unit.log: 5 files / 96 tests passed, exit implied 0 by build/e2e; log re-read.
+4. e2e.log: PASS-lines counted = 46, summary line = '  46 passed (52.1s)'.
+5. thresholds: performance.spec.ts and rendering.spec.ts use toBeLessThan(500) with 4x CDP CPU throttling, 375x812, 20 edits; fixture = repeatParagraphs() (same paragraph repeated).
+6. known failure preserved: unique-1mib.txt elapsed=4045.8 ms outcome=render-error under same profile; NOT a pass.

@@ -1,0 +1,32 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 96ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5232/
+
+Running 8 tests using 1 worker
+
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:35:1 › MDP-15/FR-06: notes.txt is rejected with the exact message and leaves everything unchanged (223ms)
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:52:1 › MDP-04/FR-07: invalid UTF-8 (C3 28) is rejected with the exact message and the document is retained (165ms)
+[QA9] oversize rejection (native dispatch): message="" changes=[{"at":109,"fileCount":1,"fileName":"big.md","fileSize":262145}] events=render-start:0|empty:0|input:1|render-start:1|insertion:1|validated:1 busy=false
+[QA9] native dispatch artifact: retrying via controlled DataTransfer change dispatch
+[QA9] oversize rejection (controlled dispatch): {"message":"File too large. Maximum: 256 KiB.","editor":"# Boundary holder","events":[]}
+[QA9] seam contract: changes=[{"at":109,"fileCount":1,"fileName":"big.md","fileSize":262145}]
+[QA9] 262,144-byte multibyte file accepted and rendered.
+  ✓  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:67:1 › MDP-05/FR-18: 262,145 raw bytes rejected; 262,144 accepted; both with multibyte UTF-8; identical with a BOM (11.3s)
+  ✓  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:245:1 › FR-06: notes.MD (uppercase suffix) is accepted; empty file valid; FR-07 decode is strict (222ms)
+  ✓  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:268:1 › MDP-03 (held read): Opening-file status observed, controls disabled, completion re-enables; replacement is atomic (154ms)
+[QA9] small-1k.md: change->loaded 3.4 ms; read clock 2.4 ms
+[QA9] wide-100k.md: change->loaded 11.6 ms; read clock 10.8 ms
+[QA9] ceiling-256k.md: change->loaded 53.2 ms; read clock 53.2 ms
+  ✓  6 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:290:1 › MDP-03 (NF-05, 1 s file budget): 1 KiB / 100 KiB / 262,144-byte files complete within 1,000 ms under 4× CPU (961ms)
+  ✓  7 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:312:1 › FR-19/MDP-13: an injected read failure preserves the document and allows retrying the same file (195ms)
+  ✓  8 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-file.spec.ts:337:1 › FR-21/MDP-11: a cancelled picker selection is a no-op (simulated: change with no file) (460ms)
+
+  8 passed (16.2s)

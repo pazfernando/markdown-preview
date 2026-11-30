@@ -1,0 +1,25 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 100ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5232/
+
+Running 7 tests using 1 worker
+
+[QA9] semantics: all decided features rendered as specified; unmatched backtick literal.
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-semantics.spec.ts:19:1 › MDP-12/FR-09–15: each decided syntax feature produces its specified semantic output (568ms)
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-semantics.spec.ts:99:1 › FR-17: unsupported syntax (table-like pipe row) stays readable text and does not crash (202ms)
+  ✓  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-semantics.spec.ts:111:1 › MDP-09/FR-16: empty editor and zero-byte file produce no document nodes and the hint (209ms)
+  ✓  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-semantics.spec.ts:129:1 › MDP-06/SEC-02: typed and file-loaded <script> stay literal and inert; sentinel stays zero (202ms)
+  ✓  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-semantics.spec.ts:153:1 › MDP-07: pasted <img onerror> is literal and inert; no image request; no handler (561ms)
+[QA9] mixed destination hrefs: ["https://example.org/valid"]
+  ✓  6 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-semantics.spec.ts:168:1 › MDP-08/SEC-04: dangerous link destinations are neutralised with the link text preserved (599ms)
+  ✓  7 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-semantics.spec.ts:221:1 › FR-20 states: sanitisation throw and invalid result both fail closed to the 5 s failure state (321ms)
+
+  7 passed (5.2s)

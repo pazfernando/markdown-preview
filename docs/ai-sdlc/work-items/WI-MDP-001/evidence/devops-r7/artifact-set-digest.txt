@@ -1,0 +1,3 @@
+# artifact set digest — sha256 over sorted per-file digest lines of the production build
+# (path order: dist/assets/..., dist/index.html, dist/styles.css)
+d34e0bc1c7da91da201370422c36d2cfe4b6048dbb36d4eb89e98af2dfe8126e  -

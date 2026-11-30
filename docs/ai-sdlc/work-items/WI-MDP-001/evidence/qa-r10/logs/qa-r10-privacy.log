@@ -1,0 +1,21 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/test-hooks-B8EhuJZ6.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test/assets/index-2_1e8uD1.js       143.27 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 101ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5232/
+
+Running 3 tests using 1 worker
+
+[QA9] privacy: 0 requests observed after load; offenders=0
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-privacy.spec.ts:15:1 › MDP-17/NF-06: no request carries the canary through type/paste/load/render-error/retry (329ms)
+[QA9] privacy stores after reload: {"cookies":"","localStorage":0,"sessionStorage":0,"indexedDb":0,"cacheKeys":0}
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-privacy.spec.ts:58:1 › NF-07/DEC-01: reload starts empty and no persistent draft store exists (212ms)
+  ✓  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/specs/qa-r10-privacy.spec.ts:79:1 › NF-08: with the open page offline, editing, preview and local file loading continue (201ms)
+
+  3 passed (3.2s)

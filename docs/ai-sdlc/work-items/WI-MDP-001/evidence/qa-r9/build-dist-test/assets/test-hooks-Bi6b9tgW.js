@@ -1,0 +1,1 @@
+import{t as e}from"./index-BXkpZCbh.js";function t(t){let n={hooks:t.hooks,events:t.events,releaseRead:()=>t.releaseRead(),releaseRender:()=>t.releaseRender(),reset:()=>{Object.assign(t.hooks,e()),t.releaseRead(),t.releaseRender()},state:()=>t.getState()};window.__mdpTest=n}export{t as installTestBridge};

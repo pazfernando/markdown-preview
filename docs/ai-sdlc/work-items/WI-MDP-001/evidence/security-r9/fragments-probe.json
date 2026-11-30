@@ -1,0 +1,93 @@
+{
+  "classic": {
+    "html": "",
+    "children": 0,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "mXssSvg": {
+    "html": "",
+    "children": 0,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "xlink": {
+    "html": "",
+    "children": 0,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "mathMtext": {
+    "html": "",
+    "children": 0,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "styleMutation": {
+    "html": "x",
+    "children": 1,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "encoding": {
+    "html": "<a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">e</a><a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">t</a><a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">tab</a><a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">space</a><a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">case</a>",
+    "children": 5,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "dataUrl": {
+    "html": "<a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">d</a><a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">D</a>",
+    "children": 2,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "vbscriptFile": {
+    "html": "<a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">v</a><a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">f</a><a rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">f2</a>",
+    "children": 3,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "clobber": {
+    "html": "clobber-e<p>clobber-n</p>clobber-p",
+    "children": 3,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "handlers": {
+    "html": "",
+    "children": 0,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "srcdoc": {
+    "html": "",
+    "children": 0,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "baseMeta": {
+    "html": "",
+    "children": 0,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  },
+  "forms": {
+    "html": "go",
+    "children": 1,
+    "sentinel": false,
+    "error": null,
+    "renderErr": false
+  }
+}

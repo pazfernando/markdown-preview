@@ -1,0 +1,29 @@
+hostile:classic: FAIL {"sent":false,"state":{"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:mXssSvg: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:xlink: FAIL {"sent":false,"state":{"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:mathMtext: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:styleMutation: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:encoding: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:dataUrl: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:vbscriptFile: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:clobber: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:handlers: FAIL {"sent":false,"state":{"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:srcdoc: FAIL {"sent":false,"state":{"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:baseMeta: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:forms: FAIL {"sent":false,"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+hostile:nestedForeign: FAIL {"sent":false,"state":{"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"errState":{"validated":true,"violation":false}}
+typed:0: OK {"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0}
+typed:1: OK {"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0}
+typed:2: OK {"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0}
+typed:3: OK {"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0}
+file:hostile: OK {"state":{"children":2,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"badRequests":[]}
+network:clean: OK requests after assets: 0; suspicious: 0
+pageerrors: OK none
+sentinelNeverSet: OK never set
+clock:early-1993-accepted: OK {"validated":true,"failed":false,"renderStartToValidated":1992.7000000476837,"renderStartToFailure":-1,"previewChildren":2,"errorHidden":true,"editorKept":true}
+clock:late-2100-rejected: OK {"validated":false,"failed":true,"renderStartToValidated":-1,"renderStartToFailure":2100.1999999284744,"previewChildren":0,"errorHidden":false,"editorKept":true}
+clock:late-retry-recovers: OK retry after late failure renders current text
+clock:never-completing: OK {"ncPending":{"errorHidden":true,"anyFailure":false,"anyValidated":false},"ncTiming":{"renderStartToFailure":4990.199999928474,"previewChildren":0,"editorKept":true}}
+clock:sync-2100-rejected: OK {"renderStartToFailure":2100.600000023842,"validated":false,"previewChildren":0,"editorKept":true,"retryVisible":true}
+sec08:post-insertion-violation-clears: OK {"vState":{"children":0,"badTags":0,"onAttr":0,"badHrefs":[],"clobbers":0},"vErr":{"errorShown":true,"children":0,"editorKept":true}}
+proto:not-polluted: OK {"polluted":false}

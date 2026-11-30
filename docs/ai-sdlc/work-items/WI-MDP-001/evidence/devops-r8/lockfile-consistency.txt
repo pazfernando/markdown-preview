@@ -1,0 +1,6 @@
+
+up to date in 291ms
+
+24 packages are looking for funding
+  run `npm fund` for details
+EXIT=0

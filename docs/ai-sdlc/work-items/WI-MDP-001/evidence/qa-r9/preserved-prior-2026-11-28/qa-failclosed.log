@@ -1,0 +1,57 @@
+[WebServer] vite v8.4.0 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 34 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/index.html                       2.65 kB │ gzip:  1.02 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/test-hooks-Bi6b9tgW.js    0.30 kB │ gzip:  0.20 kB
+[WebServer] docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/build-dist-test/assets/index-BXkpZCbh.js       143.25 kB │ gzip: 58.30 kB
+[WebServer] 
+[WebServer] ✓ built in 240ms
+[WebServer]   ➜  Local:   http://127.0.0.1:5231/
+
+Running 8 tests using 1 worker
+
+[QA9] parse-throw render-start->render-error: 0.30 ms
+  ✓  1 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:22:1 › FR-20 (parse throws): FR-20 within 2,000 ms on the render-start clock; recovery by Retry (323ms)
+[QA9] never-completing render-start->render-error: 1990.70 ms
+  ✓  2 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:45:1 › FR-20 (never completes): failure within 2,000 ms but measured early by the 10 ms watchdog lead (2.5s)
+[QA9] synchronous 2,100 ms insertion render-start->render-error: 2104.40 ms (budget 2,000; known blocked-thread gap)
+  ✘  3 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:64:1 › FR-20 literal timing (blocked-thread frame): 2,100 ms synchronous insertion must surface FR-20 within 2,000 ms (2.3s)
+[QA9] blocked-thread frame enforcement: validated=false renderError=true; preview cleared, editor kept
+  ✓  4 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:88:1 › FR-20/SEC-08 enforcement on the blocked-thread frame succeeds even though literal timing lapses (2.4s)
+[QA9] blocked-thread repeat 0: render-start->render-error 2103.90 ms
+[QA9] blocked-thread repeat 1: render-start->render-error 2101.00 ms
+[QA9] blocked-thread repeat 2: render-start->render-error 2100.60 ms
+  ✓  5 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:125:1 › FR-20 retry loop repeats the same literal behaviour (second sample of the blocked thread) (6.5s)
+[QA9] release at ~1,995 ms: validated=true render-error=true; message=true
+  ✓  6 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:143:1 › FR-20/FR-03 tolerance window: a held render released inside 2,000 ms must complete, not fail at 1,990 ms (2.4s)
+  ✓  7 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:188:1 › FR-03/FR-22: a held render released before the lead window completes and is accepted (213ms)
+  ✓  8 docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:210:1 › FR-22/MDP-14: a delayed older render cannot overwrite a newer result (434ms)
+
+
+  1) docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:64:1 › FR-20 literal timing (blocked-thread frame): 2,100 ms synchronous insertion must surface FR-20 within 2,000 ms 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 2000
+    Received:   2104.399999976158
+
+      81 |   // the executed violation of the literal fail-closed budget (no
+      82 |   // expected-failure inversion: enforcement is asserted again below).
+    > 83 |   expect(clock.renderStartToFailure).toBeLessThan(2_000)
+         |                                      ^
+      84 |
+      85 |   await resetHooks(page)
+      86 | })
+        at /home/pazfernando/projects/markdown-preview/docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:83:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-failclosed-FR-20-litera-d72a9-rface-FR-20-within-2-000-ms/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/test-results/qa-failclosed-FR-20-litera-d72a9-rface-FR-20-within-2-000-ms/error-context.md
+
+  1 failed
+    docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r9/specs/qa-failclosed.spec.ts:64:1 › FR-20 literal timing (blocked-thread frame): 2,100 ms synchronous insertion must surface FR-20 within 2,000 ms 
+  7 passed (20.4s)

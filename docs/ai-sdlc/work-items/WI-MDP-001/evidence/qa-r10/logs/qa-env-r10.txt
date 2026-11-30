@@ -1,0 +1,38 @@
+QA r10 environment record — independent verification run
+=========================================================
+Recorded: 2026-11-28T22:12:08Z (UTC fallback of America/Bogota session)
+Host: fernando-OC, Linux 7.0.0-43-generic #43 SMP x86_64 (Ubuntu 24.04 base)
+CPU: AMD Ryzen 7 7730U (16 threads) — machine profile from DevOps r10
+Node: v24.22.2; npm: 11.19.1
+OS kernel line: Linux fernando-OC 7.0.0-43-generic ... PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2
+Playwright: 1.65.1
+Browsers on disk: chromium-1255 (Chrome for Testing 159.0.8154.6), chromium_headless_shell-1255, ffmpeg-1013
+Observed runtime model (non-checking note, per verification contract): nan/glm5.3-flash (stock runtime model for this QA run)
+Isolation:
+  - Instrumented build output: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/build-dist-test
+    (bundle: index-2_1e8uD1.js 143.27 kB / gzip 58.30 kB; test bridge test-hooks-B8EhuJZ6.js 0.30 kB;
+    built with VITE_TEST_HOOKS=true by the Playwright webServer on every spec run)
+  - Preview server: http://127.0.0.1:5232 (strictPort, loopback) — no other port used
+  - Playwright output: docs/ai-sdlc/work-items/WI-MDP-001/evidence/qa-r10/test-results
+  - The shared dist/ and dist-test/ directories and the delivered digests were never touched:
+    verified dist/assets/index-BXN9Scfy.js = bdc3fc07...f704, dist/index.html = e3f1a1cf..., dist/styles.css = e9cf44fb...
+Bytes bound:
+  - evidence/r10/source-test-manifest.txt verified 36/36 OK from repository root before any probe
+  - evidence/r10/hashes.txt verified 28/28 from its directory
+  - evidence/devops-r10/hashes.txt verified 26/26 from its directory
+  - DevOps artifact-set digest reproduced: 58b52f3fc61447d30951d2608c58e829d2d8dedbb31487c43c14dc6a3ac69103
+Profile per NF-05 timing check: viewport 375x812 CSS px; CDP Emulation.setCPUThrottlingRate = 4;
+browser page used Playwright headless Chromium (chromium_headless_shell-1255 / 159.0.8154.6 line).
+Failure-clock probes ran unthrottled, as in the repository's own suite.
+Known instrument limitations (recorded in the report, none asserted as passes):
+  - Element Timing API registered ('element' in supportedEntryTypes) but produces zero entries in
+    this headless build (instrument diagnostic); not used.
+  - first rAF (pre-paint), second rAF/frame2 (post-render callback), screenshot round-trips
+    (~91 ms capture overhead) and the repository first-frame proxy metric: recorded invalid,
+    used only as non-decisional references.
+  - Paint instrument used: IntersectionObserver display:none->block marker; baseline validation
+    0.6-1.6 ms after the change (paintdiag2), same-window corroboration via the app's pending
+    indicator (0.8-8.6 ms).
+  - Simulated rather than real (environment limits): native picker cancellation (change-with-no-file),
+    true browser zoom (CSS zoom proxy), screen-reader output (accessibility-tree/aria assertions).
+Shares/no shared artifacts with concurrent QA or Security processes; single worker, sequential specs.

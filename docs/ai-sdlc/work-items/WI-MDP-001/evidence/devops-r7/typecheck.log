@@ -1,0 +1,7 @@
+# standalone typecheck — 2026-11-27T16:10:31-05:00
+$ npm run typecheck
+
+> markdown-preview@0.1.0 typecheck
+> tsc --noEmit
+
+EXIT=0

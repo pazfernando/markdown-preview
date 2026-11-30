@@ -1,0 +1,72 @@
+# evidence/security-r9 — hostile browser probes (independent, isolated port 4199)
+
+Reviewer: ai-sdlc-security. Server: isolated static server on 127.0.0.1:4199 serving the reviewer's
+own `dist-test` build (`npm run build:test` at the reviewed revision); browser: Playwright
+chromium-1255 (Chrome for Testing 159.0.8154.6), viewport 375x812. No external target was contacted;
+every payload URL (attacker.example, example.org/x) was monitored and confirmed never requested.
+Sentinel: page-init script replaced `window.__mdpSentinel` / `__mdpProbe` with a logging getter/setter;
+it was never set.
+
+## Run 1 (`hostile-probes.mjs`, log `hostile-probe-run1.json`)
+
+Probe A: 14 hostile parser-output fixtures injected through the real acceptance seam
+(`hooks.substituteParserOutput`), each followed by input event and per-event wait:
+
+- classic `<script>`/`<img onerror>`, mXSS `<svg><style>`, `<svg xlink:href="javascript:">`,
+  `<math><mtext><mglyph>` mXSS, style mutation, ASCII/entity/tab/control-character-space/case
+  obfuscated `javascript:`, `data:` (plain and base64), `vbscript:`/`file:`,
+  `id`/`name` DOM clobbering (`id=editor`, `name=editor`, `id=preview`), `body onload` +
+  `video/audio/source/details onerror on ontoggle src=image/del_` handlers set, `iframe srcdoc`,
+  `<template>`/`<noscript>` script content, `<base href>` + `<meta http-equiv=refresh>`,
+  `<form><input><button>` + `<input type=image onerror>`, deeply nested (40 layers) foreign tags.
+
+Observed (run 1): for every set NOT_OK label "FAIL" is a probe-criterion artifact: my script wrongly
+required `children:0` for "no violation" and also mis-waited on stale events (the runner noted it did
+not yet filter per-revision). Cross-checked numbers: **sent false in all, forbidden
+tags/attributes/hrefs/clobbers = 0/0/[]/0 in all, no external request, no pageerror**. Where the
+render path produced sanitized allowed-only residue (e.g. anchors without href) `validated` was
+correctly true; `render-error`/violation absent because nothing forbidden survived. Early runs
+(list `hostile-probe-run1.json`) were superseded by the per-revision capture below for final
+evidence.
+
+Typed payloads (single-line raw HTML via editor) all OK: literal escaped text only, no forbidden
+constructs, no sentinel, preview empty (text-visible via textContent).
+
+File load of hostile `.md` (real `setInputFiles` path): forbidden constructs 0, no sentinel, no
+request.
+
+Network: after initial asset load, total requests for the whole probe session beyond the assets =
+**0**; suspicious (contains attacker.example / example.org/x) = 0.
+
+Page errors: none.
+
+## Run 2 — per-revision sanitized fragment capture (`fragments-probe.mjs`, log `fragments-probe.json`)
+
+Same fixtures, with per-revision event wait (fixing the staleness caveat), recording the sanitized
+`#preview` innerHTML actually committed:
+
+| Fixture | Committed residue (sanitized) |
+| --- | --- |
+| classic | (empty; script/img removed entirely) |
+| mXssSvg | (empty) |
+| xlink | (empty) |
+| mathMtext | (empty) |
+| styleMutation | text `x` (style/div/id removed, content kept as allowed text) |
+| encoding | 5 `<a rel="noopener noreferrer" referrerpolicy="no-referrer">e/t/tab/space/case</a>` — all `javascript:` hrefs removed |
+| dataUrl | 2 anchors, `data:` hrefs removed, no href attr |
+| vbscriptFile | 3 anchors, `vbscript:`/`file:` hrefs removed, no href attr |
+| clobber | `clobber-e<p>clobber-n</p>clobber-p` — all `id`/`name` attributes removed (no DOM clobbering) |
+| handlers | (empty; body/video/audio/details onload|onerror|ontoggle removed) |
+| srcdoc | (empty; iframe/template/noscript removed) |
+| baseMeta | (empty; base/meta removed) |
+| forms | text `go` only (form/input/button removed) |
+
+`sentinel` false in every row; no render-error; `document.baseURI` unchanged; no request.
+
+## Interpretation
+
+Attacker-controlled parser output (a stronger position than markdown-it's own output, because the
+seam substitutes arbitrary post-parse HTML) never produced an executing node, handler attribute,
+unsafe destination, clobbering attribute, foreign-namespace element, navigation, automatic request
+or form submission after the sanitisation + pre/post-insertion validation boundary. SEC-01 through
+SEC-08 were exercised directly on hostile fixtures in a real browser by this reviewer.

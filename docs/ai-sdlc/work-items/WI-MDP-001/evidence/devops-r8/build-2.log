@@ -1,0 +1,21 @@
+
+> markdown-preview@0.1.0 build
+> npm run typecheck && vite build
+
+
+> markdown-preview@0.1.0 typecheck
+> tsc --noEmit
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  2.65 kB │ gzip:  1.02 kB
+dist/assets/index-Bz451nN2.js  141.23 kB │ gzip: 57.47 kB
+
+✓ built in 90ms
+real 0.71
+user 1.58
+sys 0.52
+EXIT=0

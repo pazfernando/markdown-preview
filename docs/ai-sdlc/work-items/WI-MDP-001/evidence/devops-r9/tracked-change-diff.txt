@@ -1,0 +1,21 @@
+=== r8 vs r9 manifest diff ===
+0a1
+> 39be8930c517ee535bf24de1b74491c91dd1d26272cb257e2dc382bc10840ba4  AGENTS.md
+6,7c7,8
+< b7a331fc7a3a794b1d021556a3d0dbebf0e740a40d2e59387f8aaa95cbd969c0  README.md
+< 88d1d2b085909316f760ad1b602c806726f6a253491d491ca3151462bda7fb0d  src/app.ts
+---
+> 4eb2ccfb05e95ee89be1e684dd399dd4780fc93830d55b86993eb2670066a905  README.md
+> 8492e8a515dbd2d1ba52f56cdbbc76bbee1faac98616735388ed5b447448e22a  src/app.ts
+18c19
+< a4be2b36597de7139b084e6e4315da18f533073596f574a77bcd34bc2c59f920  tests/e2e/clipboard.spec.ts
+---
+> 71b9c103e6541ac6e1c812620d597fc009513a693b802da8e8d3b82e0d4b127f  tests/e2e/clipboard.spec.ts
+21,23c22,24
+< d86a74b35f139b9328022f6a45e1d46b597aa126f4a7a5c73f7d3d14f8655394  tests/e2e/performance.spec.ts
+< aa264192137188c77e1e25f921e3ce97ebf2d5b0b5fa5df44dbb95a3ed85c10b  tests/e2e/rendering.spec.ts
+< 05ecca6260b55fc18bfa294aa4c562387d287637b5815069179360f8d57cf710  tests/e2e/resilience.spec.ts
+---
+> 43866a415cd6e2a550a9cb0f5b49537ff78c4b27de2336174171a32d082e5c06  tests/e2e/performance.spec.ts
+> 5cbbbc8bc8d5052c41891a2cabfc71f5e267654fe75ce6448dabb7c5eda64501  tests/e2e/rendering.spec.ts
+> ef641243eae1ced9d47f396eb51f746712785bd10b9e5a0ab72b6ebaf486070c  tests/e2e/resilience.spec.ts

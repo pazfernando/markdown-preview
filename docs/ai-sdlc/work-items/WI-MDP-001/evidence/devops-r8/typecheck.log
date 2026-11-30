@@ -1,0 +1,8 @@
+
+> markdown-preview@0.1.0 typecheck
+> tsc --noEmit
+
+real 0.35
+user 1.07
+sys 0.30
+EXIT=0

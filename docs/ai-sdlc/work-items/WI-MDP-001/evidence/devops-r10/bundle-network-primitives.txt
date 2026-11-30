@@ -1,0 +1,8 @@
+fetch(: 0
+XMLHttpRequest: 0
+WebSocket: 0
+sendBeacon: 0
+EventSource: 0
+localStorage: 0
+sessionStorage: 0
+indexedDB: 0

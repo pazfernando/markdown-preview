@@ -1,0 +1,27 @@
+=== manifest re-verify (r8 implementation manifest, 35 files) ===
+tests/unit/rendering.test.ts: OK
+tests/unit/xss.test.ts: OK
+OK=35
+
+=== r7->r8 file-level changes ===
+=== src hashes: r7 vs r8 manifest ===
+ALL src/ hashes identical
+
+=== changed vs r7 manifest (file-level) ===
+CHANGED  README.md
+NEW      tests/e2e/clipboard.spec.ts
+CHANGED  tests/e2e/helpers.ts
+CHANGED  tests/e2e/performance.spec.ts
+
+=== package-lock unchanged ===
+package-lock sha256: c93c44605ee54ac29ca8ba95466d493113ddb489428d2844af8451a129a94ed5
+
+=== preserved untracked/scratch paths (mtime) ===
+dist-test 2026-11-27 19:19:35.861287428 -0500
+test-results 2026-11-27 19:20:12.110544900 -0500
+.bench-opt.mjs 2026-11-27 10:31:42.444188668 -0500
+.openclaw 2026-11-27 10:15:07.766953479 -0500
+node_modules 2026-11-27 09:43:59.121133492 -0500
+
+=== no background server/browser from this run ===
+(empty above means none)

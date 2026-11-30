@@ -1,0 +1,22 @@
+
+> markdown-preview@0.1.0 test:unit
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/pazfernando/projects/markdown-preview[39m
+
+ [32m✓[39m tests/unit/file-loader.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m tests/unit/blocks.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m tests/unit/rendering.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m tests/unit/xss.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+ [32m✓[39m tests/unit/block-equivalence.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 149[2mms[22m[39m
+ [32m✓[39m tests/unit/app.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 2707[2mms[22m[39m
+   [32m✓[39m render failure and retry (FR-20, FR-04, SEC-06) [2m(7)[22m
+     [33m[2m✓[22m[39m fails closed when final insertion completes after the 2 second deadline[33m 2121[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m113 passed[39m[22m[90m (113)[39m
+[2m   Start at [22m 20:43:40
+[2m   Duration [22m 3.70s[2m (environment 54%, tests 40%, import 3%, transform 2%)[22m
+
+unit exit=0
